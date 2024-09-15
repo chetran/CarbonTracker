@@ -1,8 +1,4 @@
-# Agile Software Project Management - DAT257
-
-## Name
-
-(Choose a self-explaining name for your project.)
+# Carbon Tracker Application - Agile Software Project Management - DAT257
 
 ## Description
 
