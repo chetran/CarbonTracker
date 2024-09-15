@@ -23,10 +23,13 @@ Below is a mock-up of the app design:
 
 **Goal 3: Good Health and Well-being**
 Carbon dioxide levels contribute significantly to air pollution, which is associated with health problems such as respiratory issues, heart diseases. By using our app, we can enhance public health and well-being by bringing awareness to some parts of the user's carbon footprint in hopes of the user lowering it.
+
 **Goal 6: Clean Water and Sanitation**
 While our app focuses on tracking carbon dioxide emissions, reducing CO2 can have indirect benefits for water quality. Many energy-intensive industries, including manufacturing and transportation, contribute to both CO2 emissions and water pollution through industrial waste. By encouraging users to make more sustainable choices and reduce their carbon footprints, our app promotes a shift away from energy-intensive activities. This can, in turn, lower the demand for industrial processes that contribute to water pollution. Additionally, reducing reliance on fossil fuels, like oil, decreases the risks associated with oil extraction, refining, and transportation, which are major sources of water contamination through spills and toxic byproducts. By helping users make more sustainable lifestyle choices, our app contributes to cleaner water resources and a healthier environment.
+
 **Goal 12: Responsible Consumption and Production**
 The app encourages users to make informed choices regarding energy use and transportation by tracking their carbon footprint. By providing data on CO2 emissions from transportation modes, the app helps users adopt more sustainable habits. This directly aligns with Goal 12, as it promotes reducing resource-intensive activities and minimizes waste. Educating users on their environmental impact fosters long-term
+
 **Goal 13: Climate Action**
 The main purpose of our app is to track and reduce carbon dioxide emissions, which supports Goal 13. This goal stands for urgent action towards reducing global warming and climate change. The app educates users about their carbon footprint and offers steps for reducing it. In the long term, this leads to behavior changes that help limit carbon emissions and less climate change's effects globally.
 Goal 11: Sustainable Cities and Communities
