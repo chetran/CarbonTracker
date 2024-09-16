@@ -1,6 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 
 public class CTView extends JPanel {
@@ -38,29 +41,30 @@ public class CTView extends JPanel {
         gbc.gridwidth = 2;
         panel.add(titleLabel, gbc);
 
-        // Car make dropdown (the carData.keySet().toArray(new String[0]) 
-        // makes a set/ string Array of all car makes/brands)
-        carMakeDropdown = new JComboBox<>(carData.keySet().toArray(new String[0]));
+        // Car make dropdown (sorted alphabetically)
+        List<String> sortedMakes = new ArrayList<>(carData.keySet());
+        Collections.sort(sortedMakes);  // Sort car makes alphabetically
+        carMakeDropdown = new JComboBox<>(sortedMakes.toArray(new String[0]));
         carMakeDropdown.setToolTipText("Select the make of the car");
 
         gbc.gridwidth = 1;
         gbc.gridx = 0;
         gbc.gridy = 1;
         panel.add(new JLabel("Select Car Make:"), gbc);
-
+        carMakeDropdown.addActionListener(e -> updateModelDropdown());  // Update models when make is selected idk if this is supposed to be here or controller/model
         gbc.gridx = 1;
         gbc.gridy = 1;
         panel.add(carMakeDropdown, gbc);
 
-        // Car model dropdown (For now all of the models are present, 
-        // we can change this later when working on the logic part)
+        // Car model dropdown (empty at start)
         carModelDropdown = new JComboBox<>();
-        for(String make : carData.keySet().toArray(new String[0])) {
-            HashMap<String, String> models = carData.get(make);
-            for (String model : models.keySet()) {
-                carModelDropdown.addItem(model);
-            }
-        }
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        panel.add(new JLabel("Select Car Model:"), gbc);
+        gbc.gridx = 1;
+        gbc.gridy = 2;
+        panel.add(carModelDropdown, gbc);
+
         carModelDropdown.setToolTipText("Select the model of the car");
 
         gbc.gridx = 0;
@@ -122,6 +126,20 @@ public class CTView extends JPanel {
             System.err.println("Error loading car data: " + e.getMessage());
         }
     }
+        // Update the car model dropdown based on the selected make
+        private void updateModelDropdown() {
+            String selectedMake = (String) carMakeDropdown.getSelectedItem();
+            if (selectedMake != null) {
+                HashMap<String, String> modelsMap = carData.get(selectedMake.toLowerCase());
+                // Sort the models alphabetically
+                List<String> sortedModels = new ArrayList<>(modelsMap.keySet());
+                Collections.sort(sortedModels);  // Sort models alphabetically
+                carModelDropdown.removeAllItems();
+                for (String model : sortedModels) {
+                    carModelDropdown.addItem(model);  // Add each model to the dropdown
+                }
+            }
+        }
  
 /*  Just for testing on previous version   
  public static void main(String[] args) {

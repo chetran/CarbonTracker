@@ -6,7 +6,7 @@ public class CTController extends JFrame {
         setLocation(100, 100);
 
         CTView view = new CTView();
-        setSize(400, 400);
+        setSize(800, 400);
         add(view);
 
         setVisible(true);
