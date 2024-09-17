@@ -27,6 +27,10 @@ public class CarbonWrapper {
         this.objectMapper = new ObjectMapper();
         this.vehicles = new HashMap<>();
 
+        if (this.apiKey == null || this.apiKey.isEmpty()) {
+            throw new IllegalArgumentException("API key missing");
+        }
+
         // Load all vehicles
         File file = new File("assets/vehicles.ser");
         if (!file.exists()) {
