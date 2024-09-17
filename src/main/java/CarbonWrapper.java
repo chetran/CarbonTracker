@@ -26,25 +26,11 @@ public class CarbonWrapper {
         this.client = HttpClient.newHttpClient();
         this.objectMapper = new ObjectMapper();
         this.vehicles = new HashMap<>();
+        apiChecker();
+        loadVehicles();
 
-        if (this.apiKey == null || this.apiKey.isEmpty()) {
-            throw new IllegalArgumentException("API key missing");
-        }
-
-        // Load all vehicles
-        File file = new File("assets/vehicles.ser");
-        if (!file.exists()) {
-            System.out.println("Need to retrieve all vehicle makes & models.");
-            getAllVehicles();
-            System.out.println("Successfully retrieved all vehicle makes & models");
-        }
-        try (FileInputStream fileIn = new FileInputStream("assets/vehicles.ser");
-             ObjectInputStream in = new ObjectInputStream(fileIn)) {
-            vehicles = (HashMap) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-        }
     }
+
     public static void main(String[] args) {
         // For test purposes
         CarbonWrapper cw = new CarbonWrapper();
@@ -79,9 +65,11 @@ public class CarbonWrapper {
                 ------------------------------------------
                 """, make, model, km, json.getInt("carbon_g")));
     }
+
     public Set<String> getAllMakes() {
         return vehicles.keySet();
     }
+
     public Set<String> getModels(String make) {
         return vehicles.get(make).keySet();
     }
@@ -96,6 +84,31 @@ public class CarbonWrapper {
                 }
                 """, km, vehicles.get(make).get(model));
         return POSTRequest("estimates", jsonData);
+    }
+
+    private void apiChecker() {
+        if (this.apiKey == null || this.apiKey.isEmpty()) {
+            throw new IllegalArgumentException("API key missing.");
+        }
+        if (GETRequest("auth").strip().equals("HTTP Token: Access denied.")) {
+            throw new IllegalArgumentException("Not a valid API key.");
+        }
+        System.out.println("Valid API Key");
+    }
+
+    private void loadVehicles() {
+        File file = new File("assets/vehicles.ser");
+        if (!file.exists()) {
+            System.out.println("Need to retrieve all vehicle makes & models.");
+            getAllVehicles();
+            System.out.println("Successfully retrieved all vehicle makes & models");
+        }
+        try (FileInputStream fileIn = new FileInputStream("assets/vehicles.ser");
+             ObjectInputStream in = new ObjectInputStream(fileIn)) {
+            vehicles = (HashMap) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 
     private JSONObject POSTRequest(String type, String jsonString) {
@@ -114,6 +127,7 @@ public class CarbonWrapper {
         }
         return new JSONObject("{false}");
     }
+
     private String GETRequest(String type) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://www.carboninterface.com/api/v1/" + type))
@@ -130,6 +144,7 @@ public class CarbonWrapper {
         }
         return "{\"message\":\"failed to send GET request\"}";
     }
+
     private CarbonInfo[] getList(String type) {
         String list = GETRequest(type);
         try {
@@ -139,6 +154,7 @@ public class CarbonWrapper {
         }
         return null;
     }
+
     private void getAllVehicles() {
         CarbonInfo[] vehicleMakes = getList("vehicle_makes");
         // Not very efficient process however it shouldn't be used that often
