@@ -10,11 +10,17 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Scanner;
+import java.util.Set;
+
 public class CarbonWrapper {
     private final String apiKey;
     private final HttpClient client;
     private final ObjectMapper objectMapper;
     private HashMap<String, HashMap<String, String>> vehicles;
+
+    public CarbonWrapper() {
+        this(System.getenv("CarbonAPI"));
+    }
     public CarbonWrapper(String apiKey) {
         this.apiKey = apiKey;
         this.client = HttpClient.newHttpClient();
@@ -37,51 +43,58 @@ public class CarbonWrapper {
     }
     public static void main(String[] args) {
         // For test purposes
-        String api = "";
-        try (Scanner myReader = new Scanner(new File("assets/CarbonAPI.txt"))) {
-            api = myReader.nextLine();
-            CarbonWrapper cw = new CarbonWrapper(api);
-            HashMap<String, HashMap<String, String>> vehicles = cw.getVehicles();
+        CarbonWrapper cw = new CarbonWrapper();
+        Scanner scanner = new Scanner(System.in);
+        String make ="";
+        String model = "";
 
-            Scanner scanner = new Scanner(System.in);
-            String make ="";
-            String model = "";
+        for (String m : cw.getAllMakes()) {
+            System.out.print(m+ ", ");
+        }
+        System.out.println();
 
-            while(!vehicles.containsKey(make)) {
-                System.out.print("Enter your vehicle make: ");
-                make = scanner.nextLine().toLowerCase(); // Reads a line of text
-            }
+        System.out.print("Enter your vehicle make: ");
+        make = scanner.nextLine().toLowerCase(); // Reads a line of text
 
-            for (String m : vehicles.get(make).keySet()) {
-                System.out.print(m+ ", ");
-            }
-            System.out.println();
+        for (String m : cw.getModels(make)) {
+            System.out.print(m+ ", ");
+        }
+        System.out.println();
 
-            while(!vehicles.get(make).containsKey(model)) {
-                System.out.print("Enter your vehicle model: ");
-                model = scanner.nextLine().toLowerCase(); // Reads a line of text
+        System.out.print("Enter your vehicle model: ");
+        model = scanner.nextLine().toLowerCase(); // Reads a line of text
 
-            }
+        System.out.print("Enter how far you've traveled (km): ");
+        int km = scanner.nextInt(); // Reads a line of text
 
-            System.out.print("Enter how far you've traveled (km): ");
-            int km = scanner.nextInt(); // Reads a line of text
+        JSONObject json = cw.estimateCarEmission(make, model, km).getJSONObject("data").getJSONObject("attributes");
+        System.out.println(String.format("""
+                ------------------------------------------
+                Car: %s %s, Distance: %d km, 
+                has an estimated CO2 Emission of %d g
+                ------------------------------------------
+                """, make, model, km, json.getInt("carbon_g")));
+    }
+    public Set<String> getAllMakes() {
+        return vehicles.keySet();
+    }
+    public Set<String> getModels(String make) {
+        return vehicles.get(make).keySet();
+    }
 
-            String vehicleID = vehicles.get(make).get(model);
-            String jsonData = String.format("""
+    public JSONObject estimateCarEmission(String make, String model, int km) {
+        String jsonData = String.format("""
                 {
                   "type": "vehicle",
                   "distance_unit": "km",
                   "distance_value": %d,
                   "vehicle_model_id": "%s"
                 }
-                """, km, vehicleID);
-            JSONObject json = cw.POSTRequest("estimates", jsonData);
-            System.out.println("Your estimated C02 emission: " + json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g") + " g");
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+                """, km, vehicles.get(make).get(model));
+        return POSTRequest("estimates", jsonData);
     }
-    public JSONObject POSTRequest(String type, String jsonString) {
+
+    private JSONObject POSTRequest(String type, String jsonString) {
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://www.carboninterface.com/api/v1/" + type))
             .header("Authorization", "Bearer " + apiKey)
@@ -144,9 +157,5 @@ public class CarbonWrapper {
         } catch (IOException i) {
             i.printStackTrace();
         }
-    }
-
-    public HashMap<String, HashMap<String, String>> getVehicles() {
-        return vehicles;
     }
 }

@@ -13,7 +13,7 @@ Our project aims to develop a waste tracking app that specifically monitors and 
 We will implement an Agile development process using SCRUM methodologies, as outlined in our lectures. Our team will be divided into specialized subgroups to ensure efficient development. One subgroup will focus on designing the user interface (UI), while another will handle the core program logic. The app will utilize APIs to estimate carbon dioxide emissions, with the potential to expand and include additional features over time.
 
 Below is a mock-up of the app design:
-![App Mockup](images/FirstMockup.png)
+![App Mockup](assets/images/FirstMockup.png)
 
 #### Alignment with UN SDGs
 
