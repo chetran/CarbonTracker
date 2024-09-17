@@ -13,10 +13,12 @@ public class CarbonInfo {
                         "type" : %s,
                         "attributes" : {
                             "name" : %s,
-                            "number_of_models" : %d
+                            "number_of_models" : %d,
+                            "year" : %d,
+                            "vehicle_make" : %s
                         }
                     }
                 }
-                """, data.id, data.type, data.attributes.name, data.attributes.number_of_models);
+                """, data.id, data.type, data.attributes.name, data.attributes.number_of_models, data.attributes.year, data.attributes.vehicle_make);
     }
 }

@@ -9,7 +9,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.Scanner;
+import java.util.HashSet;
 import java.util.Set;
 
 public class CarbonWrapper {
@@ -33,6 +33,7 @@ public class CarbonWrapper {
 
     public static void main(String[] args) {
         // For test purposes
+        /*
         CarbonWrapper cw = new CarbonWrapper();
         Scanner scanner = new Scanner(System.in);
         String make ="";
@@ -60,10 +61,34 @@ public class CarbonWrapper {
         JSONObject json = cw.estimateCarEmission(make, model, km).getJSONObject("data").getJSONObject("attributes");
         System.out.println(String.format("""
                 ------------------------------------------
-                Car: %s %s, Distance: %d km, 
+                Car: %s %s %d, Distance: %d km,
                 has an estimated CO2 Emission of %d g
                 ------------------------------------------
-                """, make, model, km, json.getInt("carbon_g")));
+                """, make, model, json.getInt("vehicle_year") , km, json.getInt("carbon_g")));
+
+         */
+        CarbonWrapper cw = new CarbonWrapper();
+        CarbonInfo[] a = cw.getList("vehicle_makes");
+        System.out.println(a[6]);
+        CarbonInfo[] modelList  = cw.getList("vehicle_makes/" + a[6].data.id + "/vehicle_models");
+        HashMap<String, Set<Integer>> volvo_models = new HashMap<>();
+        for (CarbonInfo model : modelList) {
+            if (volvo_models.containsKey(model.data.attributes.name)) {
+                volvo_models.get(model.data.attributes.name).add(model.data.attributes.year);
+            } else {
+                Set<Integer> model_years = new HashSet<>();
+                model_years.add(model.data.attributes.year);
+                volvo_models.put(model.data.attributes.name, model_years);
+            }
+        }
+
+        for (String model : volvo_models.keySet()) {
+            System.out.println(model + ": ");
+            for (int i : volvo_models.get(model)) {
+                System.out.println(" -" + i);
+            }
+        }
+
     }
 
     public Set<String> getAllMakes() {
