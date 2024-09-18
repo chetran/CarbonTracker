@@ -40,7 +40,7 @@ public class CTController extends JFrame {
         panel.add(titleLabel, gbc);
 
         // Car make dropdown (sorted alphabetically)
-        java.util.List<String> sortedMakes = new ArrayList<>(model.getCarData().keySet());
+        java.util.List<String> sortedMakes = new ArrayList<>(model.getAllMakes());
         Collections.sort(sortedMakes);  // Sort car makes alphabetically
         carMakeDropdown = new JComboBox<>(sortedMakes.toArray(new String[0]));
         carMakeDropdown.setToolTipText("Select the make of the car");
@@ -59,6 +59,7 @@ public class CTController extends JFrame {
         gbc.gridx = 0;
         gbc.gridy = 2;
         panel.add(new JLabel("Select Car Model:"), gbc);
+        carModelDropdown.addActionListener(e -> updateModelYear());
         gbc.gridx = 1;
         gbc.gridy = 2;
         panel.add(carModelDropdown, gbc);
@@ -95,7 +96,7 @@ public class CTController extends JFrame {
         calculateButton.setForeground(Color.BLACK); // White text
         calculateButton.setToolTipText("Click to calculate the carbon emissions");
         calculateButton.setFocusPainted(false); // Remove focus border
-        calculateButton.addActionListener(e -> model.calcCarCarbonEmission());
+        calculateButton.addActionListener(e -> calcCarbonEmission());
 
         gbc.gridx = 0;
         gbc.gridy = 5;
@@ -119,14 +120,41 @@ public class CTController extends JFrame {
     }
     private void updateModelDropdown() {
         String selectedMake = (String) carMakeDropdown.getSelectedItem();
-        carModelDropdown.removeAllItems();
 
         if (selectedMake != null) {
-
-            for (String carModel : model.getCarModel(selectedMake)) {
+            model.setMake(selectedMake);
+            carModelDropdown.removeAllItems();
+            for (String carModel : model.getModelsFromMake()) {
                 carModelDropdown.addItem(carModel);
             }
         }
+    }
+    private void updateModelYear() {
+        String selectedModel = (String) carModelDropdown.getSelectedItem();
+
+        if (selectedModel != null) {
+
+            model.setModel(selectedModel);
+            carYearDropdown.removeAllItems();
+            for (Integer carModelYear : model.getYearsFromModel()) {
+                carYearDropdown.addItem(carModelYear.toString());
+            }
+        }
+    }
+    private void calcCarbonEmission(){
+        Integer distance = Integer.parseInt(distanceInput.getText());
+        Integer carYear = (Integer) carYearDropdown.getSelectedItem();
+
+        if(distance!= null && carYear!=null && distance>=0)
+        {
+            model.setCarYear(carYear);
+            model.setDistance(distance);
+            model.getCarCarbonEmission();
+        }
+        else {
+            throw new IllegalArgumentException("The inputted distance is not valid");
+        }
+
     }
 /*  Just for testing on previous version
  public static void main(String[] args) {
