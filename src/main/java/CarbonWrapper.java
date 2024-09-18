@@ -16,7 +16,7 @@ public class CarbonWrapper {
     private final String apiKey;
     private final HttpClient client;
     private final ObjectMapper objectMapper;
-    private HashMap<String, HashMap<String, HashMap<Integer, String>>> vehicles;
+    private HashMap<String, HashMap<String, HashMap<String, String>>> vehicles;
 
     public CarbonWrapper() {
         this(System.getenv("CarbonAPI"));
@@ -38,7 +38,7 @@ public class CarbonWrapper {
         Scanner scanner = new Scanner(System.in);
         String make ="";
         String model = "";
-        Integer year = 0;
+        String year = "";
 
         for (String m : cw.getAllMakes()) {
             System.out.print(m+ ", ");
@@ -57,11 +57,11 @@ public class CarbonWrapper {
         model = scanner.nextLine().toLowerCase(); // Reads a line of text
 
         System.out.println(String.format("%s %s, supported year models: ", make, model));
-        for (Integer y : cw.getModelYears(make, model)) {
+        for (String y : cw.getModelYears(make, model)) {
             System.out.println(" -" + y);
         }
         System.out.print("Enter your model year: ");
-        year = scanner.nextInt();
+        year = scanner.nextLine();
 
         System.out.print("Enter how far you've traveled (km): ");
         int km = scanner.nextInt(); // Reads a line of text
@@ -110,11 +110,11 @@ public class CarbonWrapper {
         return vehicles.get(make).keySet();
     }
 
-    public Set<Integer> getModelYears(String make, String model) {
+    public Set<String> getModelYears(String make, String model) {
         return vehicles.get(make).get(model).keySet();
     }
 
-    public int estimateCarEmission(String make, String model, int year,  int km) {
+    public int estimateCarEmission(String make, String model, String year,  int km) {
         String jsonData = String.format("""
                 {
                   "type": "vehicle",
@@ -200,13 +200,13 @@ public class CarbonWrapper {
         // Not very efficient process however it shouldn't be used that often
         for (CarbonInfo make : vehicleMakes) {
             CarbonInfo[] modelList  = getList("vehicle_makes/" + make.data.id + "/vehicle_models");
-            HashMap<String, HashMap<Integer, String>> models = new HashMap<>();
-            HashMap<Integer, String> modelyear = new HashMap<>();
+            HashMap<String, HashMap<String, String>> models = new HashMap<>();
+            HashMap<String, String> modelyear = new HashMap<>();
             for (CarbonInfo model : modelList ) {
                 if (!models.containsKey(model.data.attributes.name.toLowerCase())) {
                     models.put(model.data.attributes.name, modelyear);
                 }
-                modelyear.put(model.data.attributes.year, model.data.id);
+                modelyear.put(String.valueOf(model.data.attributes.year), model.data.id);
             }
             vehicles.put(make.data.attributes.name, models);
         }

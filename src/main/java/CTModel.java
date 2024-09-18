@@ -2,8 +2,8 @@ import java.util.*;
 
 public class CTModel {
     private CarbonWrapper carbonWrapper;
-    private String carMake, carModel;
-    private int carYear, distance;
+    private String carMake, carModel, carYear;
+    private int distance;
 
     public CTModel(String apiKey)
     {
@@ -18,7 +18,7 @@ public class CTModel {
     {
         return carbonWrapper.getModels(carMake);
     }
-    public Set<Integer> getYearsFromModel()
+    public Set<String> getYearsFromModel()
     {
         return carbonWrapper.getModelYears(this.carMake, this.carModel);
     }
@@ -30,7 +30,7 @@ public class CTModel {
     {
         this.carModel = carModel;
     }
-    public void setCarYear(Integer carYear)
+    public void setCarYear(String carYear)
     {
         this.carYear = carYear;
     }
