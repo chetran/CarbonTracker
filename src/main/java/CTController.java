@@ -65,7 +65,7 @@ public class CTController extends JFrame {
 
         carModelDropdown.setToolTipText("Select the model of the car");
 
-        // Car model dropdown (empty at start)
+        // Car model year (empty at start)
         carYearDropdown = new JComboBox<>();
         gbc.gridx = 0;
         gbc.gridy = 3;
@@ -101,7 +101,7 @@ public class CTController extends JFrame {
         gbc.gridy = 5;
         gbc.gridwidth = 2;
         panel.add(calculateButton, gbc);
-        //Should this be in the view?
+
             // Label to display result
             resultLabel = new JLabel("Carbon Emission: ", SwingConstants.CENTER);
             resultLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));

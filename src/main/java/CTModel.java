@@ -13,7 +13,8 @@ public class CTModel {
         loadCarDataFromFile();
     }
     private void loadCarDataFromFile() {
-        try (FileInputStream fileIn = new FileInputStream("vehicles.ser");
+        //this one won't work!!!!
+        try (FileInputStream fileIn = new FileInputStream("");
              ObjectInputStream in = new ObjectInputStream(fileIn)) {
             this.carData = (HashMap<String, HashMap<String, String>>) in.readObject();
             System.out.println("Car data loaded from file.");
