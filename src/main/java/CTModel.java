@@ -1,6 +1,9 @@
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
 
 public class CTModel {
     private HashMap<String, HashMap<String, String>> carData;
@@ -18,7 +21,7 @@ public class CTModel {
             System.err.println("Error loading car data: " + e.getMessage());
         }
     }
-// get and set temp added suspect future use when communicating with api.
+    // get and set temp added suspect future use when communicating with api.
     public void setMake(String make)
     {
         this.make = make;
@@ -40,6 +43,17 @@ public class CTModel {
             Collections.sort(sortedModels);  // Sort models alphabetically
             return sortedModels;
         }
-        return null;
+        return null; //should be a correct throw and stuff later on
+    }
+    //calc it when button is pressed
+    public void calcCarCarbonEmission()
+    {
+
+
+    }
+    //give it to the view
+    public int getCarCarbonEmission() throws Exception
+    {
+        return 0;
     }
 }
