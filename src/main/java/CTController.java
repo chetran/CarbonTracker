@@ -11,16 +11,17 @@ public class CTController extends JFrame {
     private JLabel resultLabel;
     private JButton calculateButton;
     private CTModel model;
+
+    private CTView view;
+
     public CTController(CTModel model) {
 
         this.model = model;
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1200, 800);
         setLocation(100, 100);
-
         setSize(800, 400);
-        setVisible(true);
+
 
         // UI Components
         JPanel panel = new JPanel();
@@ -114,7 +115,13 @@ public class CTController extends JFrame {
         panel.add(resultLabel, gbc);
 
         // Add panel to the frame
-        add(panel);
+        //add(panel);
+        view = new CTView();
+        JSplitPane splitter = new JSplitPane(JSplitPane.VERTICAL_SPLIT, panel, view);
+        splitter.setDividerLocation(300);
+        splitter.setDividerSize(0);
+        splitter.setEnabled(false);
+        add(splitter);
 
         setVisible(true);
     }
@@ -143,13 +150,14 @@ public class CTController extends JFrame {
     }
     private void calcCarbonEmission(){
         Integer distance = Integer.parseInt(distanceInput.getText());
-        Integer carYear = (Integer) carYearDropdown.getSelectedItem();
+        Integer carYear = Integer.parseInt(carYearDropdown.getSelectedItem().toString());
 
         if(distance!= null && carYear!=null && distance>=0)
         {
             model.setCarYear(carYear);
             model.setDistance(distance);
-            model.getCarCarbonEmission();
+            view.updateEmimission(model.getCarCarbonEmission());
+
         }
         else {
             throw new IllegalArgumentException("The inputted distance is not valid");

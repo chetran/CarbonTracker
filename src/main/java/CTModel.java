@@ -2,15 +2,9 @@ import java.util.*;
 
 public class CTModel {
     private CarbonWrapper carbonWrapper;
-    private String carMake;
-    private String carModel;
-    private int carYear;
-    private int distance;
+    private String carMake, carModel;
+    private int carYear, distance;
 
-
-    public CTModel() {
-        this(System.getenv("CarbonAPI"));
-    }
     public CTModel(String apiKey)
     {
         carbonWrapper = new CarbonWrapper(apiKey);

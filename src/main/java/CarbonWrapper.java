@@ -204,11 +204,11 @@ public class CarbonWrapper {
             HashMap<Integer, String> modelyear = new HashMap<>();
             for (CarbonInfo model : modelList ) {
                 if (!models.containsKey(model.data.attributes.name.toLowerCase())) {
-                    models.put(model.data.attributes.name.toLowerCase(), modelyear);
+                    models.put(model.data.attributes.name, modelyear);
                 }
                 modelyear.put(model.data.attributes.year, model.data.id);
             }
-            vehicles.put(make.data.attributes.name.toLowerCase(), models);
+            vehicles.put(make.data.attributes.name, models);
         }
         serializeData();
     }
