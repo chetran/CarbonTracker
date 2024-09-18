@@ -9,14 +9,14 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.HashSet;
+import java.util.Scanner;
 import java.util.Set;
 
 public class CarbonWrapper {
     private final String apiKey;
     private final HttpClient client;
     private final ObjectMapper objectMapper;
-    private HashMap<String, HashMap<String, String>> vehicles;
+    private HashMap<String, HashMap<String, HashMap<Integer, String>>> vehicles;
 
     public CarbonWrapper() {
         this(System.getenv("CarbonAPI"));
@@ -33,11 +33,12 @@ public class CarbonWrapper {
 
     public static void main(String[] args) {
         // For test purposes
-        /*
+
         CarbonWrapper cw = new CarbonWrapper();
         Scanner scanner = new Scanner(System.in);
         String make ="";
         String model = "";
+        Integer year = 0;
 
         for (String m : cw.getAllMakes()) {
             System.out.print(m+ ", ");
@@ -55,10 +56,17 @@ public class CarbonWrapper {
         System.out.print("Enter your vehicle model: ");
         model = scanner.nextLine().toLowerCase(); // Reads a line of text
 
+        System.out.println(String.format("%s %s, supported year models: ", make, model));
+        for (Integer y : cw.getModelYears(make, model)) {
+            System.out.println(" -" + y);
+        }
+        System.out.print("Enter your model year: ");
+        year = scanner.nextInt();
+
         System.out.print("Enter how far you've traveled (km): ");
         int km = scanner.nextInt(); // Reads a line of text
 
-        JSONObject json = cw.estimateCarEmission(make, model, km).getJSONObject("data").getJSONObject("attributes");
+        JSONObject json = cw.estimateCarEmission(make, model, year, km).getJSONObject("data").getJSONObject("attributes");
         System.out.println(String.format("""
                 ------------------------------------------
                 Car: %s %s %d, Distance: %d km,
@@ -66,7 +74,8 @@ public class CarbonWrapper {
                 ------------------------------------------
                 """, make, model, json.getInt("vehicle_year") , km, json.getInt("carbon_g")));
 
-         */
+
+        /*
         CarbonWrapper cw = new CarbonWrapper();
         CarbonInfo[] a = cw.getList("vehicle_makes");
         System.out.println(a[6]);
@@ -89,6 +98,8 @@ public class CarbonWrapper {
             }
         }
 
+         */
+
     }
 
     public Set<String> getAllMakes() {
@@ -99,7 +110,11 @@ public class CarbonWrapper {
         return vehicles.get(make).keySet();
     }
 
-    public JSONObject estimateCarEmission(String make, String model, int km) {
+    public Set<Integer> getModelYears(String make, String model) {
+        return vehicles.get(make).get(model).keySet();
+    }
+
+    public JSONObject estimateCarEmission(String make, String model, int year,  int km) {
         String jsonData = String.format("""
                 {
                   "type": "vehicle",
@@ -107,7 +122,7 @@ public class CarbonWrapper {
                   "distance_value": %d,
                   "vehicle_model_id": "%s"
                 }
-                """, km, vehicles.get(make).get(model));
+                """, km, vehicles.get(make).get(model).get(year));
         return POSTRequest("estimates", jsonData);
     }
 
@@ -185,9 +200,13 @@ public class CarbonWrapper {
         // Not very efficient process however it shouldn't be used that often
         for (CarbonInfo make : vehicleMakes) {
             CarbonInfo[] modelList  = getList("vehicle_makes/" + make.data.id + "/vehicle_models");
-            HashMap<String, String> models = new HashMap<>();
+            HashMap<String, HashMap<Integer, String>> models = new HashMap<>();
+            HashMap<Integer, String> modelyear = new HashMap<>();
             for (CarbonInfo model : modelList ) {
-                models.put(model.data.attributes.name.toLowerCase(), model.data.id);
+                if (!models.containsKey(model.data.attributes.name.toLowerCase())) {
+                    models.put(model.data.attributes.name.toLowerCase(), modelyear);
+                }
+                modelyear.put(model.data.attributes.year, model.data.id);
             }
             vehicles.put(make.data.attributes.name.toLowerCase(), models);
         }
