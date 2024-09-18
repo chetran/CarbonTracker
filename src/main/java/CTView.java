@@ -2,7 +2,10 @@ import javax.swing.*;
 import java.awt.*;
 
 public class CTView extends JPanel {
+
     public CTView() {
-        setBackground(Color.RED);
+
+        setSize(500, 350);
+        setBackground(Color.blue);
     }
 }
