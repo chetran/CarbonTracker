@@ -102,21 +102,21 @@ public class CTController extends JFrame {
         gbc.gridwidth = 2;
         panel.add(calculateButton, gbc);
 
-            // Label to display result
-            resultLabel = new JLabel("Carbon Emission: ", SwingConstants.CENTER);
-            resultLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
-            resultLabel.setForeground(Color.DARK_GRAY);
+        // Label to display result
+        resultLabel = new JLabel("Carbon Emission: ", SwingConstants.CENTER);
+        resultLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        resultLabel.setForeground(Color.DARK_GRAY);
 
-            gbc.gridx = 0;
-            gbc.gridy = 5;
-            gbc.gridwidth = 2;
-            panel.add(resultLabel, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        gbc.gridwidth = 2;
+        panel.add(resultLabel, gbc);
 
-            // Add panel to the frame
-            add(panel);
+        // Add panel to the frame
+        add(panel);
 
-            setVisible(true);
-        }
+        setVisible(true);
+    }
     private void updateModelDropdown() {
         String selectedMake = (String) carMakeDropdown.getSelectedItem();
         carModelDropdown.removeAllItems();

@@ -34,7 +34,7 @@ public class CarbonWrapper {
     public static void main(String[] args) {
         // For test purposes
 
-        CarbonWrapper cw = new CarbonWrapper("UNUVzogK1xMZ3MgEu3BQ");
+        CarbonWrapper cw = new CarbonWrapper();
         Scanner scanner = new Scanner(System.in);
         String make ="";
         String model = "";
@@ -66,13 +66,13 @@ public class CarbonWrapper {
         System.out.print("Enter how far you've traveled (km): ");
         int km = scanner.nextInt(); // Reads a line of text
 
-        JSONObject json = cw.estimateCarEmission(make, model, year, km).getJSONObject("data").getJSONObject("attributes");
+        int emission = cw.estimateCarEmission(make, model, year, km);
         System.out.println(String.format("""
                 ------------------------------------------
                 Car: %s %s %d, Distance: %d km,
                 has an estimated CO2 Emission of %d g
                 ------------------------------------------
-                """, make, model, json.getInt("vehicle_year") , km, json.getInt("carbon_g")));
+                """, make, model, year , km, emission));
 
 
         /*
@@ -114,7 +114,7 @@ public class CarbonWrapper {
         return vehicles.get(make).get(model).keySet();
     }
 
-    public JSONObject estimateCarEmission(String make, String model, int year,  int km) {
+    public int estimateCarEmission(String make, String model, int year,  int km) {
         String jsonData = String.format("""
                 {
                   "type": "vehicle",
@@ -123,7 +123,7 @@ public class CarbonWrapper {
                   "vehicle_model_id": "%s"
                 }
                 """, km, vehicles.get(make).get(model).get(year));
-        return POSTRequest("estimates", jsonData);
+        return POSTRequest("estimates", jsonData).getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
     }
 
     private void apiChecker() {
