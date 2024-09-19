@@ -1,60 +1,47 @@
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 public class CTModel {
-    private HashMap<String, HashMap<String, String>> carData;
-    private String make;
-    public CTModel()
+    private CarbonWrapper carbonWrapper;
+    private String carMake, carModel, carYear;
+    private int distance;
+
+    public CTModel(String apiKey)
     {
-        loadCarDataFromFile();
-    }
-    private void loadCarDataFromFile() {
-        //this one won't work!!!!
-        try (FileInputStream fileIn = new FileInputStream("");
-             ObjectInputStream in = new ObjectInputStream(fileIn)) {
-            this.carData = (HashMap<String, HashMap<String, String>>) in.readObject();
-            System.out.println("Car data loaded from file.");
-        } catch (Exception e) {
-            System.err.println("Error loading car data: " + e.getMessage());
-        }
-    }
-    // get and set temp added suspect future use when communicating with api.
-    public void setMake(String make)
-    {
-        this.make = make;
-    }
-    public String getMake()
-    {
-        return make;
+        carbonWrapper = new CarbonWrapper(apiKey);
     }
 
-    public HashMap<String, HashMap<String, String>> getCarData() {
-        return carData;
-    }
-    public List<String> getCarModel(String make)
+    public Set<String> getAllMakes()
     {
-        if (make != null) {
-            HashMap<String, String> modelsMap = carData.get(make.toLowerCase());
-            // Sort the models alphabetically
-            List<String> sortedModels = new ArrayList<>(modelsMap.keySet());
-            Collections.sort(sortedModels);  // Sort models alphabetically
-            return sortedModels;
-        }
-        return null; //should be a correct throw and stuff later on
+        return carbonWrapper.getAllMakes();
     }
-    //calc it when button is pressed
-    public void calcCarCarbonEmission()
+    public Set<String> getModelsFromMake()
     {
+        return carbonWrapper.getModels(carMake);
+    }
+    public Set<String> getYearsFromModel()
+    {
+        return carbonWrapper.getModelYears(this.carMake, this.carModel);
+    }
+    public void setMake(String carMake)
+    {
+        this.carMake = carMake;
+    }
+    public void setModel(String carModel)
+    {
+        this.carModel = carModel;
+    }
+    public void setCarYear(String carYear)
+    {
+        this.carYear = carYear;
+    }
 
-
-    }
-    //give it to the view
-    public int getCarCarbonEmission() throws Exception
+    public void setDistance(Integer distance)
     {
-        return 0;
+        this.distance = distance;
+    }
+
+    public int getCarCarbonEmission()
+    {
+        return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
     }
 }
