@@ -104,6 +104,8 @@ private void handleCreateUser() {
     if (userManager.userExists(username)) {
         JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
     } else {
+        // Create the new user (Added default data for emission, for testing)
+        userManager.createUser(username, password, 300); 
         JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
     }
 }
