@@ -1,21 +1,49 @@
 import javax.swing.*;
 
+/*
+  *** = (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+ */
+
 public class CTController extends JFrame {
     private CTModel model;
     private CTView view;
+    private LoginView loginView;
+    private UserView userView;
+    private UserModel userModel;
+    private UserManager userManager;
+
     public CTController(CTModel model) {
         this.model = model;
+
+         this.loginView = new LoginView();
+         this.userView = new UserView();
+         this.view = new CTView(model.getAllMakes());
+ 
+         // Initialize user manager (Here we could get data from a database, change however needed to make it work)
+         this.userManager = new UserManager();
+ 
+         // For LoginView
+         loginView.setLoginAction(e -> handleLogin());
+         loginView.setCreateUserAction(e -> handleCreateUser());
+
+            // For UserView
+        userView.setLogoutAction(e -> showLoginPanel());
+        userView.setCarEmissionAction(e -> showCarEmissionPanel());
+
         view = new CTView(model.getAllMakes());
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
         view.setCalcAction(e -> calcCarbonEmission());
+        view.setReturnToUserInfoAction(e -> showUserPanel()); // For return to User info panel/screen
+
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocation(100, 100);
         setSize(800, 400);
 
-        add(view);
-
+        // Start off with login screen
+        setContentPane(loginView);
         setVisible(true);
+
     }
     private void updateModelDropdown() {
         String selectedMake = view.getSelectedMake();
@@ -46,4 +74,62 @@ public class CTController extends JFrame {
         }
 
     }
+
+
+ // Handle the login process
+ private void handleLogin() {
+    String username = loginView.getUsername();
+    String password = loginView.getPassword();
+
+    // Authenticate user
+    if (userManager.authenticateUser(username, password)) {
+        userModel = userManager.getUser(username);
+        userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
+
+        // Switch to user info panel after login
+        setContentPane(userView);
+        revalidate();
+        repaint();
+    } else {
+        JOptionPane.showMessageDialog(this, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
+    }
+}
+
+// Handle user creation  ***
+private void handleCreateUser() {
+    String username = loginView.getUsername();
+    String password = loginView.getPassword();
+
+    // Check if the username is available ( We could improve on this since same name should be allowed) ***
+    if (userManager.userExists(username)) {
+        JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
+    } else {
+        JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
+    }
+}
+
+// Show the login panel
+private void showLoginPanel() {
+    setContentPane(loginView);
+    revalidate();
+    repaint();
+}
+
+// Show the car emission tracker panel
+private void showCarEmissionPanel() {
+    setContentPane(view);
+    revalidate();
+    repaint();
+}
+
+// Show the user information panel
+private void showUserPanel() {
+    setContentPane(userView);
+    revalidate();
+    repaint();
+}
+
+    
+
+
 }
