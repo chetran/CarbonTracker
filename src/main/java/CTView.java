@@ -13,7 +13,8 @@ public class CTView extends JPanel {
     private JTextField distanceInput;
     private JLabel resultLabel;
     private JButton calculateButton;
-
+    private JButton returnToUserInfoButton; 
+    
     public CTView(Set<String> makes) {
         setSize(800, 400);
         setupUI(makes);
@@ -31,6 +32,10 @@ public class CTView extends JPanel {
 
     public void setCalcAction(ActionListener a) {
         calculateButton.addActionListener(a);
+    }
+
+    public void setReturnToUserInfoAction(ActionListener action) {
+        returnToUserInfoButton.addActionListener(action);
     }
 
     public String getSelectedMake() {
@@ -158,6 +163,13 @@ public class CTView extends JPanel {
         gbc.gridy = 5;
         gbc.gridwidth = 2;
         add(calculateButton, gbc);
+
+
+         // Return to User Info Button 
+        returnToUserInfoButton = new JButton("Return to User Info");
+        gbc.gridy = 7;
+        add(returnToUserInfoButton, gbc);
+
 
         // Label to display result
         resultLabel = new JLabel("Carbon Emission: ", SwingConstants.CENTER);

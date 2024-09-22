@@ -33,7 +33,6 @@ public class CarbonWrapper {
 
     public static void main(String[] args) {
         // For test purposes
-
         CarbonWrapper cw = new CarbonWrapper();
         Scanner scanner = new Scanner(System.in);
         String make ="";
