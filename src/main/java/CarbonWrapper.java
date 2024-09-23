@@ -1,4 +1,5 @@
 import POJO.CarbonInfo;
+import org.json.JSONObject;
 
 import java.io.*;
 import java.util.HashMap;
@@ -21,43 +22,7 @@ public class CarbonWrapper {
         // For test purposes
         CarbonWrapper cw = new CarbonWrapper("7jjUps6OEDbltYqmvAWO0Q");
         Scanner scanner = new Scanner(System.in);
-        String make ="";
-        String model = "";
-        String year = "";
-
-        for (String m : cw.getAllMakes()) {
-            System.out.print(m+ ", ");
-        }
-        System.out.println();
-
-        System.out.print("Enter your vehicle make: ");
-        make = scanner.nextLine(); // Reads a line of text
-
-        for (String m : cw.getModels(make)) {
-            System.out.print(m+ ", ");
-        }
-        System.out.println();
-
-        System.out.print("Enter your vehicle model: ");
-        model = scanner.nextLine(); // Reads a line of text
-
-        System.out.println(String.format("%s %s, supported year models: ", make, model));
-        for (String y : cw.getModelYears(make, model)) {
-            System.out.println(" -" + y);
-        }
-        System.out.print("Enter your model year: ");
-        year = scanner.nextLine();
-
-        System.out.print("Enter how far you've traveled (km): ");
-        int km = scanner.nextInt(); // Reads a line of text
-
-        int emission = cw.estimateCarEmission(make, model, year, km);
-        System.out.println(String.format("""
-                ------------------------------------------
-                Car: %s %s %s, Distance: %d km,
-                has an estimated CO2 Emission of %d g
-                ------------------------------------------
-                """, make, model, year , km, emission));
+        System.out.println(cw.estimateEleEmission("1", "se"));
 
     }
 
@@ -82,7 +47,21 @@ public class CarbonWrapper {
                   "vehicle_model_id": "%s"
                 }
                 """, km, vehicles.get(make).get(model).get(year));
-        return cHTTPs.POSTRequest("estimates", jsonData).getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
+        JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", jsonData));
+        return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
+    }
+
+    public int estimateEleEmission(String kwh, String country) {
+        String stringJson = String.format("""
+                {
+                    "type": "electricity",
+                    "electricity_unit": "kwh",
+                    "electricity_value": %s,
+                    "country": "%s"
+                }
+                """, Integer.valueOf(kwh), country);
+        JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
+        return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
     }
 
     private void loadVehicles() {
