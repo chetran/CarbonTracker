@@ -1,5 +1,6 @@
 import POJO.CarbonInfo;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONObject;
 
 public class CTJsonConverter {
         public static CarbonInfo[] getList(String stringList) {
@@ -11,5 +12,9 @@ public class CTJsonConverter {
                 e.printStackTrace();
             }
             return null;
+        }
+
+        public static JSONObject getJson(String stringjson) {
+            return new JSONObject(stringjson);
         }
 }

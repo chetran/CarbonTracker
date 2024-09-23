@@ -1,5 +1,3 @@
-import org.json.JSONObject;
-
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -9,15 +7,13 @@ import java.nio.charset.StandardCharsets;
 public class CarbonHTTP {
     private final String apiKey;
     private final HttpClient client;
-
     public CarbonHTTP(String apiKey) {
         this.apiKey = apiKey;
         this.client = HttpClient.newHttpClient();
         apiChecker();
 
     }
-
-    public JSONObject POSTRequest(String type, String jsonString) {
+    public String POSTRequest(String type, String jsonString) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://www.carboninterface.com/api/v1/" + type))
                 .header("Authorization", "Bearer " + apiKey)
@@ -27,13 +23,12 @@ public class CarbonHTTP {
 
         try {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            return new JSONObject(response.body());
+            return response.body();
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return new JSONObject("{false}");
+        return "{false}";
     }
-
     private void apiChecker() {
         if (this.apiKey == null || this.apiKey.isEmpty()) {
             throw new IllegalArgumentException("API key missing.");
@@ -43,7 +38,6 @@ public class CarbonHTTP {
         }
         System.out.println("Valid API Key");
     }
-
     public String GETRequest(String type) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://www.carboninterface.com/api/v1/" + type))
@@ -60,9 +54,4 @@ public class CarbonHTTP {
         }
         return "{\"message\":\"failed to send GET request\"}";
     }
-
-
-
-
-
 }
