@@ -77,7 +77,7 @@ public class CTView extends JPanel {
     public void updateModelYear(Set<String> years) {
         carYearDropdown.removeAllItems();
         for (String carModelYear : sortItems(years)) {
-            carYearDropdown.addItem(carModelYear.toString());
+            carYearDropdown.addItem(carModelYear);
         }
     }
 

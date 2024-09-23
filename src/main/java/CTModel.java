@@ -8,7 +8,7 @@ public class CTModel {
 
     public CTModel(String apiKey) {
         carbonWrapper = new CarbonWrapper(apiKey);
-
+        /*
         String url = System.getenv("DB_URL");
         String user = System.getenv("DB_USER");
         String password = System.getenv("DB_PASSWORD");
@@ -19,6 +19,7 @@ public class CTModel {
 
         databaseWrapper = new DatabaseWrapper(url, user, password);
         databaseWrapper.connect();
+         */
     }
 
     public Set<String> getAllMakes() {
