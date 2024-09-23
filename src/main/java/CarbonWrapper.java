@@ -1,40 +1,25 @@
 import POJO.CarbonInfo;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.json.JSONObject;
 
 import java.io.*;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.Set;
 
 public class CarbonWrapper {
-    private final String apiKey;
-    private final HttpClient client;
-    private final ObjectMapper objectMapper;
+    private final CarbonHTTP cHTTPs;
     private HashMap<String, HashMap<String, HashMap<String, String>>> vehicles;
-
     public CarbonWrapper() {
         this(System.getenv("CarbonAPI"));
     }
     public CarbonWrapper(String apiKey) {
-        this.apiKey = apiKey;
-        this.client = HttpClient.newHttpClient();
-        this.objectMapper = new ObjectMapper();
+        this.cHTTPs = new CarbonHTTP(apiKey);
         this.vehicles = new HashMap<>();
-        apiChecker();
         loadVehicles();
 
     }
-
     public static void main(String[] args) {
         // For test purposes
-
-        CarbonWrapper cw = new CarbonWrapper();
+        CarbonWrapper cw = new CarbonWrapper("7jjUps6OEDbltYqmvAWO0Q");
         Scanner scanner = new Scanner(System.in);
         String make ="";
         String model = "";
@@ -46,7 +31,7 @@ public class CarbonWrapper {
         System.out.println();
 
         System.out.print("Enter your vehicle make: ");
-        make = scanner.nextLine().toLowerCase(); // Reads a line of text
+        make = scanner.nextLine(); // Reads a line of text
 
         for (String m : cw.getModels(make)) {
             System.out.print(m+ ", ");
@@ -54,7 +39,7 @@ public class CarbonWrapper {
         System.out.println();
 
         System.out.print("Enter your vehicle model: ");
-        model = scanner.nextLine().toLowerCase(); // Reads a line of text
+        model = scanner.nextLine(); // Reads a line of text
 
         System.out.println(String.format("%s %s, supported year models: ", make, model));
         for (String y : cw.getModelYears(make, model)) {
@@ -69,36 +54,10 @@ public class CarbonWrapper {
         int emission = cw.estimateCarEmission(make, model, year, km);
         System.out.println(String.format("""
                 ------------------------------------------
-                Car: %s %s %d, Distance: %d km,
+                Car: %s %s %s, Distance: %d km,
                 has an estimated CO2 Emission of %d g
                 ------------------------------------------
                 """, make, model, year , km, emission));
-
-
-        /*
-        CarbonWrapper cw = new CarbonWrapper();
-        CarbonInfo[] a = cw.getList("vehicle_makes");
-        System.out.println(a[6]);
-        CarbonInfo[] modelList  = cw.getList("vehicle_makes/" + a[6].data.id + "/vehicle_models");
-        HashMap<String, Set<Integer>> volvo_models = new HashMap<>();
-        for (CarbonInfo model : modelList) {
-            if (volvo_models.containsKey(model.data.attributes.name)) {
-                volvo_models.get(model.data.attributes.name).add(model.data.attributes.year);
-            } else {
-                Set<Integer> model_years = new HashSet<>();
-                model_years.add(model.data.attributes.year);
-                volvo_models.put(model.data.attributes.name, model_years);
-            }
-        }
-
-        for (String model : volvo_models.keySet()) {
-            System.out.println(model + ": ");
-            for (int i : volvo_models.get(model)) {
-                System.out.println(" -" + i);
-            }
-        }
-
-         */
 
     }
 
@@ -123,17 +82,7 @@ public class CarbonWrapper {
                   "vehicle_model_id": "%s"
                 }
                 """, km, vehicles.get(make).get(model).get(year));
-        return POSTRequest("estimates", jsonData).getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
-    }
-
-    private void apiChecker() {
-        if (this.apiKey == null || this.apiKey.isEmpty()) {
-            throw new IllegalArgumentException("API key missing.");
-        }
-        if (GETRequest("auth").strip().equals("HTTP Token: Access denied.")) {
-            throw new IllegalArgumentException("Not a valid API key.");
-        }
-        System.out.println("Valid API Key");
+        return cHTTPs.POSTRequest("estimates", jsonData).getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
     }
 
     private void loadVehicles() {
@@ -151,55 +100,11 @@ public class CarbonWrapper {
         }
     }
 
-    private JSONObject POSTRequest(String type, String jsonString) {
-        HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("https://www.carboninterface.com/api/v1/" + type))
-            .header("Authorization", "Bearer " + apiKey)
-            .header("Content-Type",     "application/json")
-            .POST(HttpRequest.BodyPublishers.ofString(jsonString, StandardCharsets.UTF_8)) // Set the request body
-            .build();
-
-        try {
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            return new JSONObject(response.body());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return new JSONObject("{false}");
-    }
-
-    private String GETRequest(String type) {
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://www.carboninterface.com/api/v1/" + type))
-                .header("Authorization", "Bearer " + this.apiKey)
-                .header("Content-Type", "application/json")
-                .build();
-
-        // Send the request and receive the response
-        try {
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            return response.body();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return "{\"message\":\"failed to send GET request\"}";
-    }
-
-    private CarbonInfo[] getList(String type) {
-        String list = GETRequest(type);
-        try {
-            return objectMapper.readValue(list, CarbonInfo[].class);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
-
     private void getAllVehicles() {
-        CarbonInfo[] vehicleMakes = getList("vehicle_makes");
+        CarbonInfo[] vehicleMakes = CTJsonConverter.getList(cHTTPs.GETRequest("vehicle_makes"));
         // Not very efficient process however it shouldn't be used that often
         for (CarbonInfo make : vehicleMakes) {
-            CarbonInfo[] modelList  = getList("vehicle_makes/" + make.data.id + "/vehicle_models");
+            CarbonInfo[] modelList  = CTJsonConverter.getList("vehicle_makes/" + make.data.id + "/vehicle_models");
             HashMap<String, HashMap<String, String>> models = new HashMap<>();
             HashMap<String, String> modelyear = new HashMap<>();
             for (CarbonInfo model : modelList ) {
