@@ -1,7 +1,7 @@
 import POJO.CarbonInfo;
 import org.json.JSONObject;
 
-import java.io.*;
+import java.io.File;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.Set;
@@ -14,9 +14,14 @@ public class CarbonWrapper {
     }
     public CarbonWrapper(String apiKey) {
         this.cHTTPs = new CarbonHTTP(apiKey);
-        this.vehicles = new HashMap<>();
-        loadVehicles();
-
+        String path = "assets/vehicles.ser";
+        File file = new File(path);
+        if (file.exists()) {
+            this.vehicles = CarbonFileManager.loadVehicles(path);
+        } else {
+            getAllVehicles();
+            CarbonFileManager.serializeData(vehicles);
+        }
     }
     public static void main(String[] args) {
         // For test purposes
@@ -63,27 +68,12 @@ public class CarbonWrapper {
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
         return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
     }
-
-    private void loadVehicles() {
-        File file = new File("assets/vehicles.ser");
-        if (!file.exists()) {
-            System.out.println("Need to retrieve all vehicle makes & models.");
-            getAllVehicles();
-            System.out.println("Successfully retrieved all vehicle makes & models");
-        }
-        try (FileInputStream fileIn = new FileInputStream("assets/vehicles.ser");
-             ObjectInputStream in = new ObjectInputStream(fileIn)) {
-            vehicles = (HashMap) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-    }
-
     private void getAllVehicles() {
+        this.vehicles = new HashMap<>();
         CarbonInfo[] vehicleMakes = CTJsonConverter.getList(cHTTPs.GETRequest("vehicle_makes"));
         // Not very efficient process however it shouldn't be used that often
         for (CarbonInfo make : vehicleMakes) {
-            CarbonInfo[] modelList  = CTJsonConverter.getList("vehicle_makes/" + make.data.id + "/vehicle_models");
+            CarbonInfo[] modelList  = CTJsonConverter.getList(cHTTPs.GETRequest("vehicle_makes/" + make.data.id + "/vehicle_models"));
             HashMap<String, HashMap<String, String>> models = new HashMap<>();
             HashMap<String, String> modelyear = new HashMap<>();
             for (CarbonInfo model : modelList ) {
@@ -94,16 +84,6 @@ public class CarbonWrapper {
             }
             vehicles.put(make.data.attributes.name, models);
         }
-        serializeData();
-    }
 
-    private void serializeData() {
-        try (FileOutputStream fileOut = new FileOutputStream("assets/vehicles.ser");
-             ObjectOutputStream out = new ObjectOutputStream(fileOut)) {
-            out.writeObject(vehicles);
-            System.out.println("vehicles data serialized successfully!");
-        } catch (IOException i) {
-            i.printStackTrace();
-        }
     }
 }
