@@ -68,9 +68,9 @@ public class EEView extends JPanel {
         gbc.gridwidth = 2;
         add(titleLabel, gbc);
 
-        // Car make dropdown (sorted alphabetically)
-        List<String> sortedMakes = sortItems(countries);
-        countryDropdown = new JComboBox<>(sortedMakes.toArray(new String[0]));
+        // Country dropdown (sorted alphabetically)
+        List<String> sortedCountries = sortItems(countries);
+        countryDropdown = new JComboBox<>(sortedCountries.toArray(new String[0]));
         countryDropdown.setToolTipText("Select the country you reside in");
 
         gbc.gridwidth = 1;
@@ -81,7 +81,7 @@ public class EEView extends JPanel {
         gbc.gridy = 1;
         add(countryDropdown, gbc);
 
-        // Distance input field
+        // Usage input field
         kwhInput = new JTextField();
         kwhInput.setToolTipText("Enter the electrical usage in kwh (e.g., 100)");
 
@@ -99,7 +99,7 @@ public class EEView extends JPanel {
         calculateButton.setFont(new Font("SansSerif", Font.BOLD, 12));
         calculateButton.setBackground(new Color(70, 130, 180)); // Steel blue color
         calculateButton.setForeground(Color.BLACK); // White text
-        calculateButton.setToolTipText("Click to calculate the carbon emissions");
+        calculateButton.setToolTipText("Click to calculate the electrical carbon emissions");
         calculateButton.setFocusPainted(false); // Remove focus border
 
 
