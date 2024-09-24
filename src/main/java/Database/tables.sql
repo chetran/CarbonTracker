@@ -23,9 +23,9 @@ CREATE TABLE RegisteredEmissions(
     username TEXT NOT NULL,
     emission INT NOT NULL,
     make TEXT NOT NULL,
-     model TEXT NOT NULL,
+    model TEXT NOT NULL,
     year INT NOT NULL,
-    dateOfRegisterion DATE NOT NULL,
+    dateOfRegisterion TIMESTAMP NOT NULL,
     distance INT NOT NULL,
 
     PRIMARY KEY(username,dateOfRegisterion), -- can only have one trip registered for the same time and user
