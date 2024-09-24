@@ -1,10 +1,61 @@
 import javax.swing.*;
 
+/*
+  *** = (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+ */
+
 public class CTController extends JFrame {
     private CTModel model;
     private CTView view;
+    private LoginView loginView;
+    private UserView userView;
+    private UserModel userModel;
+    private UserManager userManager;
+    
+    /* Test when the database, model and carbonWrapper is updated
+    private EEModel eModel;
+    private EEView eView;
+    private Set<String> countries;
+    */
+
     public CTController(CTModel model) {
+
+        /* For testing only
+        this.countries = new HashSet<>();
+        countries.add("Sweden");
+        countries.add("Norway");
+        countries.add("Finland");
+        countries.add("Denmark");
+        countries.add("Iceland");
+        */
+
         this.model = model;
+
+         this.loginView = new LoginView();
+         this.userView = new UserView();
+         this.view = new CTView(model.getAllMakes());
+ 
+        // This part works with hardcoded set<String> of countries, Logic group needs to take care of database and EEModel.
+        /*
+        this.eView = new EEView(countries);
+        eView.setReturnToUserInfoAction(e -> showUserPanel());
+        eView.setCalcAction(e -> calcElectricalEmission());
+        */   
+     
+
+
+         // Initialize user manager (Here we could get data from a database, change however needed to make it work)
+         this.userManager = new UserManager();
+ 
+         // For LoginView
+         loginView.setLoginAction(e -> handleLogin());
+         loginView.setCreateUserAction(e -> handleCreateUser());
+
+            // For UserView
+        userView.setLogoutAction(e -> showLoginPanel());
+        userView.setCarEmissionAction(e -> showCarEmissionPanel());
+        userView.setElectricityEmissionAction(e -> showElectricalEmissionPanel());
+
         view = new CTView(model.getAllMakes());
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -46,4 +97,93 @@ public class CTController extends JFrame {
         }
 
     }
+
+    /* This is just a place holder method, not sure how  the logic group intends to do it, 
+       incase it is similar to the car carbon calc then it should work¨
+
+    private void calcElectricalEmission(){
+        Integer usage = eView.getKWH();
+        String country = eView.getSelectedCountry();
+        if(country != null && usage >= 0)
+        {
+            eModel.setCountry(country);
+            eModel.setElectricalUsage(usage);
+            eView.updateEmission (eModel.getElectricalEmission());
+
+        }
+        else {
+            throw new IllegalArgumentException("The inputted distance is not valid");
+        }
+
+    }
+    */
+
+ // Handle the login process
+ private void handleLogin() {
+    String username = loginView.getUsername();
+    String password = loginView.getPassword();
+
+    // Authenticate user
+    if (userManager.authenticateUser(username, password)) {
+        userModel = userManager.getUser(username);
+        userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
+
+        // Switch to user info panel after login
+        setContentPane(userView);
+        revalidate();
+        repaint();
+    } else {
+        JOptionPane.showMessageDialog(this, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
+    }
+}
+
+// Handle user creation  ***
+private void handleCreateUser() {
+    String username = loginView.getUsername();
+    String password = loginView.getPassword();
+
+    // Check if the username is available ( We could improve on this since same name should be allowed) ***
+    if (userManager.userExists(username)) {
+        JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
+    } else {
+        // Create the new user (Added default data for emission, for testing)
+        userManager.createUser(username, password, 300); 
+        JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
+    }
+}
+
+// Show the login panel
+private void showLoginPanel() {
+    setContentPane(loginView);
+    revalidate();
+    repaint();
+}
+
+// Show the car emission tracker panel
+private void showCarEmissionPanel() {
+    setContentPane(view);
+    revalidate();
+    repaint();
+}
+
+
+// Show the electrical emission tracker panel, uncomment when all logic parts have been updated.
+/*
+private void showElectricalEmissionPanel() {
+    setContentPane(eView);
+    revalidate();
+    repaint();
+}
+*/
+
+// Show the user information panel
+private void showUserPanel() {
+    setContentPane(userView);
+    revalidate();
+    repaint();
+}
+
+    
+
+
 }
