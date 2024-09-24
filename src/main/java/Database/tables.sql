@@ -25,10 +25,10 @@ CREATE TABLE RegisteredEmissions(
     make TEXT NOT NULL,
     model TEXT NOT NULL,
     year INT NOT NULL,
-    dateOfRegisterion TIMESTAMP NOT NULL,
+    dateOfRegistration TIMESTAMP NOT NULL,
     distance INT NOT NULL,
 
-    PRIMARY KEY(username,dateOfRegisterion), -- can only have one trip registered for the same time and user
+    PRIMARY KEY(username,dateOfRegistration), -- can only have one trip registered for the same time and user
     FOREIGN KEY (username) REFERENCES Users (name),
     FOREIGN KEY (make, model, year) REFERENCES CarModels
 
