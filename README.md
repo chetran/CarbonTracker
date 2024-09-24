@@ -41,7 +41,10 @@ As a team, we find two main challenges in our project. First, finding the right 
 
 ## Visuals
 
-(Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.)
+### Sprint 1
+Our product lets users estimate the carbon emissions from their vehicle use. By selecting their car’s make, model, year, and entering the distance they've driven, it calculates how much CO2 they've produced. 
+
+![mvp1](assets/images/mvp1.png)
 
 ## Installation
 
