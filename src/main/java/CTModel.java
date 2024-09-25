@@ -1,10 +1,7 @@
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.Timestamp;
+import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -130,10 +127,39 @@ public class CTModel {
     public void setDistance(Integer distance) {
         this.distance = distance;
     }
+    public String getVechicleId()
+    {
+
+        Connection connection = databaseWrapper.connect();
+        String vehicleId = "";
+
+        if (connection != null) {
+            try {
+                String query = "SELECT id FROM CarModels WHERE make = ? AND model = ? AND year = ?";
+                PreparedStatement stmt = connection.prepareStatement(query);
+                stmt.setString(1, this.carMake);
+                stmt.setString(2, this.carModel);
+                stmt.setInt(3, Integer.parseInt(this.carYear));
+                ResultSet rs = stmt.executeQuery();
+
+                if (rs.next()) {
+                    vehicleId = (rs.getString("id"));
+                }
+
+                stmt.close();
+                connection.close();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println("Failed to connect to the database.");
+        }
+        return vehicleId;
+    }
 
     // Carbon emission estimation via the API can still use CarbonWrapper
     public int getCarCarbonEmission() {
-        return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+        return carbonWrapper.estimateCarEmission(getVechicleId(), this.distance);
     }
     public JSONArray EmissionResponse()
     {
@@ -154,7 +180,8 @@ public class CTModel {
             Connection connection = databaseWrapper.connect();
             connection.setAutoCommit(false);  // Enable transaction management
 
-                String registerEmissionsSQL = "INSERT INTO RegisteredEmissions (username,emission,make,model,year,dateOfRegistration, distance) VALUES (?,?,?, ?,?, ?,?); ON CONFLICT (make) DO NOTHING";
+                String registerEmissionsSQL = "INSERT INTO RegisteredEmissions (username,emission,make,model,year,dateOfRegistration, distance) VALUES (?,?,?, ?,?, ?,?); ";
+                //ON CONFLICT (make) DO NOTHING
                 PreparedStatement registerEmissionStmt = connection.prepareStatement(registerEmissionsSQL);
                 // Add make insert to batch
                 registerEmissionStmt.setString(1, user);
@@ -167,15 +194,21 @@ public class CTModel {
                 registerEmissionStmt.setInt(7,distance);
 
                 // Execute batch insert for a registeredEmissionCalculation
-                registerEmissionStmt.executeBatch();
+                //registerEmissionStmt.executeBatch();
 
+            int rowsInserted = registerEmissionStmt.executeUpdate();
+            if (rowsInserted > 0) {
+                System.out.println("New rows were inserted successfully!");
+            }
                 // Commit transaction
-                connection.commit();
-                System.out.println("An emissionregistration successfully inserted into the database.");
+            connection.commit();
+            registerEmissionStmt.close();
+            connection.close();
 
-
-        } catch (Exception e) {
+        } catch (SQLException e) {
             e.printStackTrace();
+            System.out.println("couldn't insert emission into database");
         }
     }
 }
+

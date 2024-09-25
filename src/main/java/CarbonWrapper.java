@@ -9,7 +9,6 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.Scanner;
 import java.util.Set;
 
 public class CarbonWrapper {
@@ -27,13 +26,13 @@ public class CarbonWrapper {
         this.objectMapper = new ObjectMapper();
         this.vehicles = new HashMap<>();
         apiChecker();
-        loadVehicles();
+        //loadVehicles();
 
     }
 
     public static void main(String[] args) {
         // For test purposes
-
+/*
         CarbonWrapper cw = new CarbonWrapper();
         Scanner scanner = new Scanner(System.in);
         String make ="";
@@ -99,20 +98,28 @@ public class CarbonWrapper {
         }
 
          */
+
     }
+
     public Set<String> getAllMakes() {
         return vehicles.keySet();
     }
+
+
 
     public Set<String> getModels(String make) {
         return vehicles.get(make).keySet();
     }
 
+
     public Set<String> getModelYears(String make, String model) {
         return vehicles.get(make).get(model).keySet();
     }
 
-    public int estimateCarEmission(String make, String model, String year,  int km) {
+
+    public int estimateCarEmission(String vehicleId,  int km) {
+
+
         String jsonData = String.format("""
                 {
                   "type": "vehicle",
@@ -120,8 +127,10 @@ public class CarbonWrapper {
                   "distance_value": %d,
                   "vehicle_model_id": "%s"
                 }
-                """, km, vehicles.get(make).get(model).get(year));
+                """, km, vehicleId);
         return POSTRequest("estimates", jsonData).getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
+
+
     }
 
     private void apiChecker() {
@@ -148,6 +157,7 @@ public class CarbonWrapper {
             e.printStackTrace();
         }
     }
+
 
     private JSONObject POSTRequest(String type, String jsonString) {
         HttpRequest request = HttpRequest.newBuilder()
@@ -211,6 +221,7 @@ public class CarbonWrapper {
         serializeData();
     }
 
+
     private void serializeData() {
         try (FileOutputStream fileOut = new FileOutputStream("assets/vehicles.ser");
              ObjectOutputStream out = new ObjectOutputStream(fileOut)) {
@@ -220,4 +231,6 @@ public class CarbonWrapper {
             i.printStackTrace();
         }
     }
+
+
 }
