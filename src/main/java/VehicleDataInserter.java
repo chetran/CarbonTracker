@@ -15,6 +15,7 @@ public class VehicleDataInserter {
     private final String apiKey;
     private final HttpClient client;
     private final ObjectMapper objectMapper;
+    private CTModel model;
     private final DatabaseWrapper dbWrapper;  // Use DatabaseWrapper for connection
 
     public VehicleDataInserter(String apiKey, DatabaseWrapper dbWrapper) {
@@ -22,6 +23,7 @@ public class VehicleDataInserter {
         this.client = HttpClient.newHttpClient();
         this.objectMapper = new ObjectMapper();
         this.dbWrapper = dbWrapper;
+        this.model = new CTModel(apiKey);
     }
 
     // Method to insert vehicle makes and models into the database
@@ -158,5 +160,6 @@ public class VehicleDataInserter {
         // Insert vehicle data into the database
         inserter.insertVehicleDataIntoDatabase();
     }
+
 
 }

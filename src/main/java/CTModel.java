@@ -1,6 +1,11 @@
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -10,6 +15,7 @@ public class CTModel {
     private DatabaseWrapper databaseWrapper;
     private String carMake, carModel, carYear;
     private int distance;
+    private final String user = "Alice";
 
     // Constructor initializing CarbonWrapper and DatabaseWrapper
     public CTModel(String apiKey) {
@@ -128,5 +134,55 @@ public class CTModel {
     // Carbon emission estimation via the API can still use CarbonWrapper
     public int getCarCarbonEmission() {
         return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+    }
+    public JSONArray EmissionResponse()
+    {
+        JSONObject a = new JSONObject();
+        a.put("username",this.user);
+        a.put("emission",getCarCarbonEmission());
+        a.put("make",this.carMake);
+        a.put("model",this.carModel);
+        a.put("year",this.carYear);
+        a.put("dateOfRegistration", LocalDateTime.now());
+        a.put("Distance",this.distance);
+        return new JSONArray(a);
+    }
+    public void registerEmission()
+    {
+        try {
+            // Get database connection from DatabaseWrapper
+            Connection connection = databaseWrapper.connect();
+            connection.setAutoCommit(false);  // Enable transaction management
+
+            JSONArray response = EmissionResponse();
+
+            if (response != null) {
+                String registerEmissionsSQL = "INSERT INTO RegisteredEmissions (username,emission,make,model,year,dateOfRegistration, distance) VALUES (?,?,?, ?,?, ?,?); ON CONFLICT (make) DO NOTHING";
+
+                PreparedStatement registerEmissionStmt = connection.prepareStatement(registerEmissionsSQL);
+
+                // Add make insert to batch
+                registerEmissionStmt.setString(1, user);
+                registerEmissionStmt.setInt(2,getCarCarbonEmission());
+                registerEmissionStmt.setString(3,carMake);
+                registerEmissionStmt.setString(4,carModel);
+                registerEmissionStmt.setInt(4,Integer.parseInt(carYear));
+                Timestamp timestamp = Timestamp.valueOf(LocalDateTime.now());
+                registerEmissionStmt.setTimestamp(4, timestamp);
+                registerEmissionStmt.setInt(4,distance);
+
+                // Execute batch insert for CarMakes and CarModels
+                registerEmissionStmt.executeBatch();
+
+                // Commit transaction
+                connection.commit();
+                System.out.println("Vehicle data successfully inserted into the database.");
+            } else {
+                System.out.println("Failed to fetch vehicle makes.");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

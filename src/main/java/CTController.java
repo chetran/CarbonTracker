@@ -3,6 +3,7 @@ import javax.swing.*;
 public class CTController extends JFrame {
     private CTModel model;
     private CTView view;
+
     public CTController(CTModel model) {
         this.model = model;
         view = new CTView(model.getAllMakes());
@@ -39,6 +40,7 @@ public class CTController extends JFrame {
             model.setCarYear(carYear);
             model.setDistance(distance);
             view.updateEmission (model.getCarCarbonEmission());
+           model.registerEmission();
 
         }
         else {
