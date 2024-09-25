@@ -33,22 +33,22 @@ public class UserView extends JPanel {
         gbc.gridy = 3;
         add(carbonEmissionLabel, gbc);
 
-        logoutButton = new JButton("Logout");
-        gbc.gridy = 4;
-        gbc.gridwidth = 2;
-        add(logoutButton, gbc);
-
         carEmissionButton = new JButton("Car Emission Tracker");
-        gbc.gridy = 5;
+        gbc.gridy = 4;
         add(carEmissionButton, gbc);
 
         electricityEmissionButton = new JButton("Electricity Emission Tracker");
-        gbc.gridy = 6;
+        gbc.gridy = 5;
         add(electricityEmissionButton, gbc);
+
+        logoutButton = new JButton("Logout");
+        gbc.gridy = 6;
+        gbc.gridwidth = 2;
+        add(logoutButton, gbc);
     }
 
     public void setUserInfo(String name, int carbonEmission) {
-        nameLabel.setText("Name: " + name);
+        nameLabel.setText("Welcome: " + name);
         carbonEmissionLabel.setText("Monthly Carbon Emission: " + carbonEmission + "g CO2");
     }
 
