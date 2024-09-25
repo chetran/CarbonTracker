@@ -1,3 +1,5 @@
+import Models.CTModel;
+
 import java.io.File;
 import java.util.Scanner;
 public class Main {

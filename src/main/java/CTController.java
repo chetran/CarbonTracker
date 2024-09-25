@@ -1,3 +1,12 @@
+import ApiManager.CarbonFileManager;
+import Models.CTModel;
+import Models.EEModel;
+import Models.UserModel;
+import Views.CTView;
+import Views.EEView;
+import Views.LoginView;
+import Views.UserView;
+
 import javax.swing.*;
 import java.util.Set;
 
@@ -30,7 +39,7 @@ public class CTController extends JFrame {
         countries.add("Iceland");
         */
  
-        // This part works with hardcoded set<String> of countries, Logic group needs to take care of database and EEModel.
+        // This part works with hardcoded set<String> of countries, Logic group needs to take care of database and Models.EEModel.
         this.model = model;
         this.eModel = new EEModel("7jjUps6OEDbltYqmvAWO0Q");
         this.countries = CarbonFileManager.loadCountries("assets/supportedCountries.txt");
@@ -43,17 +52,14 @@ public class CTController extends JFrame {
         eView.setReturnToUserInfoAction(e -> showUserPanel());
         eView.setCalcAction(e -> calcElectricalEmission());
 
-     
-
-
          // Initialize user manager (Here we could get data from a database, change however needed to make it work)
          this.userManager = new UserManager();
  
-         // For LoginView
+         // For Views.LoginView
          loginView.setLoginAction(e -> handleLogin());
          loginView.setCreateUserAction(e -> handleCreateUser());
 
-            // For UserView
+            // For Views.UserView
         userView.setLogoutAction(e -> showLoginPanel());
         userView.setCarEmissionAction(e -> showCarEmissionPanel());
         userView.setElectricityEmissionAction(e -> showElectricalEmissionPanel()); // Uncomment when logic part is updated

@@ -1,3 +1,5 @@
+package ApiManager;
+
 import POJO.CarbonInfo;
 import org.json.JSONObject;
 
@@ -10,7 +12,7 @@ public class CarbonWrapper {
     private final CarbonHTTP cHTTPs;
     private HashMap<String, HashMap<String, HashMap<String, String>>> vehicles;
     public CarbonWrapper() {
-        this(System.getenv("CarbonAPI"));
+        this(System.getenv("ApiManager"));
     }
     public CarbonWrapper(String apiKey) {
         this.cHTTPs = new CarbonHTTP(apiKey);
