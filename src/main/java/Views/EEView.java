@@ -13,8 +13,7 @@ public class EEView extends JPanel {
     private JTextField kwhInput;
     private JLabel resultLabel;
     private JButton calculateButton;
-    private JButton returnToUserInfoButton; 
-    
+    private JButton returnToUserInfoButton;
     public EEView(Set<String> countries) {
         setSize(800, 400);
         setupUI(countries);
@@ -22,19 +21,12 @@ public class EEView extends JPanel {
     public void updateEmission (int value) {
         resultLabel.setText("Carbon Emission: " + value + "g CO2.");
     }
-
-    public void setCountryDropdownAction(ActionListener a) {
-        countryDropdown.addActionListener(a);
-    }
-
     public void setCalcAction(ActionListener a) {
         calculateButton.addActionListener(a);
     }
-
     public void setReturnToUserInfoAction(ActionListener action) {
         returnToUserInfoButton.addActionListener(action);
     }
-
     public String getSelectedCountry() {
         Object country = countryDropdown.getSelectedItem();
         if (country == null) {
@@ -42,7 +34,6 @@ public class EEView extends JPanel {
         }
         return country.toString();
     }
-
     public String getKWH() {
         try {
             return kwhInput.getText().strip();
@@ -52,7 +43,6 @@ public class EEView extends JPanel {
             return ""; // Or handle the error appropriately
         }
     }
-
 
     private void setupUI(Set<String> countries) {
         setLayout(new GridBagLayout());
@@ -95,7 +85,6 @@ public class EEView extends JPanel {
         gbc.gridy = 4;
         add(kwhInput, gbc);
 
-
         // Submit button
         calculateButton = new JButton("Calculate Emissions");
         calculateButton.setFont(new Font("SansSerif", Font.BOLD, 12));
@@ -104,18 +93,15 @@ public class EEView extends JPanel {
         calculateButton.setToolTipText("Click to calculate the electrical carbon emissions");
         calculateButton.setFocusPainted(false); // Remove focus border
 
-
         gbc.gridx = 0;
         gbc.gridy = 5;
         gbc.gridwidth = 2;
         add(calculateButton, gbc);
 
-
          // Return to User Info Button 
         returnToUserInfoButton = new JButton("Return to User Info");
         gbc.gridy = 7;
         add(returnToUserInfoButton, gbc);
-
 
         // Label to display result
         resultLabel = new JLabel("Carbon Emission: ", SwingConstants.CENTER);
@@ -127,7 +113,6 @@ public class EEView extends JPanel {
         gbc.gridwidth = 2;
         add(resultLabel, gbc);
     }
-
     private List<String> sortItems(Set<String> unsortedItems) {
         List<String> items = new ArrayList<>(unsortedItems);
         Collections.sort(items);

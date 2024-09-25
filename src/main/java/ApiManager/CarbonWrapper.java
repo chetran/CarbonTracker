@@ -32,19 +32,15 @@ public class CarbonWrapper {
         System.out.println(cw.estimateEleEmission("1", "se"));
 
     }
-
     public Set<String> getAllMakes() {
         return vehicles.keySet();
     }
-
     public Set<String> getModels(String make) {
         return vehicles.get(make).keySet();
     }
-
     public Set<String> getModelYears(String make, String model) {
         return vehicles.get(make).get(model).keySet();
     }
-
     public int estimateCarEmission(String make, String model, String year,  int km) {
         String jsonData = String.format("""
                 {
@@ -57,7 +53,6 @@ public class CarbonWrapper {
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", jsonData));
         return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
     }
-
     public int estimateEleEmission(String kwh, String country) {
         String stringJson = String.format("""
                 {

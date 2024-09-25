@@ -7,7 +7,6 @@ import java.awt.event.ActionListener;
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
     private JButton logoutButton, carEmissionButton, electricityEmissionButton;
-
     public UserView() {
         setupUserInfoUI();
     }
@@ -51,15 +50,12 @@ public class UserView extends JPanel {
         nameLabel.setText("Welcome: " + name);
         carbonEmissionLabel.setText("Monthly Carbon Emission: " + carbonEmission + "g CO2");
     }
-
     public void setLogoutAction(ActionListener logoutAction) {
         logoutButton.addActionListener(logoutAction);
     }
-
     public void setCarEmissionAction(ActionListener carEmissionAction) {
         carEmissionButton.addActionListener(carEmissionAction);
     }
-
     public void setElectricityEmissionAction(ActionListener electricityEmissionAction) {
         electricityEmissionButton.addActionListener(electricityEmissionAction);
     }

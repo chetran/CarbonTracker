@@ -15,7 +15,6 @@ public class CTJsonConverter {
             }
             return null;
         }
-
         public static JSONObject getJson(String stringjson) {
             return new JSONObject(stringjson);
         }

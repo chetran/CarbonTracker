@@ -9,11 +9,9 @@ public class LoginView extends JPanel {
     private JPasswordField passwordField;
     private JButton loginButton;
     private JButton createUserButton;
-
     public LoginView() {
         setupLoginUI();
     }
-
     private void setupLoginUI() {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -53,19 +51,15 @@ public class LoginView extends JPanel {
         gbc.gridy = 4;
         add(createUserButton, gbc);
     }
-
     public String getUsername() {
         return usernameField.getText();
     }
-
     public String getPassword() {
         return new String(passwordField.getPassword());
     }
-
     public void setLoginAction(ActionListener loginAction) {
         loginButton.addActionListener(loginAction);
     }
-
     public void setCreateUserAction(ActionListener createUserAction) {
         createUserButton.addActionListener(createUserAction);
     }

@@ -12,7 +12,6 @@ public class EEModel {
     private CarbonWrapper carbonWrapper;
     private String country;
     private String electricalUsage;
-
     public EEModel(CarbonWrapper cw)
     {
         carbonWrapper = cw;
@@ -22,7 +21,6 @@ public class EEModel {
     {
         return CarbonFileManager.loadCountries("assets/supportedCountries.txt"); // // Add a method in the carbonWrapper that handles the retrieval of countries data
     }
-    
     public void setCountry(String country)
     {
         this.country = country;
@@ -37,7 +35,6 @@ public class EEModel {
     {
         return carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
     }
-
     private String getCountryCode(String c) {
         String[] text = c.split(" ");
         return text[1];

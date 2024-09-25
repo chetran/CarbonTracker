@@ -11,12 +11,10 @@ public class CTModel {
     private CarbonWrapper carbonWrapper;
     private String carMake, carModel, carYear;
     private int distance;
-
     public CTModel(CarbonWrapper cw)
     {
         carbonWrapper = cw;
     }
-
     public Set<String> getAllMakes()
     {
         return carbonWrapper.getAllMakes();
@@ -41,12 +39,10 @@ public class CTModel {
     {
         this.carYear = carYear;
     }
-
     public void setDistance(Integer distance)
     {
         this.distance = distance;
     }
-
     public int getCarCarbonEmission()
     {
         return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);

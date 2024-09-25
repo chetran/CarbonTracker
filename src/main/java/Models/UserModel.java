@@ -5,29 +5,23 @@ public class UserModel {
     private String username;
     private String password;
     private int monthlyCarbonEmission;
-
     public UserModel(String username, String password, int monthlyCarbonEmission) {
         this.username = username;
         this.password = password;
         this.monthlyCarbonEmission = monthlyCarbonEmission;
     }
-
     public String getUsername() {
         return username;
     }
-
     public String getPassword() {
         return password;
     }
-
     public int getMonthlyCarbonEmission() {
         return monthlyCarbonEmission;
     }
-
     public void setMonthlyCarbonEmission(int emission) {
         this.monthlyCarbonEmission = emission;
     }
-
     public boolean authenticate(String inputPassword) {
         return password.equals(inputPassword);
     }
