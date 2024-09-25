@@ -1,6 +1,9 @@
 package Models;
 
-import java.util.*;
+import ApiManager.CarbonFileManager;
+import ApiManager.CarbonWrapper;
+
+import java.util.Set;
 
 /*
   *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
@@ -10,9 +13,9 @@ public class EEModel {
     private String country;
     private String electricalUsage;
 
-    public EEModel(String apiKey)
+    public EEModel(CarbonWrapper cw)
     {
-        carbonWrapper = new CarbonWrapper(apiKey);
+        carbonWrapper = cw;
     }
 
     public Set<String> getAllCountries()

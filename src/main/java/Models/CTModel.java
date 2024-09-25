@@ -1,6 +1,8 @@
 package Models;
 
-import java.util.*;
+import ApiManager.CarbonWrapper;
+
+import java.util.Set;
 
 /*
   *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
@@ -10,9 +12,9 @@ public class CTModel {
     private String carMake, carModel, carYear;
     private int distance;
 
-    public CTModel(String apiKey)
+    public CTModel(CarbonWrapper cw)
     {
-        carbonWrapper = new CarbonWrapper(apiKey);
+        carbonWrapper = cw;
     }
 
     public Set<String> getAllMakes()
