@@ -1,5 +1,8 @@
 import java.util.*;
 
+/*
+  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+ */
 public class CTModel {
     private CarbonWrapper carbonWrapper;
     private String carMake, carModel, carYear;
