@@ -154,32 +154,25 @@ public class CTModel {
             Connection connection = databaseWrapper.connect();
             connection.setAutoCommit(false);  // Enable transaction management
 
-            JSONArray response = EmissionResponse();
-
-            if (response != null) {
                 String registerEmissionsSQL = "INSERT INTO RegisteredEmissions (username,emission,make,model,year,dateOfRegistration, distance) VALUES (?,?,?, ?,?, ?,?); ON CONFLICT (make) DO NOTHING";
-
                 PreparedStatement registerEmissionStmt = connection.prepareStatement(registerEmissionsSQL);
-
                 // Add make insert to batch
                 registerEmissionStmt.setString(1, user);
                 registerEmissionStmt.setInt(2,getCarCarbonEmission());
                 registerEmissionStmt.setString(3,carMake);
                 registerEmissionStmt.setString(4,carModel);
-                registerEmissionStmt.setInt(4,Integer.parseInt(carYear));
+                registerEmissionStmt.setInt(5,Integer.parseInt(carYear));
                 Timestamp timestamp = Timestamp.valueOf(LocalDateTime.now());
-                registerEmissionStmt.setTimestamp(4, timestamp);
-                registerEmissionStmt.setInt(4,distance);
+                registerEmissionStmt.setTimestamp(6, timestamp);
+                registerEmissionStmt.setInt(7,distance);
 
-                // Execute batch insert for CarMakes and CarModels
+                // Execute batch insert for a registeredEmissionCalculation
                 registerEmissionStmt.executeBatch();
 
                 // Commit transaction
                 connection.commit();
-                System.out.println("Vehicle data successfully inserted into the database.");
-            } else {
-                System.out.println("Failed to fetch vehicle makes.");
-            }
+                System.out.println("An emissionregistration successfully inserted into the database.");
+
 
         } catch (Exception e) {
             e.printStackTrace();

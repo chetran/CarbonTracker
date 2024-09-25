@@ -40,7 +40,7 @@ public class CTController extends JFrame {
             model.setCarYear(carYear);
             model.setDistance(distance);
             view.updateEmission (model.getCarCarbonEmission());
-           model.registerEmission();
+            model.registerEmission();
 
         }
         else {
