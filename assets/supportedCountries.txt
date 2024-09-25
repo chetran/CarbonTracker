@@ -1,6 +1,6 @@
-United States of America US
+UnitedStatesofAmerica US
 Canada CA
-Austria	AT
+Austria AT
 Belgium	BE
 Bulgaria BG
 Croatia HR
@@ -29,4 +29,4 @@ Slovakia SK
 Slovenia SI
 Spain ES
 Sweden SE
-United Kingdom GB
+UnitedKingdom GB

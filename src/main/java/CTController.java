@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.util.Set;
-import java.util.HashSet;
 
 /*
   *** = (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
@@ -14,11 +13,11 @@ public class CTController extends JFrame {
     private UserModel userModel;
     private UserManager userManager;
     
-    /* Test when the database, model and carbonWrapper is updated
+    // Test when the database, model and carbonWrapper is updated
     private EEModel eModel;
     private EEView eView;
     private Set<String> countries;
-    */
+
 
     public CTController(CTModel model) {
 
@@ -30,19 +29,20 @@ public class CTController extends JFrame {
         countries.add("Denmark");
         countries.add("Iceland");
         */
-
-         this.model = model;
-
-         this.loginView = new LoginView();
-         this.userView = new UserView();
-         this.view = new CTView(model.getAllMakes());
  
         // This part works with hardcoded set<String> of countries, Logic group needs to take care of database and EEModel.
-        /*
+        this.model = model;
+        this.eModel = new EEModel("7jjUps6OEDbltYqmvAWO0Q");
+        this.countries = CarbonFileManager.loadCountries("assets/supportedCountries.txt");
+        this.loginView = new LoginView();
+        this.userView = new UserView();
+        this.view = new CTView(model.getAllMakes());
+
+
         this.eView = new EEView(countries);
         eView.setReturnToUserInfoAction(e -> showUserPanel());
         eView.setCalcAction(e -> calcElectricalEmission());
-        */   
+
      
 
 
@@ -56,7 +56,7 @@ public class CTController extends JFrame {
             // For UserView
         userView.setLogoutAction(e -> showLoginPanel());
         userView.setCarEmissionAction(e -> showCarEmissionPanel());
-         // userView.setElectricityEmissionAction(e -> showElectricalEmissionPanel()); // Uncomment when logic part is updated
+        userView.setElectricityEmissionAction(e -> showElectricalEmissionPanel()); // Uncomment when logic part is updated
 
         view = new CTView(model.getAllMakes());
         view.setMakeDropdownAction(e -> updateModelDropdown());
@@ -103,13 +103,13 @@ public class CTController extends JFrame {
 
     }
 
-    /* This is just a place holder method, not sure how  the logic group intends to do it, 
+    /* This is just a place holder method, not sure how  the logic group intends to do it,
        incase it is similar to the car carbon calc then it should work¨
-
+    */
     private void calcElectricalEmission(){
-        Integer usage = eView.getKWH();
+        String usage = eView.getKWH();
         String country = eView.getSelectedCountry();
-        if(country != null && usage >= 0)
+        if(country != null && usage != null)
         {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
@@ -121,7 +121,7 @@ public class CTController extends JFrame {
         }
 
     }
-    */
+
 
  // Handle the login process
  private void handleLogin() {
@@ -173,13 +173,13 @@ private void showCarEmissionPanel() {
 
 
 // Show the electrical emission tracker panel, uncomment when all logic parts have been updated.
-/*
+
 private void showElectricalEmissionPanel() {
     setContentPane(eView);
     revalidate();
     repaint();
 }
-*/
+
 
 // Show the user information panel
 private void showUserPanel() {

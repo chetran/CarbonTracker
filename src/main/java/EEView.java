@@ -41,13 +41,13 @@ public class EEView extends JPanel {
         return country.toString();
     }
 
-    public int getKWH() {
+    public String getKWH() {
         try {
-            return Integer.parseInt(kwhInput.getText());
+            return kwhInput.getText().strip();
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Please enter a valid number for KWH.",
                     "Input Error", JOptionPane.ERROR_MESSAGE);
-            return -1; // Or handle the error appropriately
+            return ""; // Or handle the error appropriately
         }
     }
 

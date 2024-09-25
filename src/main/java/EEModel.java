@@ -6,7 +6,7 @@ import java.util.*;
 public class EEModel {
     private CarbonWrapper carbonWrapper;
     private String country;
-    private int electricalUsage;
+    private String electricalUsage;
 
     public EEModel(String apiKey)
     {
@@ -15,7 +15,7 @@ public class EEModel {
 
     public Set<String> getAllCountries()
     {
-        return carbonWrapper.getAllCountries(); // // Add a method in the carbonWrapper that handles the retrieval of countries data
+        return CarbonFileManager.loadCountries("assets/supportedCountries.txt"); // // Add a method in the carbonWrapper that handles the retrieval of countries data
     }
     
     public void setCountry(String country)
@@ -23,13 +23,18 @@ public class EEModel {
         this.country = country;
     }
 
-    public void setElectricalUsage(Integer kwh)
+    public void setElectricalUsage(String kwh)
     {
         this.electricalUsage = kwh;
     }
 
     public int getElectricalEmission()
     {
-        return carbonWrapper.estimateElectricalEmission(this.country, this.electricalUsage); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
+        return carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
+    }
+
+    private String getCountryCode(String c) {
+        String[] text = c.split(" ");
+        return text[1];
     }
 }
