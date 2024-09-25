@@ -1,3 +1,5 @@
+package Models;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -6,6 +8,14 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+import ApiManager.CarbonWrapper;
+import ApiManager.DatabaseWrapper;
+
+import java.util.Set;
+
+/*
+  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+ */
 public class CTModel {
 
     private CarbonWrapper carbonWrapper;
@@ -15,9 +25,24 @@ public class CTModel {
     private final String user = "Alice";
 
     // Constructor initializing CarbonWrapper and DatabaseWrapper
-    public CTModel(String apiKey) {
-        carbonWrapper = new CarbonWrapper(apiKey);
+    public CTModel(CarbonWrapper carbonWrapper) {
+        carbonWrapper = this.carbonWrapper;
 
+        String url = System.getenv("DB_URL");
+        String user = System.getenv("DB_USER");
+        String password = System.getenv("DB_PASSWORD");
+
+        if (url == null || user == null || password == null) {
+            throw new IllegalStateException("Database environment variables are not set.");
+        }
+
+        databaseWrapper = new DatabaseWrapper(url, user, password);
+        databaseWrapper.connect();
+    }
+
+    //Legacy constructor for VechiledDataInserter
+    public CTModel(String apiKey) {
+        this.carbonWrapper = new CarbonWrapper(apiKey);
         String url = System.getenv("DB_URL");
         String user = System.getenv("DB_USER");
         String password = System.getenv("DB_PASSWORD");
@@ -123,11 +148,13 @@ public class CTModel {
     public void setCarYear(String carYear) {
         this.carYear = carYear;
     }
-
-    public void setDistance(Integer distance) {
+    
+    public void setDistance(Integer distance)
+    {
         this.distance = distance;
     }
-    public String getVechicleId()
+    
+    public int getCarCarbonEmission()
     {
 
         Connection connection = databaseWrapper.connect();
@@ -154,13 +181,10 @@ public class CTModel {
         } else {
             System.out.println("Failed to connect to the database.");
         }
-        return vehicleId;
+
+        return Integer.parseInt(vehicleId);
     }
 
-    // Carbon emission estimation via the API can still use CarbonWrapper
-    public int getCarCarbonEmission() {
-        return carbonWrapper.estimateCarEmission(getVechicleId(), this.distance);
-    }
     public JSONArray EmissionResponse()
     {
         JSONObject a = new JSONObject();

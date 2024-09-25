@@ -1,35 +1,72 @@
+import ApiManager.CarbonWrapper;
+import Models.CTModel;
+import Models.EEModel;
+import Models.UserModel;
+import Views.CTView;
+import Views.EEView;
+import Views.LoginView;
+import Views.UserView;
+
 import javax.swing.*;
 
 public class CTController extends JFrame {
-    private CTModel model;
+    private CTModel cModel;
     private CTView view;
+    private LoginView loginView;
+    private UserView userView;
+    private UserModel userModel;
+    private UserManager userManager;
+    private EEModel eModel;
+    private EEView eView;
+    public CTController(String api) {
+        // Initialize models
+        CarbonWrapper cw = new CarbonWrapper(api);
+        this.cModel = new CTModel(cw);
+        this.eModel = new EEModel(cw);
+        this.userManager = new UserManager();
 
-    public CTController(CTModel model) {
-        this.model = model;
-        view = new CTView(model.getAllMakes());
+        // Views setup
+        this.view = new CTView(cModel.getAllMakes());
+        this.eView = new EEView(eModel.getAllCountries());
+        this.loginView = new LoginView();
+        this.userView = new UserView();
+
+        // Setup Actions
+        eView.setReturnToUserInfoAction(e -> switchPanel(userView));
+        eView.setCalcAction(e -> calcElectricalEmission());
+
+        loginView.setLoginAction(e -> handleLogin());
+        loginView.setCreateUserAction(e -> handleCreateUser());
+
+        userView.setLogoutAction(e -> switchPanel(loginView));
+        userView.setCarEmissionAction(e -> switchPanel(view));
+        userView.setElectricityEmissionAction(e -> switchPanel(eView)); // Uncomment when logic part is updated
+
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
         view.setCalcAction(e -> calcCarbonEmission());
+        view.setReturnToUserInfoAction(e -> switchPanel(userView)); // For return to User info panel/screen
+
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocation(100, 100);
         setSize(800, 400);
 
-        add(view);
-
+        // Start off with login screen
+        setContentPane(loginView);
         setVisible(true);
     }
     private void updateModelDropdown() {
         String selectedMake = view.getSelectedMake();
         if (selectedMake != null) {
-            model.setMake(selectedMake);
-            view.updateModelDropdown(model.getModelsFromMake());
+            cModel.setMake(selectedMake);
+            view.updateModelDropdown(cModel.getModelsFromMake());
         }
     }
     private void updateModelYear() {
         String selectedModel = view.getSelectedModel();
         if (selectedModel != null) {
-            model.setModel(selectedModel);
-            view.updateModelYear(model.getYearsFromModel());
+            cModel.setModel(selectedModel);
+            view.updateModelYear(cModel.getYearsFromModel());
         }
     }
     private void calcCarbonEmission(){
@@ -37,15 +74,61 @@ public class CTController extends JFrame {
         String carYear = view.getSelectedYear();
         if(carYear != null && distance >= 0)
         {
-            model.setCarYear(carYear);
-            model.setDistance(distance);
-            view.updateEmission (model.getCarCarbonEmission());
-            model.registerEmission();
+            cModel.setCarYear(carYear);
+            cModel.setDistance(distance);
+            view.updateEmission (cModel.getCarCarbonEmission());
+            cModel.registerEmission();
 
         }
         else {
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
+    }
+    private void calcElectricalEmission(){
+        String usage = eView.getKWH();
+        String country = eView.getSelectedCountry();
+        if(country != null && usage != null && !country.isEmpty() && !usage.isEmpty())
+        {
+            eModel.setCountry(country);
+            eModel.setElectricalUsage(usage);
+            eView.updateEmission (eModel.getElectricalEmission());
 
+        }
+        else {
+            JOptionPane.showMessageDialog(this, "Please enter inputs.",
+                    "Input Error", JOptionPane.ERROR_MESSAGE);
+            throw new IllegalArgumentException("The inputted distance is not valid");
+        }
+
+    }
+    private void handleLogin() {
+        String username = loginView.getUsername();
+        String password = loginView.getPassword();
+        // Authenticate user
+        if (userManager.authenticateUser(username, password)) {
+            userModel = userManager.getUser(username);
+            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
+            // Switch to user info panel after login
+            switchPanel(userView);
+        } else {
+            JOptionPane.showMessageDialog(this, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    private void handleCreateUser() {
+        String username = loginView.getUsername();
+        String password = loginView.getPassword();
+        // Check if the username is available ( We could improve on this since same name should be allowed) ***
+        if (userManager.userExists(username)) {
+            JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
+        } else {
+            // Create the new user (Added default data for emission, for testing)
+            userManager.createUser(username, password, 300);
+            JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+    private void switchPanel(JPanel p) {
+        setContentPane(p);
+        revalidate();
+        repaint();
     }
 }
