@@ -1,4 +1,4 @@
-United States of America	US
+United States of America US
 Canada CA
 Austria	AT
 Belgium	BE

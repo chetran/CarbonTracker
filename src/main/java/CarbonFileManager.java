@@ -1,5 +1,7 @@
 import java.io.*;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
 public class CarbonFileManager {
     public static HashMap<String, HashMap<String, HashMap<String, String>>> loadVehicles(String path) {
@@ -22,4 +24,19 @@ public class CarbonFileManager {
         }
     }
 
+    public static Set<String> loadCountries(String path) {
+        Set<String> countries = new HashSet<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                countries.add(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return countries;
+    }
+    public static void main(String[] args) {
+        System.out.println(loadCountries("assets/supportedCountries.txt"));
+    }
 }
