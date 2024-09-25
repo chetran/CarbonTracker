@@ -1,15 +1,20 @@
-import java.util.*;
+package Models;
 
+import ApiManager.CarbonWrapper;
+
+import java.util.Set;
+
+/*
+  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+ */
 public class CTModel {
     private CarbonWrapper carbonWrapper;
     private String carMake, carModel, carYear;
     private int distance;
-
-    public CTModel(String apiKey)
+    public CTModel(CarbonWrapper cw)
     {
-        carbonWrapper = new CarbonWrapper(apiKey);
+        carbonWrapper = cw;
     }
-
     public Set<String> getAllMakes()
     {
         return carbonWrapper.getAllMakes();
@@ -34,12 +39,10 @@ public class CTModel {
     {
         this.carYear = carYear;
     }
-
     public void setDistance(Integer distance)
     {
         this.distance = distance;
     }
-
     public int getCarCarbonEmission()
     {
         return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);

@@ -1,18 +1,17 @@
-United States of America US
+UnitedStatesofAmerica US
 Canada CA
-Austria	AT
-Belgium	BE
+Austria AT
+Belgium BE
 Bulgaria BG
 Croatia HR
 Cyprus CY
 Czechia CZ
 Denmark DK
 EU-27 EU-27
-EU27+1 EU-27+1
-Estonia	EE
-Finland	FI
+Estonia EE
+Finland FI
 France FR
-Germany	DE
+Germany DE
 Greece GR
 Hungary GU
 Ireland IE
@@ -29,4 +28,4 @@ Slovakia SK
 Slovenia SI
 Spain ES
 Sweden SE
-United Kingdom GB
+UnitedKingdom GB
