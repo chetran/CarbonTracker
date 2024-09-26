@@ -48,7 +48,7 @@ public class CTController extends JFrame {
         view.setReturnToUserInfoAction(e -> switchPanel(userView)); // For return to User info panel/screen
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocation(100, 100);
+        setLocation(600, 300);
         setSize(800, 400);
 
         // Start off with login screen
@@ -90,7 +90,8 @@ public class CTController extends JFrame {
         {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
-            eView.updateEmission (eModel.getElectricalEmission());
+            int emission = eModel.getElectricalEmission();
+            eView.updateEmission (emission);
 
         }
         else {
