@@ -191,7 +191,7 @@ public class CTView extends JPanel {
         return items;
     }
 
-    public void resetDropDown() {
+    public void reset() {
         carModelDropdown.removeAllItems();
         carYearDropdown.removeAllItems();
         distanceInput.setText("");

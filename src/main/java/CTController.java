@@ -32,7 +32,10 @@ public class CTController extends JFrame {
         this.userView = new UserView();
 
         // Setup Actions
-        eView.setReturnToUserInfoAction(e -> switchPanel(userView));
+        eView.setReturnToUserInfoAction(e -> {
+            switchPanel(userView);
+            eView.reset();
+        });
         eView.setCalcAction(e -> calcElectricalEmission());
 
         loginView.setLoginAction(e -> handleLogin());
@@ -47,7 +50,7 @@ public class CTController extends JFrame {
         view.setCalcAction(e -> calcCarbonEmission());
         view.setReturnToUserInfoAction(e -> {
             switchPanel(userView);
-            view.resetDropDown();
+            view.reset();
         }); // For return to User info panel/screen
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -136,7 +139,8 @@ public class CTController extends JFrame {
     }
     private void handleLogut() {
         userModel = null;
-        view.resetDropDown();
+        view.reset();
+        eView.reset();
         switchPanel(loginView);
     }
     private void switchPanel(JPanel p) {
