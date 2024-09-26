@@ -45,6 +45,16 @@ public class UserView extends JPanel {
         gbc.gridwidth = 2;
         add(logoutButton, gbc);
     }
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // Draw the GIF
+        //ImageIcon
+        ImageIcon whale = new ImageIcon("assets/images/gifs/whale.gif");
+        //g.drawImage(whale.getImage(), 0, (int) (getHeight() * 0.5), (int) (getWidth()*0.5) , (int) (getHeight() * 0.5), this);
+        g.drawImage(whale.getImage(), (int) (getWidth()*0.8) , (int) (getHeight() * 0.8), (int) (getWidth()*0.2) , (int) (getHeight() * 0.2), this);
+    }
 
     public void setUserInfo(String name, int carbonEmission) {
         nameLabel.setText("Welcome: " + name);
