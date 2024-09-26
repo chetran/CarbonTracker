@@ -38,14 +38,17 @@ public class CTController extends JFrame {
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> handleCreateUser());
 
-        userView.setLogoutAction(e -> switchPanel(loginView));
+        userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView)); // Uncomment when logic part is updated
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
         view.setCalcAction(e -> calcCarbonEmission());
-        view.setReturnToUserInfoAction(e -> switchPanel(userView)); // For return to User info panel/screen
+        view.setReturnToUserInfoAction(e -> {
+            switchPanel(userView);
+            view.resetDropDown();
+        }); // For return to User info panel/screen
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocation(600, 300);
@@ -130,6 +133,11 @@ public class CTController extends JFrame {
             userManager.createUser(username, password, 0);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
         }
+    }
+    private void handleLogut() {
+        userModel = null;
+        view.resetDropDown();
+        switchPanel(loginView);
     }
     private void switchPanel(JPanel p) {
         setContentPane(p);
