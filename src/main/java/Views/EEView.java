@@ -44,6 +44,17 @@ public class EEView extends JPanel {
         }
     }
 
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // Draw the GIF
+        //ImageIcon
+        ImageIcon owl = new ImageIcon("assets/images/gifs/owl.gif");
+        //g.drawImage(whale.getImage(), 0, (int) (getHeight() * 0.5), (int) (getWidth()*0.5) , (int) (getHeight() * 0.5), this);
+        g.drawImage(owl.getImage(), (int) (getWidth()*0.82) , (int) (getHeight() * 0.65), (int) (getWidth()*0.2) , (int) (getHeight() * 0.35), this);
+    }
+
     private void setupUI(Set<String> countries) {
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); // Add padding around the panel
