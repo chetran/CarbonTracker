@@ -184,6 +184,17 @@ public class CTView extends JPanel {
         add(resultLabel, gbc);
     }
 
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // Draw the GIF
+        //ImageIcon
+        ImageIcon blackcat = new ImageIcon("assets/images/gifs/blackcat.gif");
+        //g.drawImage(whale.getImage(), 0, (int) (getHeight() * 0.5), (int) (getWidth()*0.5) , (int) (getHeight() * 0.5), this);
+        g.drawImage(blackcat.getImage(), (int) (getWidth()*0.8) , (int) (getHeight() * 0.75), (int) (getWidth()*0.2) , (int) (getHeight() * 0.25), this);
+    }
+
     private List<String> sortItems(Set<String> unsortedItems) {
         List<String> items = new ArrayList<>(unsortedItems);
         Collections.sort(items);
