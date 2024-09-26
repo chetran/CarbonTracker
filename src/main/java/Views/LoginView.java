@@ -51,6 +51,17 @@ public class LoginView extends JPanel {
         gbc.gridy = 4;
         add(createUserButton, gbc);
     }
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        // Draw the GIF'
+        ImageIcon butterfly = new ImageIcon("assets/images/gifs/buttefly.gif");
+        ImageIcon flowers = new ImageIcon("assets/images/gifs/flowers.gif");
+        g.drawImage(flowers.getImage(), (int) (getWidth()*0.2), (int) (getHeight() * 0.7), (int) (getWidth()*0.3) , (int) (getHeight() * 0.3), this);
+        g.drawImage(flowers.getImage(), (int) (getWidth()*0.5) , (int) (getHeight() * 0.7), (int) (getWidth()*0.3) , (int) (getHeight() * 0.3), this);
+        //g.drawImage(butterfly.getImage(), (int) (getWidth()*0.4)  , (int) (getHeight() * 0.1), (int) (getWidth()*0.1) , (int) (getHeight() * 0.1), this);
+    }
     public String getUsername() {
         return usernameField.getText();
     }
