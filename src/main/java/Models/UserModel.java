@@ -19,8 +19,8 @@ public class UserModel {
     public int getMonthlyCarbonEmission() {
         return monthlyCarbonEmission;
     }
-    public void setMonthlyCarbonEmission(int emission) {
-        this.monthlyCarbonEmission = emission;
+    public void addEmission(int emission) {
+        this.monthlyCarbonEmission += emission;
     }
     public boolean authenticate(String inputPassword) {
         return password.equals(inputPassword);

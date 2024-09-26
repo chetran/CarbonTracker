@@ -76,7 +76,10 @@ public class CTController extends JFrame {
         {
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
-            view.updateEmission (cModel.getCarCarbonEmission());
+            int emission = cModel.getCarCarbonEmission();
+            view.updateEmission (emission);
+            userModel.addEmission(emission);
+            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
 
         }
         else {
@@ -92,6 +95,8 @@ public class CTController extends JFrame {
             eModel.setElectricalUsage(usage);
             int emission = eModel.getElectricalEmission();
             eView.updateEmission (emission);
+            userModel.addEmission(emission);
+            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
 
         }
         else {
@@ -122,7 +127,7 @@ public class CTController extends JFrame {
             JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
         } else {
             // Create the new user (Added default data for emission, for testing)
-            userManager.createUser(username, password, 300);
+            userManager.createUser(username, password, 0);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
         }
     }
