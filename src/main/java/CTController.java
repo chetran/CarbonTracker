@@ -32,23 +32,29 @@ public class CTController extends JFrame {
         this.userView = new UserView();
 
         // Setup Actions
-        eView.setReturnToUserInfoAction(e -> switchPanel(userView));
+        eView.setReturnToUserInfoAction(e -> {
+            switchPanel(userView);
+            eView.reset();
+        });
         eView.setCalcAction(e -> calcElectricalEmission());
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> handleCreateUser());
 
-        userView.setLogoutAction(e -> switchPanel(loginView));
+        userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView)); // Uncomment when logic part is updated
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
         view.setCalcAction(e -> calcCarbonEmission());
-        view.setReturnToUserInfoAction(e -> switchPanel(userView)); // For return to User info panel/screen
+        view.setReturnToUserInfoAction(e -> {
+            switchPanel(userView);
+            view.reset();
+        }); // For return to User info panel/screen
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocation(100, 100);
+        setLocation(600, 300);
         setSize(800, 400);
 
         // Start off with login screen
@@ -76,7 +82,10 @@ public class CTController extends JFrame {
         {
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
-            view.updateEmission (cModel.getCarCarbonEmission());
+            int emission = cModel.getCarCarbonEmission();
+            view.updateEmission (emission);
+            userModel.addEmission(emission);
+            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
 
         }
         else {
@@ -90,7 +99,10 @@ public class CTController extends JFrame {
         {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
-            eView.updateEmission (eModel.getElectricalEmission());
+            int emission = eModel.getElectricalEmission();
+            eView.updateEmission (emission);
+            userModel.addEmission(emission);
+            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
 
         }
         else {
@@ -121,9 +133,15 @@ public class CTController extends JFrame {
             JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
         } else {
             // Create the new user (Added default data for emission, for testing)
-            userManager.createUser(username, password, 300);
+            userManager.createUser(username, password, 0);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
         }
+    }
+    private void handleLogut() {
+        userModel = null;
+        view.reset();
+        eView.reset();
+        switchPanel(loginView);
     }
     private void switchPanel(JPanel p) {
         setContentPane(p);

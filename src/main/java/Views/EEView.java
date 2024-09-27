@@ -44,6 +44,10 @@ public class EEView extends JPanel {
         }
     }
 
+    public void reset() {
+        kwhInput.setText("");
+        resultLabel.setText("Carbon Emission: ");
+    }
     private void setupUI(Set<String> countries) {
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); // Add padding around the panel

@@ -15,7 +15,8 @@ public class CTView extends JPanel {
     private JTextField distanceInput;
     private JLabel resultLabel;
     private JButton calculateButton;
-    private JButton returnToUserInfoButton; 
+    private JButton returnToUserInfoButton;
+    private List<String> carmakes;
     
     public CTView(Set<String> makes) {
         setSize(800, 400);
@@ -106,6 +107,7 @@ public class CTView extends JPanel {
 
         // Car make dropdown (sorted alphabetically)
         List<String> sortedMakes = sortItems(makes);
+        this.carmakes = sortedMakes;
         carMakeDropdown = new JComboBox<>(sortedMakes.toArray(new String[0]));
         carMakeDropdown.setToolTipText("Select the make of the car");
 
@@ -183,10 +185,16 @@ public class CTView extends JPanel {
         gbc.gridwidth = 2;
         add(resultLabel, gbc);
     }
-
     private List<String> sortItems(Set<String> unsortedItems) {
         List<String> items = new ArrayList<>(unsortedItems);
         Collections.sort(items);
         return items;
+    }
+
+    public void reset() {
+        carModelDropdown.removeAllItems();
+        carYearDropdown.removeAllItems();
+        distanceInput.setText("");
+        resultLabel.setText("Carbon Emission: ");
     }
 }
