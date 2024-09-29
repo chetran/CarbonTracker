@@ -48,7 +48,7 @@ public class CTController extends JFrame {
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
         view.setCalcAction(e -> calcCarbonEmission());
-        view.setModeAction(e -> switchMode());
+        view.setModeAction(e -> view.switchMode());
         view.setReturnToUserInfoAction(e -> {
             switchPanel(userView);
             view.reset();
@@ -56,7 +56,7 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocation(600, 300);
-        setSize(900, 500);
+        setSize(850, 450);
 
         // Start off with login screen
         setContentPane(loginView);
@@ -77,22 +77,41 @@ public class CTController extends JFrame {
         }
     }
     private void calcCarbonEmission(){
-        Integer distance = view.getDistance();
+        int distance = (view.getIntMode() == 0) ? emiWithDistance() : view.getDistance();
         String carYear = view.getSelectedYear();
         if(carYear != null && distance >= 0)
         {
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
             int emission = cModel.getCarCarbonEmission();
-            view.updateEmission (emission);
-            userModel.addEmission(emission);
-            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
+            view.updateEmission (emission, distance);
+            updateUser(emission);
 
         }
         else {
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
     }
+
+    private int emiWithDistance() {
+        String dep = view.getDep();
+        String dest = view.getDest();
+
+        if (!dep.isEmpty() && !dest.isEmpty()) {
+            int distance = DistanceWrapper.getDistance(dep, dest);
+            if (distance == -1) {
+                JOptionPane.showMessageDialog(this, "Invalid destination or departure",
+                        "Input Error", JOptionPane.ERROR_MESSAGE);
+            } else {
+                return distance;
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Please enter destination and departure.",
+                    "Input Error", JOptionPane.ERROR_MESSAGE);
+        }
+        return -1;
+    }
+
     private void calcElectricalEmission(){
         String usage = eView.getKWH();
         String country = eView.getSelectedCountry();
@@ -102,8 +121,7 @@ public class CTController extends JFrame {
             eModel.setElectricalUsage(usage);
             int emission = eModel.getElectricalEmission();
             eView.updateEmission (emission);
-            userModel.addEmission(emission);
-            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
+            updateUser(emission);
 
         }
         else {
@@ -150,7 +168,10 @@ public class CTController extends JFrame {
         repaint();
     }
 
-    private void switchMode() {
-        view.switchMode();
+
+    private void updateUser(int emission) {
+        userModel.addEmission(emission);
+        userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
     }
+
 }
