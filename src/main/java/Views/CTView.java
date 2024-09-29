@@ -13,9 +13,17 @@ public class CTView extends JPanel {
     private JComboBox<String> carModelDropdown;
     private JComboBox<String> carYearDropdown;
     private JTextField distanceInput;
+    private JLabel inputLabel;
     private JLabel resultLabel;
     private JButton calculateButton;
     private JButton returnToUserInfoButton;
+    private JButton mode;
+    private JTextField dep;
+    private JLabel depLabel;
+    private JLabel destLabel;
+    private JTextField dest;
+
+    private GridBagConstraints gbc;
     private List<String> carmakes;
     
     public CTView(Set<String> makes) {
@@ -89,10 +97,42 @@ public class CTView extends JPanel {
         }
     }
 
+    public void setModeAction(ActionListener action) {
+        mode.addActionListener(action);
+    }
+
+    public String getDep() {
+        return dep.getText().toString().strip();
+    }
+
+    public String getDest() {
+        return dest.getText().toString().strip();
+    }
+
+    public void switchMode() {
+        if (distanceInput.isVisible()) {
+            distanceInput.setVisible(false);
+            inputLabel.setVisible(false);
+
+            dep.setVisible(true);
+            dest.setVisible(true);
+            depLabel.setVisible(true);
+            destLabel.setVisible(true);
+        } else {
+            distanceInput.setVisible(true);
+            inputLabel.setVisible(true);
+
+            dep.setVisible(false);
+            dest.setVisible(false);
+            depLabel.setVisible(false);
+            destLabel.setVisible(false);
+        }
+    }
+
     private void setupUI(Set<String> makes) {
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); // Add padding around the panel
-        GridBagConstraints gbc = new GridBagConstraints();
+        gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10); // Space between components
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
@@ -102,7 +142,7 @@ public class CTView extends JPanel {
         titleLabel.setForeground(new Color(34, 139, 34)); // Dark green color
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 2;
+        gbc.gridwidth = 4;
         add(titleLabel, gbc);
 
         // Car make dropdown (sorted alphabetically)
@@ -147,12 +187,47 @@ public class CTView extends JPanel {
 
         gbc.gridx = 0;
         gbc.gridy = 4;
-        add(new JLabel("Distance Traveled (km):"), gbc);
+        inputLabel = new JLabel("Distance Traveled (km):");
+        add(inputLabel, gbc);
 
         gbc.gridx = 1;
         gbc.gridy = 4;
         add(distanceInput, gbc);
 
+        // invisiable label and textfield
+        dep = new JTextField();
+        dest = new JTextField();
+        depLabel = new JLabel("Departure");
+        destLabel = new JLabel("Destination");
+        dep.setToolTipText("Enter departure");
+        dest.setToolTipText("Enter destination");
+
+        dep.setVisible(false);
+        dest.setVisible(false);
+        depLabel.setVisible(false);
+        destLabel.setVisible(false);
+
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        add(depLabel, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 4;
+        add(dep, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        add(destLabel, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 5;
+        add(dest, gbc);
+
+        // change button
+        mode = new JButton("Change mode");
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        add(mode, gbc);
 
         // Submit button
         calculateButton = new JButton("Calculate Emissions");
@@ -163,14 +238,16 @@ public class CTView extends JPanel {
         calculateButton.setFocusPainted(false); // Remove focus border
 
 
-        gbc.gridx = 0;
-        gbc.gridy = 5;
+        gbc.gridx = 1;
+        gbc.gridy = 6;
         gbc.gridwidth = 2;
         add(calculateButton, gbc);
 
 
          // Return to User Info Button 
         returnToUserInfoButton = new JButton("Return to User Info");
+        gbc.gridwidth = 2;
+        gbc.gridx = 0;
         gbc.gridy = 7;
         add(returnToUserInfoButton, gbc);
 
@@ -181,7 +258,7 @@ public class CTView extends JPanel {
         resultLabel.setForeground(Color.DARK_GRAY);
 
         gbc.gridx = 0;
-        gbc.gridy = 6;
+        gbc.gridy = 8;
         gbc.gridwidth = 2;
         add(resultLabel, gbc);
     }
