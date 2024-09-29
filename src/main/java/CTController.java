@@ -48,6 +48,7 @@ public class CTController extends JFrame {
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
         view.setCalcAction(e -> calcCarbonEmission());
+        view.setModeAction(e -> switchMode());
         view.setReturnToUserInfoAction(e -> {
             switchPanel(userView);
             view.reset();
@@ -55,7 +56,7 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocation(600, 300);
-        setSize(800, 400);
+        setSize(900, 500);
 
         // Start off with login screen
         setContentPane(loginView);
@@ -147,5 +148,9 @@ public class CTController extends JFrame {
         setContentPane(p);
         revalidate();
         repaint();
+    }
+
+    private void switchMode() {
+        view.switchMode();
     }
 }
