@@ -94,6 +94,23 @@ public class DBWrapper {
         }
         return years;
     }
+
+    public String getID(String make, String model, String year) {
+        String query = "SELECT id FROM Cars WHERE make = ? AND model = ? AND year = ?";
+        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+            preparedStatement.setString(1, make);
+            preparedStatement.setString(2, model);
+            preparedStatement.setString(3, year);
+            ResultSet res = preparedStatement.executeQuery();
+            if (res.next()) {
+                return res.getString("id");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
     public Set<String> getMakes() {
         return this.makes;
     }

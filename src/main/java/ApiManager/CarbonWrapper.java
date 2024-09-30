@@ -18,7 +18,7 @@ public class CarbonWrapper {
                   "distance_value": %d,
                   "vehicle_model_id": "%s"
                 }
-                """, km, "");
+                """, km, db.getID(make, model, year));
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", jsonData));
         return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
     }
