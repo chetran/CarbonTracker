@@ -1,24 +1,18 @@
-INSERT INTO Cars (make, model, year, id) VALUES
-('Toyota', 'Camry', '2021', 'CAR001'),
-('Toyota', 'Camry', '2019', 'CAR002'),
-('Honda', 'Accord', '2020', 'CAR003'),
-('Honda', 'Accord', '2018', 'CAR004'),
-('Tesla', 'Model S', '2022', 'CAR005'),
-('Ford', 'F-150', '2019', 'CAR006'),
-('Ford', 'F-150', '2021', 'CAR007'),
-('Chevrolet', 'Bolt EV', '2021', 'CAR008'),
-('Chevrolet', 'Bolt EV', '2020', 'CAR009');
+-- Inserting data into the Cars table
+INSERT INTO Cars (make, model, year, id)
+VALUES ('Toyota', 'Camry', '2020', 'CAR001'),
+       ('Tesla', 'Model 3', '2021', 'CAR002'),
+       ('Ford', 'Mustang', '2019', 'CAR003');
 
-INSERT INTO Users (username, password) VALUES
-('alice_walker', 'password1'),
-('bob_smith', 'securepass123'),
-('charlie_jones', 'charliepass'),
-('diane_kim', 'dianekim123'),
-('edward_lee', 'edwardsecure');
+-- Inserting data into the Users table
+INSERT INTO Users (username, password)
+VALUES ('john_doe', 'password123'),
+       ('jane_smith', 'securePass456'),
+       ('alice_jones', 'myStrongPassword789');
 
-INSERT INTO EstimationHistory (username, type, estimation) VALUES
-('alice_walker', 'vehicle', '120'),
-('bob_smith', 'electricity', '500'),
-('charlie_jones', 'vehicle', '150'),
-('diane_kim', 'electricity', '400'),
-('edward_lee', 'vehicle', '110');
+-- Inserting data into the EstimationHistory table (automatically sets current date)
+INSERT INTO EstimationHistory (username, type, estimation)
+VALUES ('john_doe', 'vehicle', '350.45'),
+       ('jane_smith', 'electricity', '120.30'),
+       ('alice_jones', 'vehicle', '450.00'),
+       ('john_doe', 'electricity', '89.75');
