@@ -1,4 +1,5 @@
 import ApiManager.CarbonWrapper;
+import ApiManager.DBWrapper;
 import Models.CTModel;
 import Models.EEModel;
 import Models.UserModel;
@@ -21,11 +22,12 @@ public class CTController extends JFrame {
     private DBWrapper db;
     public CTController(String api) {
         // Initialize models
-        CarbonWrapper cw = new CarbonWrapper(api);
+        this.db = new DBWrapper();
+        CarbonWrapper cw = new CarbonWrapper(api, this.db);
         this.cModel = new CTModel(cw);
         this.eModel = new EEModel(cw);
         this.userManager = new UserManager();
-        this.db = new DBWrapper();
+
 
         // Views setup
         this.view = new CTView(db.getMakes());

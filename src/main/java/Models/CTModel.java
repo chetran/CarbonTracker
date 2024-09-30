@@ -2,8 +2,6 @@ package Models;
 
 import ApiManager.CarbonWrapper;
 
-import java.util.Set;
-
 /*
   *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
  */
@@ -14,18 +12,6 @@ public class CTModel {
     public CTModel(CarbonWrapper cw)
     {
         carbonWrapper = cw;
-    }
-    public Set<String> getAllMakes()
-    {
-        return carbonWrapper.getAllMakes();
-    }
-    public Set<String> getModelsFromMake()
-    {
-        return carbonWrapper.getModels(carMake);
-    }
-    public Set<String> getYearsFromModel()
-    {
-        return carbonWrapper.getModelYears(this.carMake, this.carModel);
     }
     public void setMake(String carMake)
     {
