@@ -2,8 +2,9 @@ package ApiManager;
 
 import POJO.CarbonInfo;
 
-import java.sql.*;
-import java.util.HashSet;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.util.Set;
 
 public class DBWrapper {
@@ -17,7 +18,6 @@ public class DBWrapper {
     public DBWrapper() {
         try {
             this.conn = DriverManager.getConnection(URL, USER, PASSWORD);
-            generateMakes();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -25,7 +25,6 @@ public class DBWrapper {
 
     public static void main(String[] args) {
         DBWrapper db = new DBWrapper();
-        System.out.println(db.getYears("Volvo", "V90"));
     }
     public Connection connection() {
         return conn;
@@ -49,71 +48,6 @@ public class DBWrapper {
         return -1;
     }
 
-    private void generateMakes() {
-        String query = "SELECT DISTINCT make FROM Cars";
-        this.makes = new HashSet<>();
-
-        try (Statement statement = conn.createStatement()) {
-            ResultSet res = statement.executeQuery(query);
-            while (res.next()) {
-                makes.add(res.getString("make"));  // Add the make to the set
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-    public Set<String> getModels(String make) {
-        String query = "SELECT model FROM Cars WHERE make = ?";
-        Set<String> models = new HashSet<>();
-
-        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
-            preparedStatement.setString(1, make);
-            ResultSet res = preparedStatement.executeQuery();
-            while (res.next()) {
-                models.add(res.getString("model"));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return models;
-    }
-    public Set<String> getYears(String make, String model) {
-        String query = "SELECT year FROM Cars WHERE make = ? AND model = ?";
-        Set<String> years = new HashSet<>();
-
-        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
-            preparedStatement.setString(1, make);
-            preparedStatement.setString(2, model);
-            ResultSet res = preparedStatement.executeQuery();
-            while (res.next()) {
-                years.add(res.getString("year"));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return years;
-    }
-
-    public String getID(String make, String model, String year) {
-        String query = "SELECT id FROM Cars WHERE make = ? AND model = ? AND year = ?";
-        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
-            preparedStatement.setString(1, make);
-            preparedStatement.setString(2, model);
-            preparedStatement.setString(3, year);
-            ResultSet res = preparedStatement.executeQuery();
-            if (res.next()) {
-                return res.getString("id");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return "";
-    }
-
-    public Set<String> getMakes() {
-        return this.makes;
-    }
     public static void loadVehicles() {
         // Initialze
         DBWrapper db = new DBWrapper();

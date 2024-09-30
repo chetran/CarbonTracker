@@ -26,11 +26,11 @@ public class CTController extends JFrame {
         CarbonWrapper cw = new CarbonWrapper(api, this.db);
         this.cModel = new CTModel(cw);
         this.eModel = new EEModel(cw);
-        this.userManager = new UserManager();
+        this.userManager = new UserManager(db);
 
 
         // Views setup
-        this.view = new CTView(db.getMakes());
+        this.view = new CTView(cModel.getAllMakes());
         this.eView = new EEView(eModel.getAllCountries());
         this.loginView = new LoginView();
         this.userView = new UserView();
@@ -70,15 +70,14 @@ public class CTController extends JFrame {
         String selectedMake = view.getSelectedMake();
         if (selectedMake != null) {
             cModel.setMake(selectedMake);
-            view.updateModelDropdown(db.getModels(selectedMake));
+            view.updateModelDropdown(cModel.getModelsFromMake());
         }
     }
     private void updateModelYear() {
-        String selectedMake = view.getSelectedMake();
         String selectedModel = view.getSelectedModel();
         if (selectedModel != null) {
             cModel.setModel(selectedModel);
-            view.updateModelYear(db.getYears(selectedMake, selectedModel));
+            view.updateModelYear(cModel.getYearsFromModel());
         }
     }
     private void calcCarbonEmission(){
@@ -146,13 +145,18 @@ public class CTController extends JFrame {
         String username = loginView.getUsername();
         String password = loginView.getPassword();
         // Check if the username is available ( We could improve on this since same name should be allowed) ***
-        if (userManager.userExists(username)) {
-            JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
-        } else {
-            // Create the new user (Added default data for emission, for testing)
-            userManager.createUser(username, password, 0);
-            JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
+        try {
+            if (userManager.userExists(username)) {
+                JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
+            } else {
+                // Create the new user (Added default data for emission, for testing)
+                userManager.createUser(username, password, 0);
+                JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
         }
+
     }
     private void handleLogut() {
         userModel = null;
