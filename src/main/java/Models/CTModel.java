@@ -1,7 +1,10 @@
 package Models;
 
 import ApiManager.CarbonWrapper;
+import ApiManager.DBWrapper;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.util.Set;
 
 /*
@@ -10,9 +13,11 @@ import java.util.Set;
 public class CTModel {
     private CarbonWrapper carbonWrapper;
     private String carMake, carModel, carYear;
+    private DBWrapper db;
     private int distance;
-    public CTModel(CarbonWrapper cw)
+    public CTModel(CarbonWrapper cw, DBWrapper db)
     {
+        this.db = db;
         carbonWrapper = cw;
     }
     public Set<String> getAllMakes()
@@ -43,10 +48,21 @@ public class CTModel {
     {
         this.distance = distance;
     }
-    public int getCarCarbonEmission()
+    public int getCarCarbonEmission(String username)
     {
         if (this.carMake != null && this.carModel != null && this.carYear != null) {
-            return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+            int emi = carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+            Connection conn = db.connection();
+            String query = "INSERT INTO EstimationHistory (username, type, estimation) VALUES (?, ?, ?)";
+            try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+                preparedStatement.setString(1, username);
+                preparedStatement.setString(2, "vehicle");
+                preparedStatement.setString(3, String.valueOf(emi));
+                preparedStatement.executeUpdate();
+                return emi;
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
         throw new IllegalArgumentException("Please select a car make/model/year");
 

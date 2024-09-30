@@ -24,8 +24,8 @@ public class CTController extends JFrame {
         // Initialize models
         this.db = new DBWrapper();
         CarbonWrapper cw = new CarbonWrapper(api, this.db);
-        this.cModel = new CTModel(cw);
-        this.eModel = new EEModel(cw);
+        this.cModel = new CTModel(cw, db);
+        this.eModel = new EEModel(cw, db);
         this.userManager = new UserManager(db);
 
 
@@ -87,7 +87,7 @@ public class CTController extends JFrame {
 
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
-            int emission = cModel.getCarCarbonEmission();
+            int emission = cModel.getCarCarbonEmission(userModel.getUsername());
             view.updateEmission (emission, distance);
             updateUser(emission);
         } catch (IllegalArgumentException e) {
@@ -116,7 +116,7 @@ public class CTController extends JFrame {
         {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
-            int emission = eModel.getElectricalEmission();
+            int emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission (emission);
             updateUser(emission);
 
