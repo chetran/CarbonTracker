@@ -80,15 +80,12 @@ public class CTController extends JFrame {
         try {
             int distance = (view.getIntMode() == 0) ? emiWithDistance() : view.getDistance();
             String carYear = view.getSelectedYear();
-            if(carYear != null && distance >= 0)
-            {
-                cModel.setCarYear(carYear);
-                cModel.setDistance(distance);
-                int emission = cModel.getCarCarbonEmission();
-                view.updateEmission (emission, distance);
-                updateUser(emission);
 
-            }
+            cModel.setCarYear(carYear);
+            cModel.setDistance(distance);
+            int emission = cModel.getCarCarbonEmission();
+            view.updateEmission (emission, distance);
+            updateUser(emission);
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this,"Error: " + e.getMessage(),
                     "Input Error", JOptionPane.ERROR_MESSAGE);

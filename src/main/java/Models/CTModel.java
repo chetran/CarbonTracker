@@ -45,6 +45,10 @@ public class CTModel {
     }
     public int getCarCarbonEmission()
     {
-        return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+        if (this.carMake != null && this.carModel != null && this.carYear != null) {
+            return carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+        }
+        throw new IllegalArgumentException("Please select a car make/model/year");
+
     }
 }
