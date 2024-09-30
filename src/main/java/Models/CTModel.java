@@ -52,6 +52,9 @@ public class CTModel {
     {
         if (this.carMake != null && this.carModel != null && this.carYear != null) {
             int emi = carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+            if (emi < 0) {
+                throw new IllegalArgumentException("Something went wrong during the estimation, make sure you've inputted everything correctly!");
+            }
             Connection conn = db.connection();
             String query = "INSERT INTO EstimationHistory (username, type, estimation) VALUES (?, ?, ?)";
             try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {

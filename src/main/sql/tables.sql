@@ -1,19 +1,19 @@
 CREATE TABLE Cars (
-    make TEXT,
-    model TEXT,
-    year TEXT,
+    make TEXT NOT NULL,
+    model TEXT NOT NULL,
+    year TEXT NOT NULL,
     id TEXT PRIMARY KEY
 );
 
 CREATE TABLE Users (
     username TEXT PRIMARY KEY,
-    password TEXT
+    password TEXT NOT NULL
 );
 
 CREATE TABLE EstimationHistory (
-    username TEXT,
-    type TEXT,
-    estimation TEXT,
+    username TEXT NOT NULL,
+    type TEXT NOT NULL,
+    estimation TEXT NOT NULL,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CHECK (type IN ('vehicle', 'electricity')),
     FOREIGN KEY (username) REFERENCES Users (username)

@@ -148,6 +148,7 @@ public class CTController extends JFrame {
         try {
             userManager.addUser(username, password);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
+            loginView.reset();
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
@@ -158,6 +159,7 @@ public class CTController extends JFrame {
         userModel = null;
         view.reset();
         eView.reset();
+        loginView.reset();
         switchPanel(loginView);
     }
     private void switchPanel(JPanel p) {
