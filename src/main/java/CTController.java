@@ -77,20 +77,23 @@ public class CTController extends JFrame {
         }
     }
     private void calcCarbonEmission(){
-        int distance = (view.getIntMode() == 0) ? emiWithDistance() : view.getDistance();
-        String carYear = view.getSelectedYear();
-        if(carYear != null && distance >= 0)
-        {
-            cModel.setCarYear(carYear);
-            cModel.setDistance(distance);
-            int emission = cModel.getCarCarbonEmission();
-            view.updateEmission (emission, distance);
-            updateUser(emission);
+        try {
+            int distance = (view.getIntMode() == 0) ? emiWithDistance() : view.getDistance();
+            String carYear = view.getSelectedYear();
+            if(carYear != null && distance >= 0)
+            {
+                cModel.setCarYear(carYear);
+                cModel.setDistance(distance);
+                int emission = cModel.getCarCarbonEmission();
+                view.updateEmission (emission, distance);
+                updateUser(emission);
 
+            }
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this,"Error: " + e.getMessage(),
+                    "Input Error", JOptionPane.ERROR_MESSAGE);
         }
-        else {
-            throw new IllegalArgumentException("The inputted distance is not valid");
-        }
+
     }
 
     private int emiWithDistance() {
@@ -99,17 +102,10 @@ public class CTController extends JFrame {
 
         if (!dep.isEmpty() && !dest.isEmpty()) {
             int distance = DistanceWrapper.getDistance(dep, dest);
-            if (distance == -1) {
-                JOptionPane.showMessageDialog(this, "Invalid destination or departure",
-                        "Input Error", JOptionPane.ERROR_MESSAGE);
-            } else {
-                return distance;
-            }
+            return distance;
         } else {
-            JOptionPane.showMessageDialog(this, "Please enter destination and departure.",
-                    "Input Error", JOptionPane.ERROR_MESSAGE);
+            throw new IllegalArgumentException("Invalid departure or destination");
         }
-        return -1;
     }
 
     private void calcElectricalEmission(){

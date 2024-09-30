@@ -78,13 +78,14 @@ public class CTView extends JPanel {
     }
 
     public int getDistance() {
-        try {
-            return Integer.parseInt(distanceInput.getText());
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Please enter a valid number for distance.",
-                    "Input Error", JOptionPane.ERROR_MESSAGE);
-            return -1; // Or handle the error appropriately
+        if (distanceInput.isVisible()) {
+            try {
+                return Integer.parseInt(distanceInput.getText());
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("The inputted distance is not valid");
+            }
         }
+        return -1;
     }
     public int getIntMode() {
         return intMode;
