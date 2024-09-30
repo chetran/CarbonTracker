@@ -24,10 +24,13 @@ public class DBWrapper {
         }
     }
 
+    public static void main(String[] args) {
+        DBWrapper db = new DBWrapper();
+        System.out.println(db.getYears("Volvo", "V90"));
+    }
     public Connection connection() {
         return conn;
     }
-
     public int addCar(String make, String model, String year, String id) {
         String insertCarSQL = "INSERT INTO Cars (make, model, year, id) VALUES (?, ?, ?, ?)";
 
@@ -48,7 +51,7 @@ public class DBWrapper {
     }
 
     private void generateMakes() {
-        String query = "SELECT make FROM Makes";
+        String query = "SELECT DISTINCT make FROM Cars";
         this.makes = new HashSet<>();
 
         try (Statement statement = conn.createStatement()) {
@@ -61,11 +64,6 @@ public class DBWrapper {
             e.printStackTrace();
         }
     }
-
-    public Set<String> getMakes() {
-        return this.makes;
-    }
-
     public Set<String> getModels(String make) {
         String query = "SELECT model FROM Cars WHERE make = ?";
         Set<String> models = new HashSet<>();
@@ -81,11 +79,24 @@ public class DBWrapper {
         }
         return models;
     }
+    public Set<String> getYears(String make, String model) {
+        String query = "SELECT year FROM Cars WHERE make = ? AND model = ?";
+        Set<String> years = new HashSet<>();
 
-
-    public static void main(String[] args) {
-        DBWrapper db = new DBWrapper();
-        System.out.println(db.getModels("Volvo"));
+        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+            preparedStatement.setString(1, make);
+            preparedStatement.setString(2, model);
+            ResultSet res = preparedStatement.executeQuery();
+            while (res.next()) {
+                years.add(res.getString("year"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return years;
+    }
+    public Set<String> getMakes() {
+        return this.makes;
     }
     public static void loadVehicles() {
         // Initialze

@@ -18,15 +18,17 @@ public class CTController extends JFrame {
     private UserManager userManager;
     private EEModel eModel;
     private EEView eView;
+    private DBWrapper db;
     public CTController(String api) {
         // Initialize models
         CarbonWrapper cw = new CarbonWrapper(api);
         this.cModel = new CTModel(cw);
         this.eModel = new EEModel(cw);
         this.userManager = new UserManager();
+        this.db = new DBWrapper();
 
         // Views setup
-        this.view = new CTView(cModel.getAllMakes());
+        this.view = new CTView(db.getMakes());
         this.eView = new EEView(eModel.getAllCountries());
         this.loginView = new LoginView();
         this.userView = new UserView();
@@ -66,14 +68,15 @@ public class CTController extends JFrame {
         String selectedMake = view.getSelectedMake();
         if (selectedMake != null) {
             cModel.setMake(selectedMake);
-            view.updateModelDropdown(cModel.getModelsFromMake());
+            view.updateModelDropdown(db.getModels(selectedMake));
         }
     }
     private void updateModelYear() {
+        String selectedMake = view.getSelectedMake();
         String selectedModel = view.getSelectedModel();
         if (selectedModel != null) {
             cModel.setModel(selectedModel);
-            view.updateModelYear(cModel.getYearsFromModel());
+            view.updateModelYear(db.getYears(selectedMake, selectedModel));
         }
     }
     private void calcCarbonEmission(){
