@@ -134,7 +134,7 @@ public class CTController extends JFrame {
         // Authenticate user
         if (userManager.authenticateUser(username, password)) {
             userModel = userManager.getUser(username);
-            userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
+            userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
             // Switch to user info panel after login
             switchPanel(userView);
         } else {
@@ -146,13 +146,9 @@ public class CTController extends JFrame {
         String password = loginView.getPassword();
         // Check if the username is available ( We could improve on this since same name should be allowed) ***
         try {
-            if (userManager.userExists(username)) {
-                JOptionPane.showMessageDialog(this, "Username already exists", "Create User Error", JOptionPane.ERROR_MESSAGE);
-            } else {
-                // Create the new user (Added default data for emission, for testing)
-                userManager.createUser(username, password, 0);
-                JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
-            }
+            userManager.addUser(username, password);
+            JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
+
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
         }
@@ -170,10 +166,9 @@ public class CTController extends JFrame {
         repaint();
     }
 
-
     private void updateUser(int emission) {
         userModel.addEmission(emission);
-        userView.setUserInfo(userModel.getUsername(), userModel.getMonthlyCarbonEmission());
+        userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
 
 }

@@ -3,26 +3,23 @@ package Models;
 
 public class UserModel {
     private String username;
-    private String password;
-    private int monthlyCarbonEmission;
-    public UserModel(String username, String password, int monthlyCarbonEmission) {
+    private int totalEmission;
+    public UserModel(String username) {
+        this(username, 0);
+    }
+
+    public UserModel(String username, int emi) {
         this.username = username;
-        this.password = password;
-        this.monthlyCarbonEmission = monthlyCarbonEmission;
+        this.totalEmission = emi;
     }
     public String getUsername() {
         return username;
     }
-    public String getPassword() {
-        return password;
-    }
-    public int getMonthlyCarbonEmission() {
-        return monthlyCarbonEmission;
+
+    public int getTotalCarbonEmission() {
+        return totalEmission;
     }
     public void addEmission(int emission) {
-        this.monthlyCarbonEmission += emission;
-    }
-    public boolean authenticate(String inputPassword) {
-        return password.equals(inputPassword);
+        this.totalEmission += emission;
     }
 }
