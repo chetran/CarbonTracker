@@ -1,9 +1,8 @@
-import java.io.File;
-import java.util.Scanner;
+import ApiManager.CarbonFileManager;
 public class Main {
     public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(new File("assets/CarbonAPI.txt"))) {
-            new CTController(scanner.nextLine().strip());
+        try {
+            new CTController(CarbonFileManager.getApi());
         } catch (Exception e) {
             e.printStackTrace();
         }
