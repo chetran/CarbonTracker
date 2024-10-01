@@ -2,6 +2,10 @@ package ApiManager;
 
 import org.json.JSONObject;
 
+import ApiManager.AirportIATASearch;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Scanner;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,6 +20,24 @@ public class CarbonWrapper {
 
     public CarbonWrapper(String apiKey, DBWrapper db) {
         this.cHTTPs = new CarbonHTTP(apiKey);
+        String path = "assets/vehicles.ser";
+        File file = new File(path);
+        if (file.exists()) {
+            this.vehicles = CarbonFileManager.loadVehicles(path);
+        } else {
+            getAllVehicles();
+            CarbonFileManager.serializeData(vehicles);
+        }
+    }
+    public static void main(String[] args) {
+        // For test purposes
+        CarbonWrapper cw = new CarbonWrapper("7jjUps6OEDbltYqmvAWO0Q");
+        Scanner scanner = new Scanner(System.in);
+        System.out.println(cw.estimateFlightEmission(1, "Gothenburg", "Baghdad"));
+    }
+
+    public Set<String> getModelYears(String make, String model) {
+        return vehicles.get(make).get(model).keySet();
         this.conn = db.connection();
         generateMakes();
     }
@@ -49,6 +71,55 @@ public class CarbonWrapper {
         return json.getJSONObject("data").getJSONObject("attributes").getFloat("carbon_kg");
     }
 
+    public int estimateFlightEmission(int passengers, String airport1, String airport2) {
+        String iataCode1 = AirportIATASearch.getIATACode(airport1);
+        String iataCode2 = AirportIATASearch.getIATACode(airport2);
+
+        if (iataCode1 == null || iataCode2 == null || iataCode1 == "" || iataCode2 == ""  ) {
+            throw new IllegalArgumentException("Invalid airport name");
+        }
+        else if (passengers < 1) {
+            throw new IllegalArgumentException("Invalid number of passengers");
+        } else if (iataCode1.equals(iataCode2)) {
+            throw new IllegalArgumentException("Departure and destination airports are the same");
+        } else {
+            System.err.println(iataCode1);
+            System.err.println(iataCode2);
+        }
+
+        String stringJson = String.format("""
+                {
+                    "type": "flight",
+                    "passengers": %d,
+                    "legs": [
+                        {"departure_airport": "%s", "destination_airport": "%s"}
+                    ]
+                }
+                """, passengers, iataCode1, iataCode2);
+
+
+        JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
+        return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
+    }
+
+    private void getAllVehicles() {
+        this.vehicles = new HashMap<>();
+        CarbonInfo[] vehicleMakes = CTJsonConverter.getList(cHTTPs.GETRequest("vehicle_makes"));
+        // Not very efficient process however it shouldn't be used that often
+        for (CarbonInfo make : vehicleMakes) {
+            CarbonInfo[] modelList  = CTJsonConverter.getList(cHTTPs.GETRequest("vehicle_makes/" + make.data.id + "/vehicle_models"));
+            HashMap<String, HashMap<String, String>> models = new HashMap<>();
+            HashMap<String, String> modelyear = new HashMap<>();
+            for (CarbonInfo model : modelList ) {
+                if (!models.containsKey(model.data.attributes.name.toLowerCase())) {
+                    models.put(model.data.attributes.name, modelyear);
+                }
+                modelyear.put(String.valueOf(model.data.attributes.year), model.data.id);
+            }
+            vehicles.put(make.data.attributes.name, models);
+        }
+    }
+
     private void generateMakes() {
         String query = "SELECT DISTINCT make FROM Cars";
         this.makes = new HashSet<>();
@@ -63,6 +134,7 @@ public class CarbonWrapper {
             e.printStackTrace();
         }
     }
+    
 
     public Set<String> getAllMakes() {
         return this.makes;
