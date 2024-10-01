@@ -13,7 +13,7 @@ CREATE TABLE Users (
 CREATE TABLE EstimationHistory (
     username TEXT NOT NULL,
     type TEXT NOT NULL,
-    estimation TEXT NOT NULL,
+    estimation INTEGER NOT NULL,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CHECK (type IN ('vehicle', 'electricity')),
     FOREIGN KEY (username) REFERENCES Users (username)
