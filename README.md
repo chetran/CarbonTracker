@@ -1,5 +1,22 @@
 # Carbon Tracker Application - Agile Software Project Management - DAT257
 
+## Table of Contents
+
+- [Description](#description)
+  - [Project scope](#project-scope)
+  - [Alignment with UN SDGs](#alignment-with-un-sdgs)
+  - [Challenges in the project](#challenges-in-the-project)
+- [Visuals](#visuals)
+- [Installation](#installation)
+  - [PostgreSQL Installation](#postgresql-installation)
+  - [Setting Up the Database Locally](#setting-up-the-database-locally)
+  - [Configuring the Database Credentials](#configuring-the-database-credentials)
+  - [Running the Program](#running-the-program)
+- [Roadmap](#roadmap)
+- [Authors and acknowledgment](#authors-and-acknowledgment)
+
+---
+
 ## Description
 
 This repository is dedicated to the development of software that addresses a real-world problem aligned with the United Nations' Sustainability Goals. Our mission is to create innovative solutions that contribute to a more sustainable future, tackling issues such as climate change, clean energy, responsible consumption, and more.
@@ -98,7 +115,7 @@ psql -d postgres -f "path-to-sql-file"
 
 Exampel:
 ```bash
-psql -d postgres -f ~/tda357/runtests.sql
+psql -d postgres -f ~/tda357/run.sql
 ```
 
 ### Configuring the Database Credentials
