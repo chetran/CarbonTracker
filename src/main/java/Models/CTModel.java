@@ -1,5 +1,7 @@
 package Models;
 
+import ApiManager.AirportIATASearch;
+import ApiManager.CTJsonConverter;
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
 
@@ -7,6 +9,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.util.HashMap;
 import java.util.Set;
+
+import org.json.JSONObject;
 
 /*
   *** (Most methods in the Models or Controller are just placeholders/(for test purposes) and will be handled in detail by the logic group)
