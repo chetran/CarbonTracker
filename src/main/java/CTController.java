@@ -1,6 +1,7 @@
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
 import Models.CTModel;
+import Models.DatabaseModel;
 import Models.EEModel;
 import Models.UserModel;
 import Views.CTView;
@@ -20,12 +21,14 @@ public class CTController extends JFrame {
     private EEModel eModel;
     private EEView eView;
     private DBWrapper db;
+    private DatabaseModel dmodel;
     public CTController(String api) {
         // Initialize models
         this.db = new DBWrapper();
+        this.dmodel = new DatabaseModel(db);
         CarbonWrapper cw = new CarbonWrapper(api, this.db);
-        this.cModel = new CTModel(cw, db);
-        this.eModel = new EEModel(cw, db);
+        this.cModel = new CTModel(cw, db, dmodel);
+        this.eModel = new EEModel(cw, db, dmodel);
         this.userManager = new UserManager(db);
 
 
@@ -90,6 +93,7 @@ public class CTController extends JFrame {
             int emission = cModel.getCarCarbonEmission(userModel.getUsername());
             view.updateEmission (emission, distance);
             updateUser(emission);
+
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this,"Error: " + e.getMessage(),
                     "Input Error", JOptionPane.ERROR_MESSAGE);
@@ -119,6 +123,7 @@ public class CTController extends JFrame {
             int emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission (emission);
             updateUser(emission);
+
 
         }
         else {

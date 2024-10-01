@@ -14,10 +14,12 @@ public class CTModel {
     private CarbonWrapper carbonWrapper;
     private String carMake, carModel, carYear;
     private DBWrapper db;
+    private DatabaseModel dm;
     private int distance;
-    public CTModel(CarbonWrapper cw, DBWrapper db)
+    public CTModel(CarbonWrapper cw, DBWrapper db, DatabaseModel dm)
     {
         this.db = db;
+        this.dm = dm;
         carbonWrapper = cw;
     }
     public Set<String> getAllMakes()
@@ -69,5 +71,9 @@ public class CTModel {
         }
         throw new IllegalArgumentException("Please select a car make/model/year");
 
+    }
+    public int getTotalEmissionVehicle(String username)
+    {
+        return dm.getTotalEmissionPerType(username, "vehicle");
     }
 }

@@ -16,8 +16,11 @@ public class EEModel {
     private String country;
     private String electricalUsage;
     private DBWrapper db;
-    public EEModel(CarbonWrapper cw, DBWrapper db)
+    private DatabaseModel dm;
+
+    public EEModel(CarbonWrapper cw, DBWrapper db, DatabaseModel dm)
     {
+        this.dm = dm;
         this.db = db;
         carbonWrapper = cw;
     }
@@ -55,5 +58,9 @@ public class EEModel {
     private String getCountryCode(String c) {
         String[] text = c.split(" ");
         return text[1];
+    }
+    public int getTotalEmissionElectrical(String username)
+    {
+        return dm.getTotalEmissionPerType(username, "electricity");
     }
 }
