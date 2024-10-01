@@ -69,26 +69,31 @@ Since we are not running a server for this project, you'll need to set up the da
    #### Windows:
    Open the terminal (or command prompt) and run the command to execute the SQL file with PostgreSQL.
    ```bash
-   &"path-to-postgres\bin\psql.exe" -f "path-to-sql-file" postgresql://postgres:<your-password>@127.0.0.1```
+   &"path-to-postgres\bin\psql.exe" -f "path-to-sql-file" postgresql://postgres:<your-password>@127.0.0.1
+   ```
    Exampel:
    ```bash
    &"C:\Program Files\PostgreSQL\16\bin\psql.exe" -f "C:\Users\emilia\tda357\lab1\run.sql" postgresql://postgres:postgres@127.0.0.1
-    
+   ```
    #### macOS:
    Run the appropriate command in the terminal to execute the SQL file with PostgreSQL.
     ```bash
-    psql -f "path-to-sql-file" postgresql://postgres:<your-password>@127.0.0.1```
+    psql -f "path-to-sql-file" postgresql://postgres:<your-password>@127.0.0.1
+    ```
    Exampel:
    ```bash
-   psql -f "/Users/emilia/tda357/lab1/run.sql" postgresql://postgres:postgres@127.0.0.1```
+   psql -f "/Users/emilia/tda357/lab1/run.sql" postgresql://postgres:postgres@127.0.0.1
+   ```
 
    #### Linux:
    Run the corresponding command in the terminal to execute the SQL file with PostgreSQL.
    ```bash
-   psql -d postgres -f "path-to-sql-file"```
+   psql -d postgres -f "path-to-sql-file"
+   ```
    Exampel:
    ```bash
-   psql -d postgres -f ~/tda357/runtests.sql```
+   psql -d postgres -f ~/tda357/runtests.sql
+   ```
 
 ### Configuring the Database Credentials
 
