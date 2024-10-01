@@ -3,6 +3,7 @@ package ApiManager;
 import java.io.*;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Scanner;
 import java.util.Set;
 
 public class CarbonFileManager {
@@ -37,6 +38,16 @@ public class CarbonFileManager {
         }
         return countries;
     }
+
+    public static String getApi() {
+        try (Scanner scanner = new Scanner(new File("assets/CarbonAPI.txt"))) {
+            return scanner.nextLine().strip();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
     public static void main(String[] args) {
         System.out.println(loadCountries("assets/supportedCountries.txt"));
     }

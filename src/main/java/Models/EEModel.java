@@ -2,7 +2,10 @@ package Models;
 
 import ApiManager.CarbonFileManager;
 import ApiManager.CarbonWrapper;
+import ApiManager.DBWrapper;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.util.Set;
 
 /*
@@ -12,8 +15,10 @@ public class EEModel {
     private CarbonWrapper carbonWrapper;
     private String country;
     private String electricalUsage;
-    public EEModel(CarbonWrapper cw)
+    private DBWrapper db;
+    public EEModel(CarbonWrapper cw, DBWrapper db)
     {
+        this.db = db;
         carbonWrapper = cw;
     }
 
@@ -31,9 +36,21 @@ public class EEModel {
         this.electricalUsage = kwh;
     }
 
-    public int getElectricalEmission()
+    public int getElectricalEmission(String username)
     {
-        return carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
+        int emi = carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
+        Connection conn = db.connection();
+        String query = "INSERT INTO EstimationHistory (username, type, estimation) VALUES (?, ?, ?)";
+        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+            preparedStatement.setString(1, username);
+            preparedStatement.setString(2, "electricity");
+            preparedStatement.setInt(3, emi);
+            preparedStatement.executeUpdate();
+            return emi;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return emi;
     }
     private String getCountryCode(String c) {
         String[] text = c.split(" ");

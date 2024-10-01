@@ -1,11 +1,32 @@
-import java.io.File;
-import java.util.Scanner;
+import ApiManager.CarbonFileManager;
+import ApiManager.DBWrapper;
+
+import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
 public class Main {
-    public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(new File("assets/CarbonAPI.txt"))) {
-            new CTController(scanner.nextLine().strip());
-        } catch (Exception e) {
-            e.printStackTrace();
+    public static void main(String[] args) throws Exception {
+        DBWrapper db = new DBWrapper();
+        Connection conn = db.connection();
+
+        DatabaseMetaData metaData = conn.getMetaData();
+        ResultSet tables = metaData.getTables(null, null, "%", new String[]{"TABLE"});
+        if (tables.next()) {
+            String query = "SELECT * FROM Cars";
+            PreparedStatement preparedStatement = conn.prepareStatement(query);
+            ResultSet res = preparedStatement.executeQuery();
+            if (res.next()) {
+                new CTController(CarbonFileManager.getApi());
+            } else {
+                System.out.println("Need to retrieve all data. Please wait...");
+                DBWrapper.loadVehicles();
+                System.out.println("All cars loaded, re-run main");
+            }
+        } else {
+            System.out.println("You need to run: ../sql/run.sql, make sure username/password is correct in DBWrapper");
         }
+
     }
 }

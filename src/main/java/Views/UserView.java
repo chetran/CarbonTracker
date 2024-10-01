@@ -58,4 +58,5 @@ public class UserView extends JPanel {
     public void setElectricityEmissionAction(ActionListener electricityEmissionAction) {
         electricityEmissionButton.addActionListener(electricityEmissionAction);
     }
+
 }

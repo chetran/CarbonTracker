@@ -12,6 +12,11 @@ public class LoginView extends JPanel {
     public LoginView() {
         setupLoginUI();
     }
+
+    public void reset() {
+        usernameField.setText("");
+        passwordField.setText("");
+    }
     private void setupLoginUI() {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();

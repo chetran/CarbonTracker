@@ -13,17 +13,28 @@ public class CTView extends JPanel {
     private JComboBox<String> carModelDropdown;
     private JComboBox<String> carYearDropdown;
     private JTextField distanceInput;
+    private JLabel inputLabel;
     private JLabel resultLabel;
     private JButton calculateButton;
     private JButton returnToUserInfoButton;
+    private JButton mode;
+    private int intMode;
+    private JTextField dep;
+    private JLabel depLabel;
+    private JLabel destLabel;
+    private JTextField dest;
+
+    private ActionListener currentAction;
+
+    private GridBagConstraints gbc;
     private List<String> carmakes;
     
     public CTView(Set<String> makes) {
         setSize(800, 400);
         setupUI(makes);
     }
-    public void updateEmission (int value) {
-        resultLabel.setText("Carbon Emission: " + value + "g CO2.");
+    public void updateEmission (int value, int distance) {
+        resultLabel.setText("Carbon Emission: " + value + " g CO2 for " + distance + " km.");
     }
     public void setMakeDropdownAction(ActionListener a) {
         carMakeDropdown.addActionListener(a);
@@ -34,6 +45,7 @@ public class CTView extends JPanel {
     }
 
     public void setCalcAction(ActionListener a) {
+        currentAction = a;
         calculateButton.addActionListener(a);
     }
 
@@ -66,13 +78,17 @@ public class CTView extends JPanel {
     }
 
     public int getDistance() {
-        try {
-            return Integer.parseInt(distanceInput.getText());
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Please enter a valid number for distance.",
-                    "Input Error", JOptionPane.ERROR_MESSAGE);
-            return -1; // Or handle the error appropriately
+        if (distanceInput.isVisible()) {
+            try {
+                return Integer.parseInt(distanceInput.getText());
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("The inputted distance is not valid");
+            }
         }
+        return -1;
+    }
+    public int getIntMode() {
+        return intMode;
     }
 
     public void updateModelDropdown(Set<String> models) {
@@ -89,12 +105,47 @@ public class CTView extends JPanel {
         }
     }
 
+    public void setModeAction(ActionListener action) {
+        mode.addActionListener(action);
+    }
+
+    public String getDep() {
+        return dep.getText().toString().strip();
+    }
+
+    public String getDest() {
+        return dest.getText().toString().strip();
+    }
+
+    public void switchMode() {
+        if (distanceInput.isVisible()) {
+            distanceInput.setVisible(false);
+            inputLabel.setVisible(false);
+
+            dep.setVisible(true);
+            dest.setVisible(true);
+            depLabel.setVisible(true);
+            destLabel.setVisible(true);
+            intMode = 0;
+        } else {
+            distanceInput.setVisible(true);
+            inputLabel.setVisible(true);
+
+            dep.setVisible(false);
+            dest.setVisible(false);
+            depLabel.setVisible(false);
+            destLabel.setVisible(false);
+            intMode = 1;
+        }
+    }
+
     private void setupUI(Set<String> makes) {
         setLayout(new GridBagLayout());
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); // Add padding around the panel
-        GridBagConstraints gbc = new GridBagConstraints();
+        gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10); // Space between components
         gbc.fill = GridBagConstraints.HORIZONTAL;
+        intMode = 1;
 
         // Title Label
         JLabel titleLabel = new JLabel("Car Carbon Emission Tracker", SwingConstants.CENTER);
@@ -102,7 +153,7 @@ public class CTView extends JPanel {
         titleLabel.setForeground(new Color(34, 139, 34)); // Dark green color
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 2;
+        gbc.gridwidth = 4;
         add(titleLabel, gbc);
 
         // Car make dropdown (sorted alphabetically)
@@ -147,12 +198,47 @@ public class CTView extends JPanel {
 
         gbc.gridx = 0;
         gbc.gridy = 4;
-        add(new JLabel("Distance Traveled (km):"), gbc);
+        inputLabel = new JLabel("Distance Traveled (km):");
+        add(inputLabel, gbc);
 
         gbc.gridx = 1;
         gbc.gridy = 4;
         add(distanceInput, gbc);
 
+        // invisiable label and textfield
+        dep = new JTextField();
+        dest = new JTextField();
+        depLabel = new JLabel("Departure");
+        destLabel = new JLabel("Destination");
+        dep.setToolTipText("Enter departure");
+        dest.setToolTipText("Enter destination");
+
+        dep.setVisible(false);
+        dest.setVisible(false);
+        depLabel.setVisible(false);
+        destLabel.setVisible(false);
+
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        add(depLabel, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 4;
+        add(dep, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        add(destLabel, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 5;
+        add(dest, gbc);
+
+        // change button
+        mode = new JButton("Change mode");
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        add(mode, gbc);
 
         // Submit button
         calculateButton = new JButton("Calculate Emissions");
@@ -163,14 +249,16 @@ public class CTView extends JPanel {
         calculateButton.setFocusPainted(false); // Remove focus border
 
 
-        gbc.gridx = 0;
-        gbc.gridy = 5;
+        gbc.gridx = 1;
+        gbc.gridy = 6;
         gbc.gridwidth = 2;
         add(calculateButton, gbc);
 
 
          // Return to User Info Button 
         returnToUserInfoButton = new JButton("Return to User Info");
+        gbc.gridwidth = 2;
+        gbc.gridx = 0;
         gbc.gridy = 7;
         add(returnToUserInfoButton, gbc);
 
@@ -181,7 +269,7 @@ public class CTView extends JPanel {
         resultLabel.setForeground(Color.DARK_GRAY);
 
         gbc.gridx = 0;
-        gbc.gridy = 6;
+        gbc.gridy = 8;
         gbc.gridwidth = 2;
         add(resultLabel, gbc);
     }
@@ -195,6 +283,8 @@ public class CTView extends JPanel {
         carModelDropdown.removeAllItems();
         carYearDropdown.removeAllItems();
         distanceInput.setText("");
+        dest.setText("");
+        dep.setText("");
         resultLabel.setText("Carbon Emission: ");
     }
 }
