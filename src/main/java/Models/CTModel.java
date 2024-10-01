@@ -5,6 +5,7 @@ import ApiManager.DBWrapper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.HashMap;
 import java.util.Set;
 
 /*
@@ -16,6 +17,7 @@ public class CTModel {
     private DBWrapper db;
     private DatabaseModel dm;
     private int distance;
+    private final String type = "vehicle";
     public CTModel(CarbonWrapper cw, DBWrapper db, DatabaseModel dm)
     {
         this.db = db;
@@ -74,13 +76,17 @@ public class CTModel {
     }
     public int getTotalEmission(String username)
     {
-        return dm.getTotalEmissionPerType(username, "vehicle");
-    }
-    /*
-    public HashMap<Integer,Integer> getMonthlyEmissions(String username, int year)
-    {
-        return dm.getMonthlyEmissionPerType(username,"vehicle", year);
+        return dm.getTotalEmissionPerType(username, type);
     }
 
-     */
+    public HashMap<Integer,Integer> getMonthlyEmissions(String username,int year)
+    {
+        return dm.getMonthlyEmissionByType(username,type,year);
+    }
+
+
+    public HashMap<Integer,Integer> getYearlyEmissions(String username)
+    {
+        return dm.getYearlyEmissions(username,type);
+    }
 }

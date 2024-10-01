@@ -91,13 +91,6 @@ public class CTController extends JFrame {
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
             int emission = cModel.getCarCarbonEmission(userModel.getUsername());
-            /*
-            for (HashMap.Entry<Integer,Integer> monthly : eModel.getMonthlyEmissions(userModel.getUsername(),2024).entrySet())
-            {
-                System.out.println("monthly el : " + monthly.getKey() + " = " +  monthly.getValue() );
-            }
-
-             */
             view.updateEmission (emission, distance);
             updateUser(emission);
 
@@ -126,13 +119,8 @@ public class CTController extends JFrame {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
             int emission = eModel.getElectricalEmission(userModel.getUsername());
-            /*
-            for (HashMap.Entry<Integer,Integer> monthly : eModel.getMonthlyEmissions(userModel.getUsername(),2024).entrySet())
-            {
-                System.out.println("monthly el : " + monthly.getKey() + " = " +  monthly.getValue() );
-            }
+            System.out.println("total updated: " + dmodel.getTotalEmissionAllTypes(userModel.getUsername()));
 
-             */
             eView.updateEmission (emission);
             updateUser(emission);
 

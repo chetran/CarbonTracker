@@ -5,6 +5,7 @@ import ApiManager.DBWrapper;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.HashMap;
 
 public class DatabaseModel {
     private DBWrapper db;
@@ -29,8 +30,6 @@ public class DatabaseModel {
         }
         return emission;
     }
-    /*
-
     public int getTotalEmissionAllTypes(String username) {
         Integer emission = 0;
         Connection conn = db.connection();
@@ -46,25 +45,35 @@ public class DatabaseModel {
         }
         return emission;
     }
+    public HashMap<Integer, Integer> getYearlyEmissions(String username, String type) {
+        HashMap<Integer, Integer> yearlyEmissions = new HashMap<>();
+        Connection conn = db.connection();
+        String query = "SELECT year, emissions FROM yearlyEmission WHERE username = ? AND type = ?";
+        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+            preparedStatement.setString(1, username);
+            preparedStatement.setString(2, type);
+            ResultSet rs = preparedStatement.executeQuery();
+            while (rs.next()) {
+                yearlyEmissions.put(rs.getInt("year"),rs.getInt("emissions"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return yearlyEmissions;
+    }
+    public HashMap<Integer, Integer> getMonthlyEmissionByType(String username, String type, int year) {
 
-    public HashMap<Integer, Integer> getMonthlyEmissionAllTypes(String username, int year) {
-        Integer emission = 0;
-        Integer month = 0;
         HashMap<Integer, Integer> monthlyEmission = new HashMap<>();
         Connection conn = db.connection();
-        String query = "SELECT month, est FROM monthlyEmissions WHERE username = ? AND year = ?";
+        String query = "SELECT month, emissions FROM monthlyEmissions WHERE username = ? AND year = ? AND type = ?";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
             preparedStatement.setString(1, username);
             preparedStatement.setInt(2, year);
+            preparedStatement.setString(3, type);
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
-                month = rs.getInt("month");
-                emission = rs.getInt("estimation");
-                if (monthlyEmission.containsKey(month)) {
-                    monthlyEmission.put(month, monthlyEmission.get(month) + emission);
-                } else {
-                    monthlyEmission.put(month, emission);
-                }
+
+                monthlyEmission.put(rs.getInt("month"),rs.getInt("emissions"));
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -72,32 +81,6 @@ public class DatabaseModel {
         return monthlyEmission;
     }
 
-    public HashMap<Integer, Integer> getMonthlyEmissionPerType(String username, String type, int year) {
-        Integer emission = 0;
-        Integer month = 0;
-        HashMap<Integer, Integer> monthlyEmission = new HashMap<>();
-        Connection conn = db.connection();
-        String query = "SELECT * monthlyEmissions;";
-        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
-            preparedStatement.setString(1, username);
-            preparedStatement.setInt(2, year);
-            ResultSet rs = preparedStatement.executeQuery();
-            while (rs.next()) {
-                month = Integer.parseInt(rs.getString("month"));
-                emission = Integer.parseInt(rs.getString("estimation"));
-                if (monthlyEmission.containsKey(month)) {
-                    monthlyEmission.put(month, monthlyEmission.get(month) + emission);
-                } else {
-                    monthlyEmission.put(month, emission);
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return monthlyEmission;
-    }
-    
-     */
     /*
     public HashMap<Integer, HashMap<Integer,Integer> >getDailyEmissionPerMonthAndType(String username, String type, String year) {
         Integer emission = 0;
