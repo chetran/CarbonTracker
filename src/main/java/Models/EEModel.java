@@ -63,4 +63,11 @@ public class EEModel {
     {
         return dm.getTotalEmissionPerType(username, "electricity");
     }
+    /*
+    public HashMap<Integer,Integer> getMonthlyEmissions(String username, int year)
+    {
+        return dm.getMonthlyEmissionPerType(username,"electricity", year);
+    }
+
+     */
 }

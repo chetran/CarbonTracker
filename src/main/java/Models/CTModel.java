@@ -72,8 +72,15 @@ public class CTModel {
         throw new IllegalArgumentException("Please select a car make/model/year");
 
     }
-    public int getTotalEmissionVehicle(String username)
+    public int getTotalEmission(String username)
     {
         return dm.getTotalEmissionPerType(username, "vehicle");
     }
+    /*
+    public HashMap<Integer,Integer> getMonthlyEmissions(String username, int year)
+    {
+        return dm.getMonthlyEmissionPerType(username,"vehicle", year);
+    }
+
+     */
 }
