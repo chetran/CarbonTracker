@@ -48,11 +48,64 @@ Our product lets users estimate the carbon emissions from their vehicle use. By 
 
 ## Installation
 
-(Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.)
+To run the program, you need the following dependencies installed:
 
-## Usage
+- **Java JDK 17**: [Download here](https://www.oracle.com/java/technologies/downloads/)
+- **Maven**: [Download here](https://maven.apache.org/download.cgi)
+- **PostgreSQL**: Version 13+ is recommended. [Download here](https://www.postgresql.org/download/)
 
-(Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.)
+### PostgreSQL Installation
+
+When installing PostgreSQL, you will be prompted to set a password for the `postgres` user. We recommend using the password `postgres`, but you can choose a different one if preferred. Please make a note of this password as it will be required later.
+
+### Setting Up the Database Locally
+
+Since we are not running a server for this project, you'll need to set up the database locally.
+
+1. After installing PostgreSQL on your system, run the SQL script located at `src/main/sql/run.sql` to initialize the database.
+
+   The method to run the script depends on your operating system:
+
+   #### Windows:
+   Open the terminal (or command prompt) and run the command to execute the SQL file with PostgreSQL.
+   ```bash
+   &"path-to-postgres\bin\psql.exe" -f "path-to-sql-file" postgresql://postgres:<your-password>@127.0.0.1```
+   Exampel:
+   ```bash
+   &"C:\Program Files\PostgreSQL\16\bin\psql.exe" -f "C:\Users\emilia\tda357\lab1\run.sql" postgresql://postgres:postgres@127.0.0.1
+    
+   #### macOS:
+   Run the appropriate command in the terminal to execute the SQL file with PostgreSQL.
+    ```bash
+    psql -f "path-to-sql-file" postgresql://postgres:<your-password>@127.0.0.1```
+   Exampel:
+   ```bash
+   psql -f "/Users/emilia/tda357/lab1/run.sql" postgresql://postgres:postgres@127.0.0.1```
+
+   #### Linux:
+   Run the corresponding command in the terminal to execute the SQL file with PostgreSQL.
+   ```bash
+   psql -d postgres -f "path-to-sql-file"```
+   Exampel:
+   ```bash
+   psql -d postgres -f ~/tda357/runtests.sql```
+
+### Configuring the Database Credentials
+
+If you have set a custom username or password during PostgreSQL installation, you will need to update the credentials in the project code:
+
+1. Navigate to `src/main/java/ApiManager/DBWrapper.java`.
+2. Edit the file to reflect your PostgreSQL username and password.
+
+### Running the Program
+
+Once the database is set up:
+
+1. Run the main program. The first time you run it, you will see a prompt asking you to wait while all the necessary data is retrieved. This process may take some time, depending on your computer and internet speed, as it will fetch all the necessary car data. You only need to do this once.
+
+2. After the data is retrieved, you will be prompted to re-run the program. Upon restarting, the program should work as expected. Subsequent runs will load much faster since all data has already been retrieved.
+
+
 
 ## Roadmap
 

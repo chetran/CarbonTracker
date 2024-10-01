@@ -22,7 +22,7 @@ public class Main {
             } else {
                 System.out.println("Need to retrieve all data. Please wait...");
                 DBWrapper.loadVehicles();
-                System.out.println("All cars loaded re-run main");
+                System.out.println("All cars loaded, re-run main");
             }
         } else {
             System.out.println("You need to run: ../sql/run.sql, make sure username/password is correct in DBWrapper");
