@@ -59,7 +59,7 @@ public class EEModel {
         String[] text = c.split(" ");
         return text[1];
     }
-    public int getTotalEmissionElectrical(String username)
+    public int getTotalEmission(String username)
     {
         return dm.getTotalEmissionPerType(username, "electricity");
     }

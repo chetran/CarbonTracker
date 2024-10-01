@@ -133,7 +133,6 @@ public class CTController extends JFrame {
             }
 
              */
-
             eView.updateEmission (emission);
             updateUser(emission);
 

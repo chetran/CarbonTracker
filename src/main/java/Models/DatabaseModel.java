@@ -5,7 +5,6 @@ import ApiManager.DBWrapper;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.HashMap;
 
 public class DatabaseModel {
     private DBWrapper db;
@@ -23,13 +22,14 @@ public class DatabaseModel {
             preparedStatement.setString(2, type);
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
-                emission += Integer.parseInt(rs.getString("estimation"));
+                emission += (rs.getInt("estimation"));
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
         return emission;
     }
+    /*
 
     public int getTotalEmissionAllTypes(String username) {
         Integer emission = 0;
@@ -39,7 +39,7 @@ public class DatabaseModel {
             preparedStatement.setString(1, username);
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
-                emission += Integer.parseInt(rs.getString("estimation"));
+                emission += rs.getInt("estimation");
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -47,7 +47,7 @@ public class DatabaseModel {
         return emission;
     }
 
-    public HashMap<Integer, Integer> getMonthlyEmissionAllTypes(String username, String year) {
+    public HashMap<Integer, Integer> getMonthlyEmissionAllTypes(String username, int year) {
         Integer emission = 0;
         Integer month = 0;
         HashMap<Integer, Integer> monthlyEmission = new HashMap<>();
@@ -55,11 +55,11 @@ public class DatabaseModel {
         String query = "SELECT month, est FROM monthlyEmissions WHERE username = ? AND year = ?";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
             preparedStatement.setString(1, username);
-            preparedStatement.setString(2, year);
+            preparedStatement.setInt(2, year);
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
-                month = Integer.parseInt(rs.getString("month"));
-                emission = Integer.parseInt(rs.getString("estimation"));
+                month = rs.getInt("month");
+                emission = rs.getInt("estimation");
                 if (monthlyEmission.containsKey(month)) {
                     monthlyEmission.put(month, monthlyEmission.get(month) + emission);
                 } else {
@@ -96,6 +96,8 @@ public class DatabaseModel {
         }
         return monthlyEmission;
     }
+    
+     */
     /*
     public HashMap<Integer, HashMap<Integer,Integer> >getDailyEmissionPerMonthAndType(String username, String type, String year) {
         Integer emission = 0;
