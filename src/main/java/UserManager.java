@@ -45,7 +45,7 @@ public class UserManager {
              ResultSet res = preparedStatement.executeQuery();
              int emi = 0;
              if(res.next()) {
-                 emi += Integer.valueOf(res.getString("sum"));
+                 emi += res.getInt("sum");
              }
              return new UserModel(username, emi);
         } catch (Exception e) {
