@@ -39,13 +39,13 @@ public class UserManager {
 
     public UserModel getUser(String username) {
         Connection conn = db.connection();
-        String query = "SELECT estimation FROM EstimationHistory WHERE username = ?";
+        String query = "SELECT SUM(estimation) FROM EstimationHistory WHERE username = ?";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
              preparedStatement.setString(1, username);
              ResultSet res = preparedStatement.executeQuery();
              int emi = 0;
-             while(res.next()) {
-                 emi += Integer.valueOf(res.getString("estimation"));
+             if(res.next()) {
+                 emi += res.getInt("sum");
              }
              return new UserModel(username, emi);
         } catch (Exception e) {

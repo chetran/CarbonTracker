@@ -62,7 +62,7 @@ public class CTModel {
             try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
                 preparedStatement.setString(1, username);
                 preparedStatement.setString(2, "vehicle");
-                preparedStatement.setString(3, String.valueOf(emi));
+                preparedStatement.setInt(3, emi);
                 preparedStatement.executeUpdate();
                 return emi;
             } catch (Exception e) {
