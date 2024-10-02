@@ -61,8 +61,11 @@ public class CTController extends JFrame {
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView)); // Uncomment when logic part is updated
-        userView.setStatisticsAction(e -> switchPanel(sView));
-        userView.setStatisticsAction(e -> loadDataAndDisplayChart(userModel.getUsername()));
+        userView.setStatisticsAction(e -> {
+            loadDataAndDisplayChart(userModel.getUsername());
+            switchPanel(sView);
+        });
+        
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -129,27 +132,29 @@ public class CTController extends JFrame {
         }
     }
 
-    private void calcElectricalEmission(){
+    private void calcElectricalEmission() {
         String usage = eView.getKWH();
         String country = eView.getSelectedCountry();
-        if(country != null && usage != null && !country.isEmpty() && !usage.isEmpty())
-        {
+        
+        if (country != null && usage != null && !country.isEmpty() && !usage.isEmpty()) {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
             float emission = eModel.getElectricalEmission(userModel.getUsername());
-            eView.updateEmission (emission);
+            eView.updateEmission(emission);
             updateUser(emission);
-
+    
+            // Add to the monthly emissions in StatModel
             sModel.addEmission(LocalDate.now().getMonthValue(), emission);
+            
+            // Load data and update the chart to reflect the new cumulative emissions
             loadDataAndDisplayChart(userModel.getUsername());
-        }
-        else {
+        } else {
             JOptionPane.showMessageDialog(this, "Please enter inputs.",
                     "Input Error", JOptionPane.ERROR_MESSAGE);
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
-
     }
+    
     private void handleLogin() {
         String username = loginView.getUsername();
         String password = loginView.getPassword();
@@ -196,12 +201,16 @@ public class CTController extends JFrame {
     }
 
 
-    
     public void loadDataAndDisplayChart(String userName) {
         sModel.loadEmissions(dmodel.getMonthlyEmission(userName, 2024));
-        sView.displayChart(sModel.getEmissions()); // Display initial bar chart
-        setVisible(true); // Make the frame visible
+    
+        // Debugging: Check the emissions loaded
+        System.out.println("Loaded emissions: " + sModel.getEmissions());
+    
+        // Display the updated chart
+        sView.displayChart(sModel.getEmissions()); // This should reflect cumulative emissions
     }
+    
 
 
 

@@ -8,16 +8,25 @@ import java.util.Map;
 public class StatModel {
     private Map<Integer, Float> emissions; // Integer for month (1-12) and emissions
     private TimeSeries series; // TimeSeries for visualization
-
+    private float cumulativeEmissions;
     public StatModel() {
         emissions = new HashMap<>();
         series = new TimeSeries("CO2 Emissions");
+        cumulativeEmissions = 0; // Initialize cumulative emissions
     }
 
+ 
     public void addEmission(int month, float emission) {
-        emissions.put(month, emission);
-        series.addOrUpdate(new org.jfree.data.time.Month(month, 2024), emission);
+        cumulativeEmissions += emission; // Update cumulative emissions
+        
+        // Store the cumulative emissions for that month
+        emissions.put(month, cumulativeEmissions); // Always store cumulative
+        
+        // Update TimeSeries
+        series.addOrUpdate(new Month(month, 2024), cumulativeEmissions); // Adjust year as necessary
     }
+    
+    
 
     public Map<Integer, Float> getEmissions() {
         return emissions;
