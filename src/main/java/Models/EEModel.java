@@ -75,4 +75,8 @@ public class EEModel {
     {
         return dm.getYearlyEmissions(username,type);
     }
+    public HashMap<Integer,Integer> getDailyEmissions(String username, int year, int month)
+    {
+        return dm.getDailyEmissionByType(username,type,year,month);
+    }
 }

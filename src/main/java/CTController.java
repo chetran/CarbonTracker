@@ -119,8 +119,6 @@ public class CTController extends JFrame {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
             int emission = eModel.getElectricalEmission(userModel.getUsername());
-            System.out.println("total updated: " + dmodel.getTotalEmissionAllTypes(userModel.getUsername()));
-
             eView.updateEmission (emission);
             updateUser(emission);
 

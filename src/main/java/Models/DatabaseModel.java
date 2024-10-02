@@ -80,47 +80,61 @@ public class DatabaseModel {
         }
         return monthlyEmission;
     }
+    public HashMap<Integer, Integer> getMonthlyEmission(String username, int year) {
 
-    /*
-    public HashMap<Integer, HashMap<Integer,Integer> >getDailyEmissionPerMonthAndType(String username, String type, String year) {
-        Integer emission = 0;
-        Integer month = 0;
-        Integer day = 0;
-        HashMap<Integer, HashMap<Integer, Integer> >dailyEmissionPerMonth = new HashMap<>();
+        HashMap<Integer, Integer> monthlyEmission = new HashMap<>();
         Connection conn = db.connection();
-        String query = "SELECT GetEmissionPerMonth AS SELECT username, EXTRACT (YEAR FROM date) AS year, EXTRACT(MONTH FROM date) AS month, estimation FROM EstimationHistory WHERE username = ? AND year = ? GROUP BY (username, month, year);";
+        String query = "SELECT month, emissions FROM monthlyEmissions WHERE username = ? AND year = ?";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
             preparedStatement.setString(1, username);
-            preparedStatement.setString(2, year);
+            preparedStatement.setInt(2, year);
             ResultSet rs = preparedStatement.executeQuery();
             while (rs.next()) {
-                day = Integer.parseInt(rs.getString("day"));
-                month = Integer.parseInt(rs.getString("month"));
-                emission = Integer.parseInt(rs.getString("estimation"));
 
-
-                if(dailyEmissionPerMonth.containsKey(month))
-                {
-                    HashMap<Integer, Integer> a = dailyEmissionPerMonth.get(month);
-
-                    if(a.containsKey(day))
-                    {
-                        emission += a.get(day);
-                    }
-                    a.put(day,emission);
-                    dailyEmissionPerMonth.put(month,a);
-                }
-                else {
-                    HashMap<Integer, Integer> a = new HashMap<>();
-                    a.put(day,emission);
-                    dailyEmissionPerMonth.put(month,a);
-                }
+                monthlyEmission.put(rs.getInt("month"),rs.getInt("emissions"));
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return dailyEmissionPerMonth;
+        return monthlyEmission;
     }
-     */
+    public HashMap<Integer, Integer> getDailyEmissionByType(String username, String type, int year, int month) {
 
+        HashMap<Integer, Integer> monthlyEmission = new HashMap<>();
+        Connection conn = db.connection();
+        String query = "SELECT day, emissions FROM dailyEmissions WHERE username = ? AND year = ? AND type = ? AND month = ?";
+        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+            preparedStatement.setString(1, username);
+            preparedStatement.setInt(2, year);
+            preparedStatement.setString(3, type);
+            preparedStatement.setInt(4, month);
+            ResultSet rs = preparedStatement.executeQuery();
+            while (rs.next()) {
+
+                monthlyEmission.put(rs.getInt("day"),rs.getInt("emissions"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return monthlyEmission;
+    }
+    public HashMap<Integer, Integer> getDailyEmission(String username, int year, int month) {
+
+        HashMap<Integer, Integer> monthlyEmission = new HashMap<>();
+        Connection conn = db.connection();
+        String query = "SELECT day, emissions FROM dailyEmissions WHERE username = ? AND year = ? AND month = ?";
+        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+            preparedStatement.setString(1, username);
+            preparedStatement.setInt(2, year);
+            preparedStatement.setInt(4, month);
+            ResultSet rs = preparedStatement.executeQuery();
+            while (rs.next()) {
+
+                monthlyEmission.put(rs.getInt("day"),rs.getInt("emissions"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return monthlyEmission;
+    }
 }
