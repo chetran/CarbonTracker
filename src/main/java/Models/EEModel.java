@@ -36,15 +36,15 @@ public class EEModel {
         this.electricalUsage = kwh;
     }
 
-    public int getElectricalEmission(String username)
+    public float getElectricalEmission(String username)
     {
-        int emi = carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
+        float emi = carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
         Connection conn = db.connection();
         String query = "INSERT INTO EstimationHistory (username, type, estimation) VALUES (?, ?, ?)";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, "electricity");
-            preparedStatement.setInt(3, emi);
+            preparedStatement.setFloat(3, emi);
             preparedStatement.executeUpdate();
             return emi;
         } catch (Exception e) {

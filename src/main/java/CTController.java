@@ -87,7 +87,7 @@ public class CTController extends JFrame {
 
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
-            int emission = cModel.getCarCarbonEmission(userModel.getUsername());
+            float emission = cModel.getCarCarbonEmission(userModel.getUsername());
             view.updateEmission (emission, distance);
             updateUser(emission);
         } catch (IllegalArgumentException e) {
@@ -116,7 +116,7 @@ public class CTController extends JFrame {
         {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
-            int emission = eModel.getElectricalEmission(userModel.getUsername());
+            float emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission (emission);
             updateUser(emission);
 
@@ -168,7 +168,7 @@ public class CTController extends JFrame {
         repaint();
     }
 
-    private void updateUser(int emission) {
+    private void updateUser(float emission) {
         userModel.addEmission(emission);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
