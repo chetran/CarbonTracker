@@ -8,12 +8,14 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
-public class KwhWrapper {
+public class KwhAverage {
     public static void main(String[] args) throws Exception {
-        System.out.println(KwhWrapper.getForCountry("IT"));
+        System.out.println(KwhAverage.getPerDay("SE"));
     }
-
-    public static double getForCountry(String countryCode) {
+    public static double getPerDay(String countryCode) {
+        return KwhAverage.getPerCapita(countryCode) / 365.0;
+    }
+    public static double getPerCapita(String countryCode) {
         try {
             HttpClient client = HttpClient.newBuilder().build();
             HttpRequest request = HttpRequest.newBuilder()
@@ -24,12 +26,12 @@ public class KwhWrapper {
             JSONArray dataArray = jsonArray.getJSONArray(1);
             for (int i = 0; i < dataArray.length(); i++) {
                 JSONObject yearData = dataArray.getJSONObject(i);
-                //System.out.println(yearData);
             /*
             Some years dont have data for it.
             So the first one that does will suffice.
             */
                 if (!yearData.isNull("value")) {
+                    System.out.println(yearData.getJSONObject("country").getString("value"));
                     return yearData.getDouble("value");
                 }
             }
