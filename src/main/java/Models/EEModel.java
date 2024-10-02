@@ -9,12 +9,12 @@ import java.sql.PreparedStatement;
 import java.util.Set;
 
 /*
-  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+  *** (Most methods in the Models or Controller are just placeholders/(for test purposes) and will be handled in detail by the logic group)
  */
 public class EEModel {
     private CarbonWrapper carbonWrapper;
     private String country;
-    private String electricalUsage;
+    private float electricalUsage;
     private DBWrapper db;
     public EEModel(CarbonWrapper cw, DBWrapper db)
     {
@@ -31,7 +31,7 @@ public class EEModel {
         this.country = country;
     }
 
-    public void setElectricalUsage(String kwh)
+    public void setElectricalUsage(float kwh)
     {
         this.electricalUsage = kwh;
     }

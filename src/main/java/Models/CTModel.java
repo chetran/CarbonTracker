@@ -8,7 +8,7 @@ import java.sql.PreparedStatement;
 import java.util.Set;
 
 /*
-  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+  *** (Most methods in the Models or Controller are just placeholders/(for test purposes) and will be handled in detail by the logic group)
  */
 public class CTModel {
     private CarbonWrapper carbonWrapper;
@@ -44,7 +44,7 @@ public class CTModel {
     {
         this.carYear = carYear;
     }
-    public void setDistance(Integer distance)
+    public void setDistance(int distance)
     {
         this.distance = distance;
     }

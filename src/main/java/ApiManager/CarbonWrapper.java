@@ -36,7 +36,7 @@ public class CarbonWrapper {
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", jsonData));
         return json.getJSONObject("data").getJSONObject("attributes").getFloat("carbon_kg");
     }
-    public float estimateEleEmission(String kwh, String country) {
+    public float estimateEleEmission(float kwh, String country) {
         String stringJson = String.format("""
                 {
                     "type": "electricity",
@@ -44,7 +44,7 @@ public class CarbonWrapper {
                     "electricity_value": %s,
                     "country": "%s"
                 }
-                """, Integer.valueOf(kwh), country);
+                """, Float.valueOf(kwh), country);
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
         return json.getJSONObject("data").getJSONObject("attributes").getFloat("carbon_kg");
     }
