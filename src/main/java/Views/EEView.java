@@ -91,7 +91,7 @@ public class EEView extends JPanel {
         gbc.gridy = 4;
         add(kwhInput, gbc);
 
-        average = new JButton("Get average");
+        average = new JButton("Get average/day");
         gbc.gridx = 2;
         gbc.gridy = 4;
 
