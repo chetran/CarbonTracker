@@ -18,8 +18,8 @@ public class EEView extends JPanel {
         setSize(800, 400);
         setupUI(countries);
     }
-    public void updateEmission (int value) {
-        resultLabel.setText("Carbon Emission: " + value + "g CO2.");
+    public void updateEmission (float value) {
+        resultLabel.setText("Carbon Emission: " + String.format("%.1f", value) + " kg CO2.");
     }
     public void setCalcAction(ActionListener a) {
         calculateButton.addActionListener(a);
