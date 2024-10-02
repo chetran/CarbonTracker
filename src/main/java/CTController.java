@@ -1,5 +1,6 @@
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
+import ApiManager.DistanceWrapper;
 import Models.CTModel;
 import Models.EEModel;
 import Models.UserModel;
@@ -110,22 +111,20 @@ public class CTController extends JFrame {
     }
 
     private void calcElectricalEmission(){
-        String usage = eView.getKWH();
-        String country = eView.getSelectedCountry();
-        if(country != null && usage != null && !country.isEmpty() && !usage.isEmpty())
-        {
+        try {
+            float usage = eView.getKWH();
+            String country = eView.getSelectedCountry();
+
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
             float emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission (emission);
             updateUser(emission);
-
-        }
-        else {
-            JOptionPane.showMessageDialog(this, "Please enter inputs.",
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(),
                     "Input Error", JOptionPane.ERROR_MESSAGE);
-            throw new IllegalArgumentException("The inputted distance is not valid");
         }
+
 
     }
     private void handleLogin() {
