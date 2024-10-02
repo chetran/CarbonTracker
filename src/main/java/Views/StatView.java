@@ -56,7 +56,7 @@ public class StatView extends JPanel {
         // Add the emissions data to the dataset
         for (Map.Entry<Integer, Float> entry : emissions.entrySet()) {
             int month = entry.getKey();
-            double emission = entry.getValue();
+            float emission = entry.getValue();
             dataset.addValue(emission, "Emissions", getMonthName(month)); // 
         }
 

@@ -16,7 +16,7 @@ public class StatModel {
 
     public void addEmission(int month, float emission) {
         emissions.put(month, emission);
-        series.add(new org.jfree.data.time.Month(month, 2024), emission);
+        series.addOrUpdate(new org.jfree.data.time.Month(month, 2024), emission);
     }
 
     public Map<Integer, Float> getEmissions() {
