@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
-    private JButton logoutButton, carEmissionButton, electricityEmissionButton;
+    private JButton logoutButton, carEmissionButton, electricityEmissionButton, statButton;
     public UserView() {
         setupUserInfoUI();
     }
@@ -40,8 +40,12 @@ public class UserView extends JPanel {
         gbc.gridy = 5;
         add(electricityEmissionButton, gbc);
 
-        logoutButton = new JButton("Logout");
+        statButton = new JButton("Statistics");
         gbc.gridy = 6;
+        add(statButton, gbc);
+
+        logoutButton = new JButton("Logout");
+        gbc.gridy = 7;
         gbc.gridwidth = 2;
         add(logoutButton, gbc);
     }
@@ -59,4 +63,7 @@ public class UserView extends JPanel {
         electricityEmissionButton.addActionListener(electricityEmissionAction);
     }
 
+    public void setStatisticsAction(ActionListener statisticAction) {
+        statButton.addActionListener(statisticAction);
+    }
 }

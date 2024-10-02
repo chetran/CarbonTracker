@@ -6,6 +6,7 @@ import ApiManager.DBWrapper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.HashMap;
 import java.util.Set;
 
 /*
@@ -16,8 +17,12 @@ public class EEModel {
     private String country;
     private String electricalUsage;
     private DBWrapper db;
-    public EEModel(CarbonWrapper cw, DBWrapper db)
+    private DatabaseModel dm;
+    private final String type = "electricity";
+
+    public EEModel(CarbonWrapper cw, DBWrapper db, DatabaseModel dm)
     {
+        this.dm = dm;
         this.db = db;
         carbonWrapper = cw;
     }
@@ -55,5 +60,23 @@ public class EEModel {
     private String getCountryCode(String c) {
         String[] text = c.split(" ");
         return text[1];
+    }
+    public int getTotalEmission(String username)
+    {
+        return dm.getTotalEmissionPerType(username, type);
+    }
+
+    public HashMap<Integer,Integer> getMonthlyEmissions(String username,int year)
+    {
+        return dm.getMonthlyEmissionByType(username,type,year);
+    }
+
+    public HashMap<Integer,Integer> getYearlyEmissions(String username)
+    {
+        return dm.getYearlyEmissions(username,type);
+    }
+    public HashMap<Integer,Integer> getDailyEmissions(String username, int year, int month)
+    {
+        return dm.getDailyEmissionByType(username,type,year,month);
     }
 }

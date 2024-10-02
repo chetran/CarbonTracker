@@ -1,14 +1,22 @@
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
 import Models.CTModel;
+import Models.DatabaseModel;
 import Models.EEModel;
+import Models.StatModel;
 import Models.UserModel;
 import Views.CTView;
 import Views.EEView;
 import Views.LoginView;
+import Views.StatView;
 import Views.UserView;
 
+import java.time.LocalDate;
+import java.util.Map;
+
 import javax.swing.*;
+
+import org.jfree.data.time.TimeSeriesCollection;
 
 public class CTController extends JFrame {
     private CTModel cModel;
@@ -19,21 +27,26 @@ public class CTController extends JFrame {
     private UserManager userManager;
     private EEModel eModel;
     private EEView eView;
+    private StatView sView;
+    private StatModel sModel;
     private DBWrapper db;
+    private DatabaseModel dmodel;
     public CTController(String api) {
         // Initialize models
         this.db = new DBWrapper();
+        this.dmodel = new DatabaseModel(db);
         CarbonWrapper cw = new CarbonWrapper(api, this.db);
-        this.cModel = new CTModel(cw, db);
-        this.eModel = new EEModel(cw, db);
+        this.cModel = new CTModel(cw, db, dmodel);
+        this.eModel = new EEModel(cw, db, dmodel);
         this.userManager = new UserManager(db);
-
+        this.sModel = new StatModel();
 
         // Views setup
         this.view = new CTView(cModel.getAllMakes());
         this.eView = new EEView(eModel.getAllCountries());
         this.loginView = new LoginView();
         this.userView = new UserView();
+        this.sView = new StatView();
 
         // Setup Actions
         eView.setReturnToUserInfoAction(e -> {
@@ -48,6 +61,8 @@ public class CTController extends JFrame {
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView)); // Uncomment when logic part is updated
+        userView.setStatisticsAction(e -> switchPanel(sView));
+        userView.setStatisticsAction(e -> loadDataAndDisplayChart(userModel.getUsername()));
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -57,6 +72,7 @@ public class CTController extends JFrame {
             switchPanel(userView);
             view.reset();
         }); // For return to User info panel/screen
+        sView.setReturnToUserInfoAction(e -> switchPanel(userView));
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocation(600, 300);
@@ -65,6 +81,8 @@ public class CTController extends JFrame {
         // Start off with login screen
         setContentPane(loginView);
         setVisible(true);
+
+
     }
     private void updateModelDropdown() {
         String selectedMake = view.getSelectedMake();
@@ -80,7 +98,7 @@ public class CTController extends JFrame {
             view.updateModelYear(cModel.getYearsFromModel());
         }
     }
-    private void calcCarbonEmission(){
+    private void calcCarbonEmission(){ // Update the vhart in this for dynamic changes 
         try {
             int distance = (view.getIntMode() == 0) ? emiWithDistance() : view.getDistance();
             String carYear = view.getSelectedYear();
@@ -90,13 +108,15 @@ public class CTController extends JFrame {
             float emission = cModel.getCarCarbonEmission(userModel.getUsername());
             view.updateEmission (emission, distance);
             updateUser(emission);
+
+            sModel.addEmission(LocalDate.now().getMonthValue(), emission);
+            loadDataAndDisplayChart(userModel.getUsername());
+
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this,"Error: " + e.getMessage(),
                     "Input Error", JOptionPane.ERROR_MESSAGE);
         }
-
     }
-
     private int emiWithDistance() {
         String dep = view.getDep();
         String dest = view.getDest();
@@ -120,6 +140,8 @@ public class CTController extends JFrame {
             eView.updateEmission (emission);
             updateUser(emission);
 
+            sModel.addEmission(LocalDate.now().getMonthValue(), emission);
+            loadDataAndDisplayChart(userModel.getUsername());
         }
         else {
             JOptionPane.showMessageDialog(this, "Please enter inputs.",
@@ -172,5 +194,16 @@ public class CTController extends JFrame {
         userModel.addEmission(emission);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
+
+
+    
+    public void loadDataAndDisplayChart(String userName) {
+        sModel.loadEmissions(dmodel.getMonthlyEmission(userName, 2024));
+        sView.displayChart(sModel.getEmissions()); // Display initial bar chart
+        setVisible(true); // Make the frame visible
+    }
+
+
+
 
 }

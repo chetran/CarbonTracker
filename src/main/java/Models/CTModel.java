@@ -5,6 +5,7 @@ import ApiManager.DBWrapper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.HashMap;
 import java.util.Set;
 
 /*
@@ -14,10 +15,13 @@ public class CTModel {
     private CarbonWrapper carbonWrapper;
     private String carMake, carModel, carYear;
     private DBWrapper db;
+    private DatabaseModel dm;
     private int distance;
-    public CTModel(CarbonWrapper cw, DBWrapper db)
+    private final String type = "vehicle";
+    public CTModel(CarbonWrapper cw, DBWrapper db, DatabaseModel dm)
     {
         this.db = db;
+        this.dm = dm;
         carbonWrapper = cw;
     }
     public Set<String> getAllMakes()
@@ -69,5 +73,24 @@ public class CTModel {
         }
         throw new IllegalArgumentException("Please select a car make/model/year");
 
+    }
+    public int getTotalEmission(String username)
+    {
+        return dm.getTotalEmissionPerType(username, type);
+    }
+
+    public HashMap<Integer,Integer> getMonthlyEmissions(String username,int year)
+    {
+        return dm.getMonthlyEmissionByType(username,type,year);
+    }
+
+
+    public HashMap<Integer,Integer> getYearlyEmissions(String username)
+    {
+        return dm.getYearlyEmissions(username,type);
+    }
+    public HashMap<Integer,Integer> getDailyEmissions(String username, int year, int month)
+    {
+        return dm.getDailyEmissionByType(username,type,year,month);
     }
 }

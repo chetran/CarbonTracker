@@ -30,6 +30,11 @@
             <artifactId>postgresql</artifactId>
             <version>42.7.3</version> <!-- Ensure you're using the latest version -->
         </dependency>
+        <dependency>
+    <groupId>org.jfree</groupId>
+    <artifactId>jfreechart</artifactId>
+    <version>1.5.3</version> <!-- Check for the latest version -->
+</dependency>
     </dependencies>
 
 </project>
