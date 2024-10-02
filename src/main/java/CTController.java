@@ -48,6 +48,7 @@ public class CTController extends JFrame {
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView)); // Uncomment when logic part is updated
+        userView.setResetEmissionsAction(e -> resetUser());
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -171,6 +172,13 @@ public class CTController extends JFrame {
     private void updateUser(int emission) {
         userModel.addEmission(emission);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
+    }
+    private void resetUser() {
+        String username = loginView.getUsername();
+        userManager.resetUser(username);
+        userModel = userManager.getUser(username);
+        userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
+        JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
     }
 
 }
