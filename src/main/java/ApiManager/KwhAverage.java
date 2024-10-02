@@ -31,7 +31,7 @@ public class KwhAverage {
             So the first one that does will suffice.
             */
                 if (!yearData.isNull("value")) {
-                    System.out.println(yearData.getJSONObject("country").getString("value"));
+                    //System.out.println(yearData.getJSONObject("country").getString("value"));
                     return yearData.getDouble("value");
                 }
             }

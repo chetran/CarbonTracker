@@ -3,10 +3,8 @@ package Views;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class EEView extends JPanel {
     private JComboBox<String> countryDropdown;
@@ -41,6 +39,10 @@ public class EEView extends JPanel {
     }
     public float getKWH() {
         return Float.valueOf(kwhInput.getText().strip());
+    }
+
+    public void setKwhInput(double value) {
+        kwhInput.setText(String.format(Locale.US, "%.1f", value));
     }
 
     public void reset() {

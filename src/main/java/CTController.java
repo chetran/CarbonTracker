@@ -1,6 +1,7 @@
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
 import ApiManager.DistanceWrapper;
+import ApiManager.KwhAverage;
 import Models.CTModel;
 import Models.EEModel;
 import Models.UserModel;
@@ -42,6 +43,7 @@ public class CTController extends JFrame {
             eView.reset();
         });
         eView.setCalcAction(e -> calcElectricalEmission());
+        eView.setAverageAction(e -> averageKwhHandler());
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> handleCreateUser());
@@ -170,6 +172,10 @@ public class CTController extends JFrame {
     private void updateUser(float emission) {
         userModel.addEmission(emission);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
+    }
+
+    private void averageKwhHandler() {
+        eView.setKwhInput(KwhAverage.getPerDay(EEModel.getCountryCode(eView.getSelectedCountry())));
     }
 
 }
