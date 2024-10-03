@@ -3,7 +3,7 @@ package Models;
 
 public class UserModel {
     private String username;
-    private int totalEmission;
+    private float totalEmission;
     public UserModel(String username) {
         this(username, 0);
     }
@@ -16,10 +16,10 @@ public class UserModel {
         return username;
     }
 
-    public int getTotalCarbonEmission() {
+    public float getTotalCarbonEmission() {
         return totalEmission;
     }
-    public void addEmission(int emission) {
+    public void addEmission(float emission) {
         this.totalEmission += emission;
     }
 }

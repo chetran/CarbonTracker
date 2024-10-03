@@ -45,9 +45,9 @@ public class UserView extends JPanel {
         gbc.gridwidth = 2;
         add(logoutButton, gbc);
     }
-    public void setUserInfo(String name, int carbonEmission) {
+    public void setUserInfo(String name, float carbonEmission) {
         nameLabel.setText("Welcome: " + name);
-        carbonEmissionLabel.setText("Monthly Carbon Emission: " + carbonEmission + "g CO2");
+        carbonEmissionLabel.setText("Monthly Carbon Emission: " + String.format("%.1f", carbonEmission) + " kg CO2");
     }
     public void setLogoutAction(ActionListener logoutAction) {
         logoutButton.addActionListener(logoutAction);

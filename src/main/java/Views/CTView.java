@@ -33,8 +33,8 @@ public class CTView extends JPanel {
         setSize(800, 400);
         setupUI(makes);
     }
-    public void updateEmission (int value, int distance) {
-        resultLabel.setText("Carbon Emission: " + value + " g CO2 for " + distance + " km.");
+    public void updateEmission (float value, int distance) {
+        resultLabel.setText("Carbon Emission: " + String.format("%.1f", value) + " kg CO2 for " + distance + " km.");
     }
     public void setMakeDropdownAction(ActionListener a) {
         carMakeDropdown.addActionListener(a);
