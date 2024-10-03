@@ -110,12 +110,12 @@ public class CTController extends JFrame {
 
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
-            float emission = cModel.getCarCarbonEmission(userModel.getUsername());
+            double emission = cModel.getCarCarbonEmission(userModel.getUsername());
             view.updateEmission(emission, distance);
             updateUser(emission);
 
             sModel.addEmission(LocalDate.now().getMonthValue(), emission);
-            loadDataAndDisplayChart(userModel.getUsername());
+           // loadDataAndDisplayChart(userModel.getUsername());
 
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(),
@@ -142,7 +142,7 @@ public class CTController extends JFrame {
         if (country != null && usage != null && !country.isEmpty() && !usage.isEmpty()) {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
-            float emission = eModel.getElectricalEmission(userModel.getUsername());
+            double emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission(emission);
             updateUser(emission);
 
@@ -150,7 +150,7 @@ public class CTController extends JFrame {
             sModel.addEmission(LocalDate.now().getMonthValue(), emission);
 
             // Load data and update the chart
-            loadDataAndDisplayChart(userModel.getUsername());
+            //loadDataAndDisplayChart(userModel.getUsername());
         } else {
             JOptionPane.showMessageDialog(this, "Please enter inputs.",
                     "Input Error", JOptionPane.ERROR_MESSAGE);
@@ -199,7 +199,7 @@ public class CTController extends JFrame {
         repaint();
     }
 
-    private void updateUser(float emission) {
+    private void updateUser(double emission) {
         userModel.addEmission(emission);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
@@ -208,15 +208,15 @@ public class CTController extends JFrame {
         // Check if emissions are already loaded
         if (!emissionsLoaded) {
             // Load emissions for the user from the database
-            Map<Integer, Float> newEmissions = dmodel.getMonthlyEmission(userName, 2024);
+            Map<Integer, Double> newEmissions = dmodel.getMonthlyEmission(userName, 2024);
             
             // for debugging
             System.out.println("Loaded emissions: " + newEmissions);
     
             // Update StatModel with loaded emissions
-            for (Map.Entry<Integer, Float> entry : newEmissions.entrySet()) {
+            for (Map.Entry<Integer, Double> entry : newEmissions.entrySet()) {
                 int month = entry.getKey();
-                float emission = entry.getValue();
+                double emission = entry.getValue();
                 
                 sModel.addEmission(month, emission);
             }

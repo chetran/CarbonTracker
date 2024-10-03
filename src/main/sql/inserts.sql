@@ -10,10 +10,12 @@ INSERT INTO EstimationHistory (username, type, estimation, date) VALUES
 ('emelie', 'electricity', 92.10, '2024-04-15 13:40:00');
 
 INSERT INTO EstimationHistory (username, type, estimation, date) VALUES
+('josuf', 'electricity', 100.00, '2024-05-01 11:00:00'),
 ('josuf', 'vehicle', 320.80, '2024-05-01 10:00:00'),
 ('josuf', 'electricity', 62.55, '2024-06-05 14:20:00'),
 ('josuf', 'vehicle', 305.45, '2024-07-10 11:10:00'),
 ('josuf', 'electricity', 68.90, '2024-08-01 16:50:00');
+
 
 INSERT INTO EstimationHistory (username, type, estimation, date) VALUES
 ('sourena', 'vehicle', 195.40, '2024-09-05 08:30:00'),

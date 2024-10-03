@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class StatModel {
-    private Map<Integer, Float> emissions; // Monthly emissions
+    private Map<Integer, Double> emissions; // Monthly emissions
     private TimeSeries series; // TimeSeries for visualization
 
     public StatModel() {
@@ -15,10 +15,10 @@ public class StatModel {
         series = new TimeSeries("CO2 Emissions");
     }
 
-    public void addEmission(int month, float emission) {
+    public void addEmission(int month, double emission) {
 
         // Retrieve current month's emissions, or initialize to 0
-        float currentMonthEmissions = emissions.getOrDefault(month, 0.0f);
+        double currentMonthEmissions = emissions.getOrDefault(month, 0.0d);
 
         currentMonthEmissions += emission;
 
@@ -50,7 +50,7 @@ public class StatModel {
         }
     }
 
-    public Map<Integer, Float> getEmissions() {
+    public Map<Integer, Double> getEmissions() {
         return emissions; // Return the map of emissions
     }
 

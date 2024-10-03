@@ -26,7 +26,7 @@ public class StatView extends JPanel {
     }
 
     // Method to display the bar chart with emissions data
-    public void displayChart(Map<Integer, Float> emissions) {
+    public void displayChart(Map<Integer, Double> emissions) {
         // Create a dataset for the bar chart
         CategoryDataset dataset = createDataset(emissions);
 
@@ -48,13 +48,13 @@ public class StatView extends JPanel {
     }
 
     // Create the dataset for the bar chart
-    private CategoryDataset createDataset(Map<Integer, Float> emissions) {
+    private CategoryDataset createDataset(Map<Integer, Double> emissions) {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
         // Add the emissions data to the dataset
-        for (Map.Entry<Integer, Float> entry : emissions.entrySet()) {
+        for (Map.Entry<Integer, Double> entry : emissions.entrySet()) {
             int month = entry.getKey();
-            float emission = entry.getValue();
+            double emission = entry.getValue();
             dataset.addValue(emission, "Emissions", getMonthName(month));
         }
 
@@ -71,7 +71,7 @@ public class StatView extends JPanel {
     }
 
     // Method to update the chart with new data points
-    public void updateChart(Map<Integer, Float> emissions) {
+    public void updateChart(Map<Integer, Double> emissions) {
         displayChart(emissions);
     }
 }
