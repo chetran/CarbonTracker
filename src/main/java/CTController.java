@@ -121,8 +121,6 @@ public class CTController extends JFrame {
             float emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission (emission);
             updateUser(emission);
-
-
         }
         else {
             JOptionPane.showMessageDialog(this, "Please enter inputs.",

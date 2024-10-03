@@ -61,21 +61,21 @@ public class EEModel {
         String[] text = c.split(" ");
         return text[1];
     }
-    public int getTotalEmission(String username)
+    public double getTotalEmission(String username)
     {
         return dm.getTotalEmissionPerType(username, type);
     }
 
-    public HashMap<Integer,Integer> getMonthlyEmissions(String username,int year)
+    public HashMap<Integer,Double> getMonthlyEmissions(String username,int year)
     {
         return dm.getMonthlyEmissionByType(username,type,year);
     }
 
-    public HashMap<Integer,Integer> getYearlyEmissions(String username)
+    public HashMap<Integer,Double> getYearlyEmissions(String username)
     {
         return dm.getYearlyEmissions(username,type);
     }
-    public HashMap<Integer,Integer> getDailyEmissions(String username, int year, int month)
+    public HashMap<Integer,Double> getDailyEmissions(String username, int year, int month)
     {
         return dm.getDailyEmissionByType(username,type,year,month);
     }
