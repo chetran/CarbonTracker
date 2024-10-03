@@ -9,12 +9,12 @@ import java.sql.PreparedStatement;
 import java.util.Set;
 
 /*
-  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+  *** (Most methods in the Models or Controller are just placeholders/(for test purposes) and will be handled in detail by the logic group)
  */
 public class EEModel {
     private CarbonWrapper carbonWrapper;
     private String country;
-    private String electricalUsage;
+    private float electricalUsage;
     private DBWrapper db;
     public EEModel(CarbonWrapper cw, DBWrapper db)
     {
@@ -31,14 +31,14 @@ public class EEModel {
         this.country = country;
     }
 
-    public void setElectricalUsage(String kwh)
+    public void setElectricalUsage(float kwh)
     {
         this.electricalUsage = kwh;
     }
 
     public float getElectricalEmission(String username)
     {
-        float emi = carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
+        float emi = carbonWrapper.estimateEleEmission(this.electricalUsage, EEModel.getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
         Connection conn = db.connection();
         String query = "INSERT INTO EstimationHistory (username, type, estimation) VALUES (?, ?, ?)";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
@@ -52,7 +52,7 @@ public class EEModel {
         }
         return emi;
     }
-    private String getCountryCode(String c) {
+    public static String getCountryCode(String c) {
         String[] text = c.split(" ");
         return text[1];
     }

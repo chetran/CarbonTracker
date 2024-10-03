@@ -79,11 +79,7 @@ public class CTView extends JPanel {
 
     public int getDistance() {
         if (distanceInput.isVisible()) {
-            try {
-                return Integer.parseInt(distanceInput.getText());
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("The inputted distance is not valid");
-            }
+            return Integer.valueOf(distanceInput.getText().strip());
         }
         return -1;
     }
