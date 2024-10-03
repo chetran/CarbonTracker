@@ -27,7 +27,6 @@ public class StatView extends JPanel {
 
     // Method to display the bar chart with emissions data
     public void displayChart(Map<Integer, Float> emissions) {
-        
         // Create a dataset for the bar chart
         CategoryDataset dataset = createDataset(emissions);
 
@@ -40,7 +39,7 @@ public class StatView extends JPanel {
         );
 
         if (chartPanel != null) {
-            remove(chartPanel); // Remove existing chart panel if it exists
+            remove(chartPanel);
         }
         chartPanel = new ChartPanel(chart);
         add(chartPanel, BorderLayout.CENTER);
@@ -48,8 +47,7 @@ public class StatView extends JPanel {
         repaint();
     }
 
-
-        // Create the dataset for the bar chart
+    // Create the dataset for the bar chart
     private CategoryDataset createDataset(Map<Integer, Float> emissions) {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
@@ -57,15 +55,14 @@ public class StatView extends JPanel {
         for (Map.Entry<Integer, Float> entry : emissions.entrySet()) {
             int month = entry.getKey();
             float emission = entry.getValue();
-            dataset.addValue(emission, "Emissions", getMonthName(month)); // 
+            dataset.addValue(emission, "Emissions", getMonthName(month));
         }
 
         return dataset;
     }
 
-
-     // Helper method to get the month name from the month number
-     private String getMonthName(int month) {
+    // Helper method to get the month name from the month number
+    private String getMonthName(int month) {
         String[] monthNames = {
             "January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"

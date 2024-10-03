@@ -16,9 +16,10 @@ import java.util.Map;
 
 import javax.swing.*;
 
-import org.jfree.data.time.TimeSeriesCollection;
-
 public class CTController extends JFrame {
+
+    private boolean emissionsLoaded = false; //to check if emissions are already loaded
+
     private CTModel cModel;
     private CTView view;
     private LoginView loginView;
@@ -31,6 +32,7 @@ public class CTController extends JFrame {
     private StatModel sModel;
     private DBWrapper db;
     private DatabaseModel dmodel;
+
     public CTController(String api) {
         // Initialize models
         this.db = new DBWrapper();
@@ -60,12 +62,11 @@ public class CTController extends JFrame {
 
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
-        userView.setElectricityEmissionAction(e -> switchPanel(eView)); // Uncomment when logic part is updated
+        userView.setElectricityEmissionAction(e -> switchPanel(eView));
         userView.setStatisticsAction(e -> {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);
         });
-        
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -74,7 +75,7 @@ public class CTController extends JFrame {
         view.setReturnToUserInfoAction(e -> {
             switchPanel(userView);
             view.reset();
-        }); // For return to User info panel/screen
+        });
         sView.setReturnToUserInfoAction(e -> switchPanel(userView));
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -84,9 +85,8 @@ public class CTController extends JFrame {
         // Start off with login screen
         setContentPane(loginView);
         setVisible(true);
-
-
     }
+
     private void updateModelDropdown() {
         String selectedMake = view.getSelectedMake();
         if (selectedMake != null) {
@@ -94,6 +94,7 @@ public class CTController extends JFrame {
             view.updateModelDropdown(cModel.getModelsFromMake());
         }
     }
+
     private void updateModelYear() {
         String selectedModel = view.getSelectedModel();
         if (selectedModel != null) {
@@ -101,7 +102,8 @@ public class CTController extends JFrame {
             view.updateModelYear(cModel.getYearsFromModel());
         }
     }
-    private void calcCarbonEmission(){ // Update the vhart in this for dynamic changes 
+
+    private void calcCarbonEmission() {
         try {
             int distance = (view.getIntMode() == 0) ? emiWithDistance() : view.getDistance();
             String carYear = view.getSelectedYear();
@@ -109,17 +111,18 @@ public class CTController extends JFrame {
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
             float emission = cModel.getCarCarbonEmission(userModel.getUsername());
-            view.updateEmission (emission, distance);
+            view.updateEmission(emission, distance);
             updateUser(emission);
 
             sModel.addEmission(LocalDate.now().getMonthValue(), emission);
             loadDataAndDisplayChart(userModel.getUsername());
 
         } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this,"Error: " + e.getMessage(),
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(),
                     "Input Error", JOptionPane.ERROR_MESSAGE);
         }
     }
+
     private int emiWithDistance() {
         String dep = view.getDep();
         String dest = view.getDest();
@@ -142,11 +145,11 @@ public class CTController extends JFrame {
             float emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission(emission);
             updateUser(emission);
-    
+
             // Add to the monthly emissions in StatModel
             sModel.addEmission(LocalDate.now().getMonthValue(), emission);
-            
-            // Load data and update the chart to reflect the new cumulative emissions
+
+            // Load data and update the chart
             loadDataAndDisplayChart(userModel.getUsername());
         } else {
             JOptionPane.showMessageDialog(this, "Please enter inputs.",
@@ -154,7 +157,7 @@ public class CTController extends JFrame {
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
     }
-    
+
     private void handleLogin() {
         String username = loginView.getUsername();
         String password = loginView.getPassword();
@@ -168,10 +171,10 @@ public class CTController extends JFrame {
             JOptionPane.showMessageDialog(this, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
         }
     }
+
     private void handleCreateUser() {
         String username = loginView.getUsername();
         String password = loginView.getPassword();
-        // Check if the username is available ( We could improve on this since same name should be allowed) ***
         try {
             userManager.addUser(username, password);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
@@ -180,8 +183,8 @@ public class CTController extends JFrame {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
         }
-
     }
+
     private void handleLogut() {
         userModel = null;
         view.reset();
@@ -189,6 +192,7 @@ public class CTController extends JFrame {
         loginView.reset();
         switchPanel(loginView);
     }
+
     private void switchPanel(JPanel p) {
         setContentPane(p);
         revalidate();
@@ -200,19 +204,27 @@ public class CTController extends JFrame {
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
 
-
     public void loadDataAndDisplayChart(String userName) {
-        sModel.loadEmissions(dmodel.getMonthlyEmission(userName, 2024));
+        // Check if emissions are already loaded
+        if (!emissionsLoaded) {
+            // Load emissions for the user from the database
+            Map<Integer, Float> newEmissions = dmodel.getMonthlyEmission(userName, 2024);
+            
+            // for debugging
+            System.out.println("Loaded emissions: " + newEmissions);
     
-        // Debugging: Check the emissions loaded
-        System.out.println("Loaded emissions: " + sModel.getEmissions());
+            // Update StatModel with loaded emissions
+            for (Map.Entry<Integer, Float> entry : newEmissions.entrySet()) {
+                int month = entry.getKey();
+                float emission = entry.getValue();
+                
+                sModel.addEmission(month, emission);
+            }
     
-        // Display the updated chart
-        sView.displayChart(sModel.getEmissions()); // This should reflect cumulative emissions
+            emissionsLoaded = true;
+        }
+    
+        sView.displayChart(sModel.getEmissions()); 
     }
     
-
-
-
-
 }
