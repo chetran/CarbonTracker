@@ -10,12 +10,12 @@ import java.util.HashMap;
 import java.util.Set;
 
 /*
-  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+  *** (Most methods in the Models or Controller are just placeholders/(for test purposes) and will be handled in detail by the logic group)
  */
 public class EEModel {
     private CarbonWrapper carbonWrapper;
     private String country;
-    private String electricalUsage;
+    private double electricalUsage;
     private DBWrapper db;
     private DatabaseModel dm;
     private final String type = "electricity";
@@ -36,7 +36,7 @@ public class EEModel {
         this.country = country;
     }
 
-    public void setElectricalUsage(String kwh)
+    public void setElectricalUsage(double kwh)
     {
         this.electricalUsage = kwh;
     }
@@ -57,7 +57,7 @@ public class EEModel {
         }
         return emi;
     }
-    private String getCountryCode(String c) {
+    public static String getCountryCode(String c) {
         String[] text = c.split(" ");
         return text[1];
     }

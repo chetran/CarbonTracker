@@ -25,11 +25,10 @@ public class StatView extends JPanel {
         add(returnToUserInfoButton, BorderLayout.SOUTH);
     }
 
-    // Method to display the bar chart with emissions data
     public void displayChart(Map<Integer, Double> emissions) {
         // Create a dataset for the bar chart
         CategoryDataset dataset = createDataset(emissions);
-
+    
         // Create the bar chart
         JFreeChart chart = ChartFactory.createBarChart(
                 "CO2 Emissions by Month", 
@@ -37,27 +36,26 @@ public class StatView extends JPanel {
                 "Emissions (g CO2)",      
                 dataset                    
         );
-
+    
         if (chartPanel != null) {
-            remove(chartPanel);
+            remove(chartPanel); 
         }
         chartPanel = new ChartPanel(chart);
         add(chartPanel, BorderLayout.CENTER);
         revalidate();
         repaint();
     }
-
-    // Create the dataset for the bar chart
+    
     private CategoryDataset createDataset(Map<Integer, Double> emissions) {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-
-        // Add the emissions data to the dataset
+        
+        // Iterate over emissions map and add to dataset
         for (Map.Entry<Integer, Double> entry : emissions.entrySet()) {
             int month = entry.getKey();
             double emission = entry.getValue();
-            dataset.addValue(emission, "Emissions", getMonthName(month));
+            dataset.addValue(emission, "Emissions", getMonthName(month)); 
         }
-
+    
         return dataset;
     }
 

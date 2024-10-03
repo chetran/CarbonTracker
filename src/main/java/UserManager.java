@@ -68,5 +68,14 @@ public class UserManager {
         }
         return false;
     }
-
+    public void resetUser(String name){
+        Connection conn = db.connection();
+        String query = "DELETE FROM EstimationHistory WHERE username = ?";
+        try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+            preparedStatement.setString(1, name);
+            preparedStatement.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

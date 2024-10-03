@@ -1,5 +1,7 @@
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
+import ApiManager.DistanceWrapper;
+import ApiManager.KwhAverage;
 import Models.CTModel;
 import Models.DatabaseModel;
 import Models.EEModel;
@@ -56,6 +58,7 @@ public class CTController extends JFrame {
             eView.reset();
         });
         eView.setCalcAction(e -> calcElectricalEmission());
+        eView.setAverageAction(e -> averageKwhHandler());
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> handleCreateUser());
@@ -67,6 +70,7 @@ public class CTController extends JFrame {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);
         });
+        userView.setResetEmissionsAction(e -> resetUser());
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -114,7 +118,7 @@ public class CTController extends JFrame {
             view.updateEmission(emission, distance);
             updateUser(emission);
 
-            sModel.addEmission(LocalDate.now().getMonthValue(), emission);
+            sModel.addEmission(userModel.getUsername(),LocalDate.now().getMonthValue(), emission);
            // loadDataAndDisplayChart(userModel.getUsername());
 
         } catch (IllegalArgumentException e) {
@@ -135,27 +139,26 @@ public class CTController extends JFrame {
         }
     }
 
-    private void calcElectricalEmission() {
-        String usage = eView.getKWH();
+    private void calcElectricalEmission(){
+        double usage = eView.getKWH();
         String country = eView.getSelectedCountry();
-        
-        if (country != null && usage != null && !country.isEmpty() && !usage.isEmpty()) {
+        if(country != null && !country.isEmpty())
+        {
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
             double emission = eModel.getElectricalEmission(userModel.getUsername());
-            eView.updateEmission(emission);
+            eView.updateEmission (emission);
             updateUser(emission);
 
-            // Add to the monthly emissions in StatModel
-            sModel.addEmission(LocalDate.now().getMonthValue(), emission);
-
-            // Load data and update the chart
-            //loadDataAndDisplayChart(userModel.getUsername());
-        } else {
+            sModel.addEmission(userModel.getUsername(),LocalDate.now().getMonthValue(), emission);
+            loadDataAndDisplayChart(userModel.getUsername());
+        }
+        else {
             JOptionPane.showMessageDialog(this, "Please enter inputs.",
                     "Input Error", JOptionPane.ERROR_MESSAGE);
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
+
     }
 
     private void handleLogin() {
@@ -203,6 +206,26 @@ public class CTController extends JFrame {
         userModel.addEmission(emission);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
+    private void resetUser() {
+        String username = loginView.getUsername();
+        userManager.resetUser(username);
+        userModel = userManager.getUser(username);
+        userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
+        
+ // Reset emissions in the model for the current user
+ sModel.resetEmissions(username);
+
+ // Optionally clear the chart or reset to empty state
+ sView.displayChart(sModel.getEmissions(username)); // Update the chart for the current user
+
+
+
+        JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void averageKwhHandler() {
+        eView.setKwhInput(KwhAverage.getPerDay(EEModel.getCountryCode(eView.getSelectedCountry())));
+    }
 
     public void loadDataAndDisplayChart(String userName) {
         // Check if emissions are already loaded
@@ -210,7 +233,7 @@ public class CTController extends JFrame {
             // Load emissions for the user from the database
             Map<Integer, Double> newEmissions = dmodel.getMonthlyEmission(userName, 2024);
             
-            // for debugging
+            // Debugging output
             System.out.println("Loaded emissions: " + newEmissions);
     
             // Update StatModel with loaded emissions
@@ -218,13 +241,17 @@ public class CTController extends JFrame {
                 int month = entry.getKey();
                 double emission = entry.getValue();
                 
-                sModel.addEmission(month, emission);
+                // Use the existing addEmission method in StatModel
+                sModel.addEmission(userModel.getUsername(),month, emission);
             }
     
+            // Mark emissions as loaded
             emissionsLoaded = true;
         }
     
-        sView.displayChart(sModel.getEmissions()); 
+        // Update the chart with the current emissions
+        sView.displayChart(sModel.getEmissions(userName)); // Pass the username to get specific emissions
     }
+    
     
 }
