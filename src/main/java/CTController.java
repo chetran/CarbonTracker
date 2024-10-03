@@ -69,6 +69,7 @@ public class CTController extends JFrame {
         userView.setStatisticsAction(e -> {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);
+            
         });
         userView.setResetEmissionsAction(e -> resetUser());
 
@@ -162,6 +163,7 @@ public class CTController extends JFrame {
     }
 
     private void handleLogin() {
+        emissionsLoaded = false;
         String username = loginView.getUsername();
         String password = loginView.getPassword();
         // Authenticate user
@@ -169,6 +171,7 @@ public class CTController extends JFrame {
             userModel = userManager.getUser(username);
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
             // Switch to user info panel after login
+            sModel.resetEmissions(username); // makes sure that we dont re - load data.
             switchPanel(userView);
         } else {
             JOptionPane.showMessageDialog(this, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
@@ -194,6 +197,7 @@ public class CTController extends JFrame {
         eView.reset();
         loginView.reset();
         switchPanel(loginView);
+
     }
 
     private void switchPanel(JPanel p) {
@@ -218,7 +222,7 @@ public class CTController extends JFrame {
  // Optionally clear the chart or reset to empty state
  sView.displayChart(sModel.getEmissions(username)); // Update the chart for the current user
 
-
+        emissionsLoaded = false;
 
         JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
     }
