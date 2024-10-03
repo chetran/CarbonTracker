@@ -1,5 +1,7 @@
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
+import ApiManager.DistanceWrapper;
+import ApiManager.KwhAverage;
 import Models.CTModel;
 import Models.EEModel;
 import Models.UserModel;
@@ -41,6 +43,7 @@ public class CTController extends JFrame {
             eView.reset();
         });
         eView.setCalcAction(e -> calcElectricalEmission());
+        eView.setAverageAction(e -> averageKwhHandler());
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> handleCreateUser());
@@ -88,7 +91,7 @@ public class CTController extends JFrame {
 
             cModel.setCarYear(carYear);
             cModel.setDistance(distance);
-            int emission = cModel.getCarCarbonEmission(userModel.getUsername());
+            float emission = cModel.getCarCarbonEmission(userModel.getUsername());
             view.updateEmission (emission, distance);
             updateUser(emission);
         } catch (IllegalArgumentException e) {
@@ -111,22 +114,20 @@ public class CTController extends JFrame {
     }
 
     private void calcElectricalEmission(){
-        String usage = eView.getKWH();
-        String country = eView.getSelectedCountry();
-        if(country != null && usage != null && !country.isEmpty() && !usage.isEmpty())
-        {
+        try {
+            float usage = eView.getKWH();
+            String country = eView.getSelectedCountry();
+
             eModel.setCountry(country);
             eModel.setElectricalUsage(usage);
-            int emission = eModel.getElectricalEmission(userModel.getUsername());
+            float emission = eModel.getElectricalEmission(userModel.getUsername());
             eView.updateEmission (emission);
             updateUser(emission);
-
-        }
-        else {
-            JOptionPane.showMessageDialog(this, "Please enter inputs.",
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(),
                     "Input Error", JOptionPane.ERROR_MESSAGE);
-            throw new IllegalArgumentException("The inputted distance is not valid");
         }
+
 
     }
     private void handleLogin() {
@@ -169,7 +170,7 @@ public class CTController extends JFrame {
         repaint();
     }
 
-    private void updateUser(int emission) {
+    private void updateUser(float emission) {
         userModel.addEmission(emission);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
@@ -179,6 +180,10 @@ public class CTController extends JFrame {
         userModel = userManager.getUser(username);
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
         JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void averageKwhHandler() {
+        eView.setKwhInput(KwhAverage.getPerDay(EEModel.getCountryCode(eView.getSelectedCountry())));
     }
 
 }

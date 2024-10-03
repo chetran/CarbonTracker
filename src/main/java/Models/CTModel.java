@@ -8,7 +8,7 @@ import java.sql.PreparedStatement;
 import java.util.Set;
 
 /*
-  *** (Most methods in the Models or Controller are just place holders/(for test purposes) and will be handled in detail by the logic group)
+  *** (Most methods in the Models or Controller are just placeholders/(for test purposes) and will be handled in detail by the logic group)
  */
 public class CTModel {
     private CarbonWrapper carbonWrapper;
@@ -44,14 +44,14 @@ public class CTModel {
     {
         this.carYear = carYear;
     }
-    public void setDistance(Integer distance)
+    public void setDistance(int distance)
     {
         this.distance = distance;
     }
-    public int getCarCarbonEmission(String username)
+    public float getCarCarbonEmission(String username)
     {
         if (this.carMake != null && this.carModel != null && this.carYear != null) {
-            int emi = carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+            float emi = carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
             if (emi < 0) {
                 throw new IllegalArgumentException("Something went wrong during the estimation, make sure you've inputted everything correctly!");
             }
@@ -60,7 +60,7 @@ public class CTModel {
             try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
                 preparedStatement.setString(1, username);
                 preparedStatement.setString(2, "vehicle");
-                preparedStatement.setInt(3, emi);
+                preparedStatement.setFloat(3, emi);
                 preparedStatement.executeUpdate();
                 return emi;
             } catch (Exception e) {
