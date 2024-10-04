@@ -202,20 +202,30 @@ public class CTController extends JFrame {
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
     private void resetUser() {
-        String username = loginView.getUsername();
-        userManager.resetUser(username);
-        userModel = userManager.getUser(username);
-        userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
-        
- // Reset emissions in the model for the current user
- sModel.resetEmissions(username);
+        if (confirmation()) {
+            String username = loginView.getUsername();
+            userManager.resetUser(username);
+            userModel = userManager.getUser(username);
+            userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
 
- // Optionally clear the chart or reset to empty state
- sView.displayChart(sModel.getEmissions(username)); // Update the chart for the current user
+            // Reset emissions in the model for the current user
+            sModel.resetEmissions(username);
+            // Optionally clear the chart or reset to empty state
+            sView.displayChart(sModel.getEmissions(username)); // Update the chart for the current user
+            emissionsLoaded = false;
+            JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
 
-        emissionsLoaded = false;
-
-        JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
+    private boolean confirmation() {
+        int response = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure?",
+                "Confirmation",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+        return response == JOptionPane.YES_OPTION;
     }
 
     private void averageKwhHandler() {
