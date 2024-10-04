@@ -2,21 +2,12 @@ import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
 import ApiManager.DistanceWrapper;
 import ApiManager.KwhAverage;
-import Models.CTModel;
-import Models.DatabaseModel;
-import Models.EEModel;
-import Models.StatModel;
-import Models.UserModel;
-import Views.CTView;
-import Views.EEView;
-import Views.LoginView;
-import Views.StatView;
-import Views.UserView;
-
-import java.time.LocalDate;
-import java.util.Map;
+import Models.*;
+import Views.*;
 
 import javax.swing.*;
+import java.time.LocalDate;
+import java.util.Map;
 
 public class CTController extends JFrame {
 
@@ -35,9 +26,9 @@ public class CTController extends JFrame {
     private DBWrapper db;
     private DatabaseModel dmodel;
 
-    public CTController(String api) {
+    public CTController(String api, DBWrapper db) {
         // Initialize models
-        this.db = new DBWrapper();
+        this.db = db;
         this.dmodel = new DatabaseModel(db);
         CarbonWrapper cw = new CarbonWrapper(api, this.db);
         this.cModel = new CTModel(cw, db, dmodel);
@@ -236,9 +227,6 @@ public class CTController extends JFrame {
         if (!emissionsLoaded) {
             // Load emissions for the user from the database
             Map<Integer, Double> newEmissions = dmodel.getMonthlyEmission(userName, 2024);
-            
-            // Debugging output
-            System.out.println("Loaded emissions: " + newEmissions);
     
             // Update StatModel with loaded emissions
             for (Map.Entry<Integer, Double> entry : newEmissions.entrySet()) {

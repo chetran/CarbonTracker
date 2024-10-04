@@ -18,7 +18,7 @@ public class Main {
             PreparedStatement preparedStatement = conn.prepareStatement(query);
             ResultSet res = preparedStatement.executeQuery();
             if (res.next()) {
-                new CTController(CarbonFileManager.getApi());
+                new CTController(CarbonFileManager.getApi(), db);
             } else {
                 System.out.println("Need to retrieve all data. Please wait...");
                 DBWrapper.loadVehicles();

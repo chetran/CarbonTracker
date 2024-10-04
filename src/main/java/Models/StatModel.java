@@ -58,7 +58,6 @@ public class StatModel {
 
     public void resetEmissions(String username) {
         userEmissions.remove(username); // Remove the specific user's emissions data
-        System.out.println("Emissions data for user " + username + " has been reset.");
     }
 
     public Map<Integer, Double> getEmissions(String username) {

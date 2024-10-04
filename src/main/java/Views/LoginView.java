@@ -57,7 +57,7 @@ public class LoginView extends JPanel {
         add(createUserButton, gbc);
     }
     public String getUsername() {
-        return usernameField.getText();
+        return usernameField.getText().strip();
     }
     public String getPassword() {
         return new String(passwordField.getPassword());
