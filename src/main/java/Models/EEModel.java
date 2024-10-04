@@ -6,6 +6,7 @@ import ApiManager.DBWrapper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.HashMap;
 import java.util.Set;
 
 /*
@@ -14,10 +15,14 @@ import java.util.Set;
 public class EEModel {
     private CarbonWrapper carbonWrapper;
     private String country;
-    private float electricalUsage;
+    private double electricalUsage;
     private DBWrapper db;
-    public EEModel(CarbonWrapper cw, DBWrapper db)
+    private DatabaseModel dm;
+    private final String type = "electricity";
+
+    public EEModel(CarbonWrapper cw, DBWrapper db, DatabaseModel dm)
     {
+        this.dm = dm;
         this.db = db;
         carbonWrapper = cw;
     }
@@ -31,20 +36,20 @@ public class EEModel {
         this.country = country;
     }
 
-    public void setElectricalUsage(float kwh)
+    public void setElectricalUsage(double kwh)
     {
         this.electricalUsage = kwh;
     }
 
-    public float getElectricalEmission(String username)
+    public double getElectricalEmission(String username)
     {
-        float emi = carbonWrapper.estimateEleEmission(this.electricalUsage, EEModel.getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
+        double emi = carbonWrapper.estimateEleEmission(this.electricalUsage, getCountryCode(this.country)); // Add a method in the carbonWrapper that handles the electrical emission data retrieval
         Connection conn = db.connection();
         String query = "INSERT INTO EstimationHistory (username, type, estimation) VALUES (?, ?, ?)";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, "electricity");
-            preparedStatement.setFloat(3, emi);
+            preparedStatement.setDouble(3, emi);
             preparedStatement.executeUpdate();
             return emi;
         } catch (Exception e) {
@@ -55,5 +60,23 @@ public class EEModel {
     public static String getCountryCode(String c) {
         String[] text = c.split(" ");
         return text[1];
+    }
+    public double getTotalEmission(String username)
+    {
+        return dm.getTotalEmissionPerType(username, type);
+    }
+
+    public HashMap<Integer,Double> getMonthlyEmissions(String username,int year)
+    {
+        return dm.getMonthlyEmissionByType(username,type,year);
+    }
+
+    public HashMap<Integer,Double> getYearlyEmissions(String username)
+    {
+        return dm.getYearlyEmissions(username,type);
+    }
+    public HashMap<Integer,Double> getDailyEmissions(String username, int year, int month)
+    {
+        return dm.getDailyEmissionByType(username,type,year,month);
     }
 }

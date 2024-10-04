@@ -24,7 +24,7 @@ public class CarbonWrapper {
         CarbonWrapper cw = new CarbonWrapper(CarbonFileManager.getApi(), new DBWrapper());
         System.out.println(cw.estimateCarEmission("Volvo", "V40", "2000", 1));
     }
-    public float estimateCarEmission(String make, String model, String year,  int km) {
+    public double estimateCarEmission(String make, String model, String year,  int km) {
         String jsonData = String.format("""
                 {
                   "type": "vehicle",
@@ -34,9 +34,9 @@ public class CarbonWrapper {
                 }
                 """, km, getID(make, model, year));
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", jsonData));
-        return json.getJSONObject("data").getJSONObject("attributes").getFloat("carbon_kg");
+        return json.getJSONObject("data").getJSONObject("attributes").getDouble("carbon_kg");
     }
-    public float estimateEleEmission(float kwh, String country) {
+    public double estimateEleEmission(double kwh, String country) {
         String stringJson = String.format("""
                 {
                     "type": "electricity",
@@ -44,7 +44,7 @@ public class CarbonWrapper {
                     "electricity_value": %s,
                     "country": "%s"
                 }
-                """, Float.valueOf(kwh), country);
+                """, Double.valueOf(kwh), country);
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
         return json.getJSONObject("data").getJSONObject("attributes").getFloat("carbon_kg");
     }

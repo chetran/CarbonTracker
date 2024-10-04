@@ -5,6 +5,7 @@ import ApiManager.DBWrapper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.HashMap;
 import java.util.Set;
 
 /*
@@ -14,10 +15,13 @@ public class CTModel {
     private CarbonWrapper carbonWrapper;
     private String carMake, carModel, carYear;
     private DBWrapper db;
+    private DatabaseModel dm;
     private int distance;
-    public CTModel(CarbonWrapper cw, DBWrapper db)
+    private final String type = "vehicle";
+    public CTModel(CarbonWrapper cw, DBWrapper db, DatabaseModel dm)
     {
         this.db = db;
+        this.dm = dm;
         carbonWrapper = cw;
     }
     public Set<String> getAllMakes()
@@ -48,10 +52,10 @@ public class CTModel {
     {
         this.distance = distance;
     }
-    public float getCarCarbonEmission(String username)
+    public double getCarCarbonEmission(String username)
     {
         if (this.carMake != null && this.carModel != null && this.carYear != null) {
-            float emi = carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
+            double emi = carbonWrapper.estimateCarEmission(this.carMake, this.carModel, this.carYear, this.distance);
             if (emi < 0) {
                 throw new IllegalArgumentException("Something went wrong during the estimation, make sure you've inputted everything correctly!");
             }
@@ -60,7 +64,7 @@ public class CTModel {
             try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
                 preparedStatement.setString(1, username);
                 preparedStatement.setString(2, "vehicle");
-                preparedStatement.setFloat(3, emi);
+                preparedStatement.setDouble(3, emi);
                 preparedStatement.executeUpdate();
                 return emi;
             } catch (Exception e) {
@@ -69,5 +73,24 @@ public class CTModel {
         }
         throw new IllegalArgumentException("Please select a car make/model/year");
 
+    }
+    public double getTotalEmission(String username)
+    {
+        return dm.getTotalEmissionPerType(username, type);
+    }
+
+    public HashMap<Integer,Double> getMonthlyEmissions(String username,int year)
+    {
+        return dm.getMonthlyEmissionByType(username,type,year);
+    }
+
+
+    public HashMap<Integer,Double> getYearlyEmissions(String username)
+    {
+        return dm.getYearlyEmissions(username,type);
+    }
+    public HashMap<Integer,Double> getDailyEmissions(String username, int year, int month)
+    {
+        return dm.getDailyEmissionByType(username,type,year,month);
     }
 }
