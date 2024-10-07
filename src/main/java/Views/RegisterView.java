@@ -22,6 +22,31 @@ public class RegisterView extends JPanel {
     public RegisterView() {
         setup();
     }
+    public void setRegisterAction(ActionListener a) {
+        registerButton.addActionListener(a);
+    }
+    public void setGoBackAction(ActionListener a) {
+        goBack.addActionListener(a);
+    }
+    public String getUsername() {
+        return usernameField.getText().strip();
+    }
+    public String getPassword() {
+        return passwordField.getPassword().toString().strip();
+    }
+
+    public File getPictureFile() {
+        return selectedProfilePicture;
+    }
+
+    public void reset() {
+        usernameField.setText("");
+        passwordField.setText("");
+        selectedProfilePicture = null;
+        profilePictureLabel.setText("");
+        profilePicturePreview.setIcon(null);
+    }
+
 
     private void setup() {
         setLayout(new GridBagLayout());
@@ -142,7 +167,4 @@ public class RegisterView extends JPanel {
         }
     }
 
-    public File getSelectedProfilePicture() {
-        return selectedProfilePicture;
-    }
 }

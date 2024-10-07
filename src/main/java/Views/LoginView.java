@@ -52,7 +52,7 @@ public class LoginView extends JPanel {
         gbc.gridwidth = 2;
         add(loginButton, gbc);
 
-        createUserButton = new JButton("Create User");
+        createUserButton = new JButton("Sign up");
         gbc.gridy = 4;
         add(createUserButton, gbc);
     }

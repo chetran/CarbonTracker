@@ -37,7 +37,7 @@ public class UserView extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         // (int) (getWidth()/2.3) gives center if dimensiuons dont change
-        g.drawImage(profilePic.getImage(), (int) (getWidth()/4), getHeight()/ 10,getWidth() / 8, getWidth() / 8, null);
+        g.drawImage(profilePic.getImage(), (int) (getWidth()/4), getHeight()/ 10,100, 100, null);
     }
 
     public void setProfilePicture(ImageIcon p) {

@@ -1,6 +1,7 @@
 import ApiManager.DBWrapper;
 import Models.UserModel;
 
+import java.io.File;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -11,7 +12,7 @@ public class UserManager {
         this.db = db;
     }
 
-    public int addUser(String username, String password) {
+    public int addUser(String username, String password, File profilePicture) {
         if (username.length() < 3) {
             throw new IllegalArgumentException("Username must be more than 2 characters");
         }
@@ -77,5 +78,9 @@ public class UserManager {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public void setProfilePicture() {
+
     }
 }
