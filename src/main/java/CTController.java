@@ -184,7 +184,6 @@ public class CTController extends JFrame {
         String username = rView.getUsername();
         String password = rView.getPassword();
         File profilePic = rView.getPictureFile();
-        System.out.println(profilePic);
         try {
             userManager.addUser(username, password, profilePic);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
