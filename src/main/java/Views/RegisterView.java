@@ -32,7 +32,7 @@ public class RegisterView extends JPanel {
         return usernameField.getText().strip();
     }
     public String getPassword() {
-        return passwordField.getPassword().toString().strip();
+        return String.valueOf(passwordField.getPassword());
     }
 
     public File getPictureFile() {

@@ -18,9 +18,3 @@ CREATE TABLE EstimationHistory (
     CHECK (type IN ('vehicle', 'electricity')),
     FOREIGN KEY (username) REFERENCES Users (username) ON DELETE CASCADE
 );
-
-CREATE TABLE ProfilePictures (
-    username TEXT,
-    path TEXT,
-    FOREIGN KEY (username) REFERENCES Users (username) ON DELETE CASCADE
-)

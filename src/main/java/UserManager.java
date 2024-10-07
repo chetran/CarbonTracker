@@ -1,11 +1,15 @@
 import ApiManager.DBWrapper;
 import Models.UserModel;
 
+import javax.swing.*;
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-
 public class UserManager {
     private DBWrapper db;
     public UserManager(DBWrapper db) {
@@ -16,9 +20,20 @@ public class UserManager {
         if (username.length() < 3) {
             throw new IllegalArgumentException("Username must be more than 2 characters");
         }
-
         if (password.length() < 3) {
             throw new IllegalArgumentException("Password must be more than 2 characters");
+        }
+        if (profilePicture != null) {
+            try {
+                // Create target path with a new filename for the user's profile picture
+                Path targetPath = Paths.get("assets/images/profilePictures/" + username + ".jpg");
+                // Ensure the target directory exists
+                Files.createDirectories(targetPath.getParent());
+                // Copy the image from source to target
+                Files.copy(profilePicture.toPath(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
         Connection conn = db.connection();
@@ -47,6 +62,10 @@ public class UserManager {
              int emi = 0;
              if(res.next()) {
                  emi += res.getInt("sum");
+             }
+             File pic = new File("assets/images/profilePictures/" + username + ".jpg");
+             if (pic.exists()) {
+                 return new UserModel(username, emi, new ImageIcon(pic.getPath()));
              }
              return new UserModel(username, emi);
         } catch (Exception e) {

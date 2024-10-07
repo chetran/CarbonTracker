@@ -166,8 +166,12 @@ public class CTController extends JFrame {
         // Authenticate user
         if (userManager.authenticateUser(username, password)) {
             userModel = userManager.getUser(username);
+            ImageIcon profilePic = userModel.getProfilePic();
+            if (profilePic == null) {
+                profilePic = new ImageIcon("assets/images/defaultPP.png");
+            }
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
-            userView.setProfilePicture(new ImageIcon("assets/images/defaultPP.png"));
+            userView.setProfilePicture(profilePic);
             // Switch to user info panel after login
             sModel.resetEmissions(username); // makes sure that we dont re - load data.
             switchPanel(userView);
@@ -177,15 +181,14 @@ public class CTController extends JFrame {
     }
 
     private void handleCreateUser() {
-        String username = loginView.getUsername();
-        String password = loginView.getPassword();
+        String username = rView.getUsername();
+        String password = rView.getPassword();
         File profilePic = rView.getPictureFile();
         System.out.println(profilePic);
         try {
             userManager.addUser(username, password, profilePic);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
-            loginView.reset();
-
+            switchPanel(loginView);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
         }
