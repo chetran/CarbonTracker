@@ -3,7 +3,6 @@ package Views;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -95,12 +94,7 @@ public class RegisterView extends JPanel {
         gbc.gridwidth = 2;
         add(profilePicturePreview, gbc);
 
-        profilePictureButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                selectProfilePicture();
-            }
-        });
+        profilePictureButton.addActionListener(e -> selectProfilePicture());
 
         registerButton = new JButton("Register");
         gbc.gridy = 6;
@@ -123,12 +117,13 @@ public class RegisterView extends JPanel {
             String filePath = selectedProfilePicture.getAbsolutePath();
 
             // Check if the file is an image by extension and try reading it
-            if (isValidImageFile(filePath)) {
-                profilePictureLabel.setText("Selected: " + selectedProfilePicture.getName());
-                displayProfilePicture(selectedProfilePicture);
-            } else {
-                profilePictureLabel.setText("Invalid file. Please select a valid image.");
-                profilePicturePreview.setIcon(null);  // Clear the preview if it's invalid
+            try {
+                if (isValidImageFile(filePath)) {
+                    profilePictureLabel.setText("Selected: " + selectedProfilePicture.getName());
+                    displayProfilePicture(selectedProfilePicture);
+                }
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
             }
         } else {
             profilePictureLabel.setText("No file selected");
@@ -149,7 +144,7 @@ public class RegisterView extends JPanel {
                 }
             }
         }
-        return false;  // If no valid extension, return false
+        throw new IllegalArgumentException("Not a valid image type. Supported: jpg, jpeg, png, gif");
     }
 
     private void displayProfilePicture(File imageFile) {
@@ -163,7 +158,7 @@ public class RegisterView extends JPanel {
             profilePicturePreview.setIcon(new ImageIcon(scaledImg));
 
         } catch (IOException e) {
-            profilePictureLabel.setText("Error loading image.");
+            e.printStackTrace();
         }
     }
 

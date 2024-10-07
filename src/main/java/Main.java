@@ -22,9 +22,9 @@ public class Main {
                 new CTController(CarbonFileManager.getApi(), db);
             } else {
                 System.out.println("Need to retrieve all data. Please wait...");
-                //DBWrapper.loadVehicles();
+                DBWrapper.loadVehicles();
                 System.out.println("All cars loaded, re-run main");
-                File theDir = new File("assets/profilePictures");
+                File theDir = new File("assets/images/profilePictures");
                 if (!theDir.exists()){
                     theDir.mkdirs();
                 }
