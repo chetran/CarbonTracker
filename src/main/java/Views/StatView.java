@@ -3,8 +3,10 @@ package Views;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
-import org.jfree.data.category.CategoryDataset;
+import org.jfree.chart.block.BlockBorder;
+import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.data.category.DefaultCategoryDataset;
+import org.jfree.chart.renderer.category.BarRenderer;
 
 import javax.swing.*;
 import java.awt.*;
@@ -20,22 +22,28 @@ public class StatView extends JPanel {
     }
 
     public StatView() {
+       
         setLayout(new BorderLayout());
-        returnToUserInfoButton = new JButton("Return to user info");
-        add(returnToUserInfoButton, BorderLayout.SOUTH);
+        // Change colors for the button here. setUpReturnButton(Panelbgc: to match the the bgc of the chart panel, button color)
+        setUpReturnButton("#B2FBA5", "#678552");
+
     }
 
     public void displayChart(Map<Integer, Double> emissions) {
         // Create a dataset for the bar chart
-        CategoryDataset dataset = createDataset(emissions);
-    
+        DefaultCategoryDataset dataset = createDataset(emissions);
+
         // Create the bar chart
         JFreeChart chart = ChartFactory.createBarChart(
                 "CO2 Emissions by Month", 
                 "Month",                 
-                "Emissions (g CO2)",      
+                "Emissions (kg CO2)",      
                 dataset                    
         );
+
+        // Change colors in this method. (customizeChart(chart, background color, chart color))
+        customizeChart(chart, "#B2FBA5", "#F88158"); 
+
     
         if (chartPanel != null) {
             remove(chartPanel); 
@@ -44,20 +52,24 @@ public class StatView extends JPanel {
         add(chartPanel, BorderLayout.CENTER);
         revalidate();
         repaint();
+
     }
-    
-    private CategoryDataset createDataset(Map<Integer, Double> emissions) {
+
+    private DefaultCategoryDataset createDataset(Map<Integer, Double> emissions) {
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-        
-        // Iterate over emissions map and add to dataset
-        for (Map.Entry<Integer, Double> entry : emissions.entrySet()) {
-            int month = entry.getKey();
-            double emission = entry.getValue();
-            dataset.addValue(emission, "Emissions", getMonthName(month)); 
+    
+        if (emissions != null && !emissions.isEmpty()) {
+            for (Map.Entry<Integer, Double> entry : emissions.entrySet()) {
+                int month = entry.getKey();
+                double emission = entry.getValue();
+                dataset.addValue(emission, "Emissions", getMonthName(month)); 
+            }
         }
     
         return dataset;
     }
+    
+    
 
     // Helper method to get the month name from the month number
     private String getMonthName(int month) {
@@ -67,6 +79,49 @@ public class StatView extends JPanel {
         };
         return monthNames[month - 1]; 
     }
+
+
+    private void customizeChart(JFreeChart chart, String bgc, String chartColor) {
+
+        chart.setBackgroundPaint(Color.decode(bgc));    
+
+        CategoryPlot plot = chart.getCategoryPlot();
+        plot.setBackgroundPaint(Color.WHITE);
+        plot.setRangeGridlinePaint(Color.BLUE);
+        
+       
+        BarRenderer renderer = (BarRenderer) plot.getRenderer();
+        renderer.setSeriesPaint(0, Color.decode(chartColor));
+        renderer.setDrawBarOutline(true);
+        renderer.setSeriesOutlinePaint(0, Color.BLACK);
+    
+        // Customize title and axes
+        chart.getTitle().setFont(new Font("Arial", Font.BOLD, 18));
+        plot.getDomainAxis().setLabelFont(new Font("Arial", Font.PLAIN, 14));
+        plot.getRangeAxis().setLabelFont(new Font("Arial", Font.PLAIN, 14));
+    
+    
+         // Change the legend background color
+    chart.getLegend().setBackgroundPaint(Color.decode(bgc)); 
+    chart.getLegend().setFrame(BlockBorder.NONE);
+}
+
+
+private void setUpReturnButton(String panelBGC, String buttonColor){
+
+JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+returnToUserInfoButton = new JButton("Home");
+returnToUserInfoButton.setBackground(Color.decode(buttonColor));
+
+buttonPanel.add(returnToUserInfoButton);
+buttonPanel.setBackground(Color.decode(panelBGC));
+
+add(buttonPanel, BorderLayout.NORTH);
+
+returnToUserInfoButton.setPreferredSize(new Dimension(100, 30));
+}
+
 
     // Method to update the chart with new data points
     public void updateChart(Map<Integer, Double> emissions) {
