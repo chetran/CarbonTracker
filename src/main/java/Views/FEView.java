@@ -2,6 +2,7 @@ package Views;
 
 import javax.swing.*;
 
+import ApiManager.AirportIATASearch;
 import ApiManager.AirportIATASearch.AirportMatch;
 
 import java.awt.*;
@@ -109,7 +110,6 @@ public class FEView extends JPanel {
         gbc.gridheight = 1;
         iataCodeInput1 = new JTextField();
         iataCodeInput1.setToolTipText("Enter the departure IATA code");
-
         gbc.gridx = 0;
         gbc.gridy = 4;
         add(new JLabel("Departure IATA Code:"), gbc);

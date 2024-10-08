@@ -59,12 +59,7 @@ public class CTController extends JFrame {
             eView.reset();
         });
         fView.setCalcAction(e -> calcFlightEmission());
-
-        fView.setIataCodeFinderAction(e -> {
-            String code = fView.getIataCodeFinder();
-            fView.updateIataList(AirportIATASearch.getIATACodes(code));
-        });
-
+        fView.setIataCodeFinderAction(e -> handleIataCodeFinder());
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> handleCreateUser());
@@ -72,6 +67,7 @@ public class CTController extends JFrame {
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView));
+        userView.setFlightEmissionAction(e -> switchPanel(fView));
         userView.setStatisticsAction(e -> {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);
@@ -173,6 +169,11 @@ public class CTController extends JFrame {
     // TODO : make a model?
     private void calcFlightEmission() {
       
+    }
+
+    private void handleIataCodeFinder() {
+        String code = fView.getIataCodeFinder();
+        fView.updateIataList(AirportIATASearch.getIATACodes(code));
     }
 
     private void handleLogin() {
