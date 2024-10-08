@@ -1,17 +1,22 @@
 package Views;
 
 import javax.swing.*;
+
+import ApiManager.AirportIATASearch.AirportMatch;
+
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.util.*;
+import java.util.List;
 
 public class FEView extends JPanel {
-    private JComboBox<String> countryDropdown;
-    private JTextField kwhInput;
     private JLabel resultLabel;
     private JButton calculateButton;
     private JButton returnToUserInfoButton;
-    private JButton average;
+    private JTextField iataCodeFinder;
+    private JTextField iataCodeInput1;
+    private JTextField iataCodeInput2;
+    private JList<String> iataCodeList;
+    private DefaultListModel<String> listModel;
 
     public FEView() {
         setPreferredSize(new Dimension(800, 400));
@@ -21,51 +26,53 @@ public class FEView extends JPanel {
     public void updateEmission(double value) {
         resultLabel.setText("Carbon Emission: " + String.format("%.1f", value) + " kg CO2.");
     }
-
-    public void setCalcAction(ActionListener a) {
-        calculateButton.addActionListener(a);
-    }
-
-    public void setReturnToUserInfoAction(ActionListener action) {
-        returnToUserInfoButton.addActionListener(action);
-    }
-
-    public void setAverageAction(ActionListener action) {
-        average.addActionListener(action);
-    }
-
-    public String getSelectedCountry() {
-        Object country = countryDropdown.getSelectedItem();
-        if (country == null) {
-            return null;
+    public void updateIataList(List<AirportMatch> list) {
+        listModel.clear();
+        for (AirportMatch match : list) {
+            listModel.addElement(match.getIataCode());
         }
-        return country.toString();
     }
 
-    public float getKWH() {
-        return Float.valueOf(kwhInput.getText().strip());
+    public void setCalcAction(ActionListener listener) {
+        calculateButton.addActionListener(listener);
     }
 
-    public void setKwhInput(double value) {
-        kwhInput.setText(String.format(Locale.US, "%.1f", value));
+    public void setReturnToUserInfoAction(ActionListener listener) {
+        returnToUserInfoButton.addActionListener(listener);
     }
 
+    public void setIataCodeFinderAction(ActionListener listener) {
+        iataCodeFinder.addActionListener(listener);
+    }
+
+    public String getIataCodeFinder() {
+        return iataCodeFinder.getText();
+    }
+
+    public String getIataCodeInput1() {
+        return iataCodeInput1.getText();
+    }
+
+    public String getIataCodeInput2() {
+        return iataCodeInput2.getText();
+    }
+
+    
     public void reset() {
-        kwhInput.setText("");
         resultLabel.setText("Carbon Emission: ");
     }
 
     private void setupUI() {
         setLayout(new GridBagLayout());
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); // Add padding around the panel
+        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); 
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10); // Space between components
+        gbc.insets = new Insets(10, 10, 10, 10); 
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         // Title Label
         JLabel titleLabel = new JLabel("Flight Carbon Emission Tracker", SwingConstants.CENTER);
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
-        titleLabel.setForeground(new Color(34, 139, 250)); // Dark green color
+        titleLabel.setForeground(new Color(34, 139, 250)); 
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 3;
@@ -73,7 +80,7 @@ public class FEView extends JPanel {
 
         // IATA Code Finder
         gbc.gridwidth = 1;
-        JTextField iataCodeFinder = new JTextField();
+        iataCodeFinder = new JTextField();
         iataCodeFinder.setToolTipText("Enter the IATA code to find the airport");
 
         gbc.gridx = 0;
@@ -86,17 +93,10 @@ public class FEView extends JPanel {
         add(iataCodeFinder, gbc);
 
         // List to display possible IATA codes
-        DefaultListModel<String> listModel = new DefaultListModel<>();
-        JList<String> iataCodeList = new JList<>(listModel);
+        listModel = new DefaultListModel<>();
+        iataCodeList = new JList<>(listModel);
         JScrollPane listScrollPane = new JScrollPane(iataCodeList);
         listScrollPane.setPreferredSize(new Dimension(600, 100)); // Adjusted height to fit the panel
-
-        // Sample data for IATA codes
-        listModel.addElement("JFK - John F. Kennedy International Airport");
-        listModel.addElement("LAX - Los Angeles International Airport");
-        listModel.addElement("ORD - O'Hare International Airport");
-        listModel.addElement("ATL - Hartsfield-Jackson Atlanta International Airport");
-        listModel.addElement("DFW - Dallas/Fort Worth International Airport");
 
         gbc.gridx = 0;
         gbc.gridy = 2;
@@ -107,7 +107,7 @@ public class FEView extends JPanel {
         // IATA Code Input 1
         gbc.gridwidth = 1;
         gbc.gridheight = 1;
-        JTextField iataCodeInput1 = new JTextField();
+        iataCodeInput1 = new JTextField();
         iataCodeInput1.setToolTipText("Enter the departure IATA code");
 
         gbc.gridx = 0;
@@ -121,7 +121,7 @@ public class FEView extends JPanel {
 
         // IATA Code Input 2
         gbc.gridwidth = 1;
-        JTextField iataCodeInput2 = new JTextField();
+        iataCodeInput2 = new JTextField();
         iataCodeInput2.setToolTipText("Enter the arrival IATA code");
 
         gbc.gridx = 0;

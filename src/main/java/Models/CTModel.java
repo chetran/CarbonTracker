@@ -56,6 +56,9 @@ public class CTModel {
     {
         this.distance = distance;
     }
+
+    
+
     public double getCarCarbonEmission(String username)
     {
         if (this.carMake != null && this.carModel != null && this.carYear != null) {

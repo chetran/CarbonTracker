@@ -1,3 +1,4 @@
+import ApiManager.AirportIATASearch;
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
 import ApiManager.DistanceWrapper;
@@ -40,6 +41,7 @@ public class CTController extends JFrame {
         // Views setup
         this.view = new CTView(cModel.getAllMakes());
         this.eView = new EEView(eModel.getAllCountries());
+        this.fView = new FEView();
         this.loginView = new LoginView();
         this.userView = new UserView();
         this.sView = new StatView();
@@ -51,6 +53,18 @@ public class CTController extends JFrame {
         });
         eView.setCalcAction(e -> calcElectricalEmission());
         eView.setAverageAction(e -> averageKwhHandler());
+
+        fView.setReturnToUserInfoAction(e -> {
+            switchPanel(userView);
+            eView.reset();
+        });
+        fView.setCalcAction(e -> calcFlightEmission());
+
+        fView.setIataCodeFinderAction(e -> {
+            String code = fView.getIataCodeFinder();
+            fView.updateIataList(AirportIATASearch.getIATACodes(code));
+        });
+
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> handleCreateUser());
@@ -99,6 +113,8 @@ public class CTController extends JFrame {
             view.updateModelYear(cModel.getYearsFromModel());
         }
     }
+
+
 
     private void calcCarbonEmission() {
         try {
@@ -152,6 +168,11 @@ public class CTController extends JFrame {
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
 
+    }
+
+    // TODO : make a model?
+    private void calcFlightEmission() {
+      
     }
 
     private void handleLogin() {
