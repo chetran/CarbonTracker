@@ -11,8 +11,8 @@ public class DBWrapper {
 
     // Database connection parameters
     private static final String URL = "jdbc:postgresql://localhost:5432/mydatabase";
-    private static final String USER = "myuser";
-    private static final String PASSWORD = "password";
+    private static final String USER = "postgres";
+    private static final String PASSWORD = "postgres";
     private Connection conn;
     private Set<String> makes;
     public DBWrapper() {

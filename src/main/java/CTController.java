@@ -21,6 +21,7 @@ public class CTController extends JFrame {
     private UserManager userManager;
     private EEModel eModel;
     private EEView eView;
+    private FEView fView;
     private StatView sView;
     private StatModel sModel;
     private DBWrapper db;
