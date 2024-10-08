@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
-    private JButton logoutButton, carEmissionButton, electricityEmissionButton, resetEmissionsButton, statButton;
+    private JButton logoutButton, carEmissionButton, electricityEmissionButton, resetEmissionsButton, statButton, changePic;
     private ImageIcon profilePic;
     public UserView() {
         setupUserInfoUI();
@@ -45,6 +45,10 @@ public class UserView extends JPanel {
         repaint();
     }
 
+    public void setChangePicAction(ActionListener a) {
+        changePic.addActionListener(a);
+    }
+
     private void setupUserInfoUI() {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -54,38 +58,54 @@ public class UserView extends JPanel {
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 1;
+        gbc.gridwidth = 2; // Span title across two columns
         add(titleLabel, gbc);
 
+        // Name label
         nameLabel = new JLabel("Name: ");
         gbc.gridy = 1;
+        gbc.gridwidth = 1; // Reset gridwidth for other components
         add(nameLabel, gbc);
 
+        // Carbon emission label
         carbonEmissionLabel = new JLabel("Monthly Carbon Emission: ");
         gbc.gridy = 2;
         add(carbonEmissionLabel, gbc);
 
+        // Car emission tracker button
         carEmissionButton = new JButton("Car Emission Tracker");
         gbc.gridy = 3;
         add(carEmissionButton, gbc);
 
+        // Electricity emission tracker button
         electricityEmissionButton = new JButton("Electricity Emission Tracker");
         gbc.gridy = 4;
         add(electricityEmissionButton, gbc);
 
+        // Statistics button
         statButton = new JButton("Statistics");
         gbc.gridy = 5;
         add(statButton, gbc);
 
+        // Reset emissions button (on its own row)
         resetEmissionsButton = new JButton("Reset Emissions");
         gbc.gridy = 6;
+        gbc.gridx = 0; // Ensure it starts in the first column
         add(resetEmissionsButton, gbc);
 
-        logoutButton = new JButton("Logout");
+        // Change avatar button (on its own row)
+        changePic = new JButton("Change Avatar");
         gbc.gridy = 7;
-        gbc.gridwidth = 2;
+        gbc.gridx = 0; // Ensure it starts in the first column
+        add(changePic, gbc);
+
+        // Logout button (on its own row)
+        logoutButton = new JButton("Logout");
+        gbc.gridy = 8;
+        gbc.gridx = 0; // Ensure it starts in the first column
         add(logoutButton, gbc);
     }
+
     public void setUserInfo(String name, double carbonEmission) {
         nameLabel.setText("Welcome: " + name);
         carbonEmissionLabel.setText("Monthly Carbon Emission: " + String.format("%.1f", carbonEmission) + " kg CO2");

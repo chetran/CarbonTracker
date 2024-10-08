@@ -23,6 +23,7 @@ public class UserManager {
         if (password.length() < 3) {
             throw new IllegalArgumentException("Password must be more than 2 characters");
         }
+
         Connection conn = db.connection();
         String query = "INSERT INTO Users (username, password) VALUES (?, ?)";
         try(PreparedStatement preparedStatement = conn.prepareStatement(query)) {
@@ -32,12 +33,7 @@ public class UserManager {
 
             if (profilePicture != null) {
                 try {
-                    // Create target path with a new filename for the user's profile picture
-                    Path targetPath = Paths.get("assets/images/profilePictures/" + username + ".jpg");
-                    // Ensure the target directory exists
-                    Files.createDirectories(targetPath.getParent());
-                    // Copy the image from source to target
-                    Files.copy(profilePicture.toPath(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+                    setUserAvatar(username, profilePicture);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -48,9 +44,14 @@ public class UserManager {
             throw new IllegalArgumentException("Username already taken");
         }
     }
-
-    public static void main(String[] args) {
-
+    public ImageIcon setUserAvatar(String username, File profilePicture) throws Exception{
+        // Create target path with a new filename for the user's profile picture
+        Path targetPath = Paths.get("assets/images/profilePictures/" + username + ".jpg");
+        // Ensure the target directory exists
+        Files.createDirectories(targetPath.getParent());
+        // Copy the image from source to target
+        Files.copy(profilePicture.toPath(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+        return new ImageIcon("assets/images/profilePictures/" + username + ".jpg");
     }
 
     public UserModel getUser(String username) {

@@ -65,6 +65,7 @@ public class CTController extends JFrame {
             
         });
         userView.setResetEmissionsAction(e -> resetUser());
+        userView.setChangePicAction(e -> changeAvatar());
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -271,6 +272,18 @@ public class CTController extends JFrame {
         // Update the chart with the current emissions
         sView.displayChart(sModel.getEmissions(userName)); // Pass the username to get specific emissions
     }
-    
+
+    private void changeAvatar() {
+        try {
+            File p = PictureSelector.selectProfilePicture(userView);
+            if (p == null) {
+                return;
+            }
+            userModel.setImage(userManager.setUserAvatar(userModel.getUsername(), p));
+            userView.setProfilePicture(userModel.getProfilePic());
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
     
 }

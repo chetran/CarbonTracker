@@ -28,6 +28,10 @@ public class UserModel {
         return username;
     }
 
+    public void setImage(ImageIcon i) {
+        profilePic = i;
+    }
+
     public double getTotalCarbonEmission() {
         return totalEmission;
     }
