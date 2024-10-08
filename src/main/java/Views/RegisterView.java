@@ -1,5 +1,7 @@
 package Views;
 
+import Models.PictureSelector;
+
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
@@ -106,45 +108,12 @@ public class RegisterView extends JPanel {
         add(goBack, gbc);
     }
 
+
     private void selectProfilePicture() {
-        JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("Select Profile Picture");
-        fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-
-        int result = fileChooser.showOpenDialog(this);
-        if (result == JFileChooser.APPROVE_OPTION) {
-            selectedProfilePicture = fileChooser.getSelectedFile();
-            String filePath = selectedProfilePicture.getAbsolutePath();
-
-            // Check if the file is an image by extension and try reading it
-            try {
-                if (isValidImageFile(filePath)) {
-                    profilePictureLabel.setText("Selected: " + selectedProfilePicture.getName());
-                    displayProfilePicture(selectedProfilePicture);
-                }
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
-            }
-        } else {
-            profilePictureLabel.setText("No file selected");
+        selectedProfilePicture = PictureSelector.selectProfilePicture(this);
+        if (selectedProfilePicture != null) {
+            displayProfilePicture(selectedProfilePicture);
         }
-    }
-
-    private boolean isValidImageFile(String filePath) {
-        // Check the file extension
-        String[] validExtensions = {"jpg", "jpeg", "png", "gif"};
-        for (String ext : validExtensions) {
-            if (filePath.toLowerCase().endsWith(ext)) {
-                // Check if the file can be read as an image
-                try {
-                    BufferedImage img = ImageIO.read(new File(filePath));
-                    return img != null;  // Return true if the image can be read
-                } catch (IOException e) {
-                    return false;  // If an error occurs, it's not a valid image
-                }
-            }
-        }
-        throw new IllegalArgumentException("Not a valid image type. Supported: jpg, jpeg, png, gif");
     }
 
     private void displayProfilePicture(File imageFile) {
