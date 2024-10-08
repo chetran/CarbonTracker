@@ -25,7 +25,7 @@ public class StatView extends JPanel {
        
         setLayout(new BorderLayout());
         // Change colors for the button here. setUpReturnButton(Panelbgc: to match the the bgc of the chart panel, button color)
-        setUpReturnButton("#B2FBA5", "#678552");
+        setUpReturnButton("#D7EEC8", "#678552");
 
     }
 
@@ -42,7 +42,7 @@ public class StatView extends JPanel {
         );
 
         // Change colors in this method. (customizeChart(chart, background color, chart color))
-        customizeChart(chart, "#B2FBA5", "#F88158"); 
+        customizeChart(chart, "#D7EEC8", "#F88158"); 
 
     
         if (chartPanel != null) {
@@ -112,6 +112,7 @@ private void setUpReturnButton(String panelBGC, String buttonColor){
 JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
 returnToUserInfoButton = new JButton("Home");
+returnToUserInfoButton.setForeground(Color.WHITE);
 returnToUserInfoButton.setBackground(Color.decode(buttonColor));
 
 buttonPanel.add(returnToUserInfoButton);
