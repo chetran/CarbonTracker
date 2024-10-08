@@ -22,8 +22,8 @@ public class CarbonWrapper {
 
     public static void main(String[] args) {
         CarbonWrapper cw = new CarbonWrapper(CarbonFileManager.getApi(), new DBWrapper());
-        System.out.println(cw.estimateCarEmission("Volvo", "V40", "2000", 1));
-        System.out.println(cw.estimateFlightEmission(1, "Gothenburg", "Baghdad"));
+        //System.out.println(cw.estimateCarEmission("Volvo", "V40", "2000", 1));
+        System.out.println(cw.estimateFlightEmission("Gothenburg", "Tokyo"));
     }
     public double estimateCarEmission(String make, String model, String year,  int km) {
         String jsonData = String.format("""
@@ -50,15 +50,9 @@ public class CarbonWrapper {
         return json.getJSONObject("data").getJSONObject("attributes").getFloat("carbon_kg");
     }
 
-    public int estimateFlightEmission(int passengers, String airport1, String airport2) {
-        String iataCode1 = AirportIATASearch.getIATACode(airport1);
-        String iataCode2 = AirportIATASearch.getIATACode(airport2);
-
+    public int estimateFlightEmission(String iataCode1, String iataCode2) {
         if (iataCode1 == null || iataCode2 == null || iataCode1 == "" || iataCode2 == ""  ) {
             throw new IllegalArgumentException("Invalid airport name");
-        }
-        else if (passengers < 1) {
-            throw new IllegalArgumentException("Invalid number of passengers");
         } else if (iataCode1.equals(iataCode2)) {
             throw new IllegalArgumentException("Departure and destination airports are the same");
         } else {
@@ -74,7 +68,7 @@ public class CarbonWrapper {
                         {"departure_airport": "%s", "destination_airport": "%s"}
                     ]
                 }
-                """, passengers, iataCode1, iataCode2);
+                """, 1, iataCode1, iataCode2);
 
 
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
