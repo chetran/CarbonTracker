@@ -1,8 +1,6 @@
 package Views;
 
 import javax.swing.*;
-
-import ApiManager.AirportIATASearch;
 import ApiManager.AirportIATASearch.AirportMatch;
 
 import java.awt.*;
@@ -30,7 +28,7 @@ public class FEView extends JPanel {
     public void updateIataList(List<AirportMatch> list) {
         listModel.clear();
         for (AirportMatch match : list) {
-            listModel.addElement(match.getIataCode());
+            listModel.addElement(match.getAirportName() + " IATA: " + match.getIataCode());
         }
     }
 
