@@ -55,9 +55,6 @@ public class CarbonWrapper {
             throw new IllegalArgumentException("Invalid airport name");
         } else if (iataCode1.equals(iataCode2)) {
             throw new IllegalArgumentException("Departure and destination airports are the same");
-        } else {
-            System.err.println(iataCode1);
-            System.err.println(iataCode2);
         }
 
         String stringJson = String.format("""

@@ -165,7 +165,6 @@ public class CTController extends JFrame {
                     "Input Error", JOptionPane.ERROR_MESSAGE);
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
-
     }
 
     private void calcFlightEmission() {
@@ -184,7 +183,6 @@ public class CTController extends JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "Please enter inputs.",
                     "Input Error", JOptionPane.ERROR_MESSAGE);
-            throw new IllegalArgumentException("The inputted code is not valid");
         }
       
     }
