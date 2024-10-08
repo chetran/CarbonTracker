@@ -80,7 +80,7 @@ public class FEView extends JPanel {
         // IATA Code Finder
         gbc.gridwidth = 1;
         iataCodeFinder = new JTextField();
-        iataCodeFinder.setToolTipText("Enter the IATA code to find the airport");
+        iataCodeFinder.setToolTipText("Enter any airports or cities to find the IATA code");
 
         gbc.gridx = 0;
         gbc.gridy = 1;
