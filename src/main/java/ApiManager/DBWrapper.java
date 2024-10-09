@@ -10,9 +10,10 @@ import java.util.Set;
 public class DBWrapper {
 
     // Database connection parameters
-    private static final String URL = "jdbc:postgresql://localhost/postgres";
+    private static final String URL = "jdbc:postgresql://localhost/mydatabase";
     private static final String USER = "postgres";
     private static final String PASSWORD = "postgres";
+
     private Connection conn;
     private Set<String> makes;
     public DBWrapper() {
