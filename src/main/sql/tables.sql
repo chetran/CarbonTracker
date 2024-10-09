@@ -15,6 +15,6 @@ CREATE TABLE EstimationHistory (
     type TEXT NOT NULL,
     estimation DOUBLE PRECISION NOT NULL,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CHECK (type IN ('vehicle', 'electricity')),
+    CHECK (type IN ('vehicle', 'electricity', 'flight')),
     FOREIGN KEY (username) REFERENCES Users (username) ON DELETE CASCADE
 );
