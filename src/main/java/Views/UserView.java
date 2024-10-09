@@ -124,6 +124,9 @@ public class UserView extends JPanel {
     public void setStatisticsAction(ActionListener statisticAction) {
         statButton.addActionListener(statisticAction);
     }
+    public void setSettingsButtonAction(ActionListener statisticAction) {
+        settingsButton.addActionListener(statisticAction);
+    }
 
     public void setProfilePicture(ImageIcon icon) {
         profilePic = icon.getImage();
