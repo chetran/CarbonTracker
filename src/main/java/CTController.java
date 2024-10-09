@@ -71,7 +71,7 @@ public class CTController extends JFrame {
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView));
-        userView.setFlightEmissionAction(e -> switchPanel(fView));
+        //userView.setFlightEmissionAction(e -> switchPanel(fView));
         userView.setStatisticsAction(e -> {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);

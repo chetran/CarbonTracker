@@ -75,7 +75,7 @@ public class UserView extends JPanel {
         userInfoPanel.add(nameLabel, gbc);
 
         gbc.gridy = 2;
-        carbonEmissionLabel = new JLabel("Monthly Carbon Emission: ");
+        carbonEmissionLabel = new JLabel("Total Carbon Emission: ");
         carbonEmissionLabel.setFont(LBL_FONT);
         userInfoPanel.add(carbonEmissionLabel, gbc);
         centerPanel.add(userInfoPanel);
@@ -106,7 +106,7 @@ public class UserView extends JPanel {
     }
     public void setUserInfo(String name, double carbonEmission) {
         nameLabel.setText("Welcome: " + name);
-        carbonEmissionLabel.setText("Monthly Carbon Emission: " + String.format("%.1f", carbonEmission) + " kg CO2");
+        carbonEmissionLabel.setText("Total Carbon Emission: " + String.format("%.1f", carbonEmission) + " kg CO2");
     }
     public void setLogoutAction(ActionListener logoutAction) {
         logoutButton.addActionListener(logoutAction);
