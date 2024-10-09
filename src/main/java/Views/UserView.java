@@ -69,10 +69,13 @@ public class UserView extends JPanel {
         profilePic = new ImageIcon("assets/images/defaultPP.png").getImage();
         repaint();
 
+        gbc.insets = new Insets(50,10,10,10);
         gbc.gridy = 1;
         nameLabel = new JLabel("Name: ");
         nameLabel.setFont(LBL_FONT);
         userInfoPanel.add(nameLabel, gbc);
+
+        gbc.insets = new Insets(10,10,10,10);
 
         gbc.gridy = 2;
         carbonEmissionLabel = new JLabel("Total Carbon Emission: ");
