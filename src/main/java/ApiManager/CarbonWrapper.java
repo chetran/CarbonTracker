@@ -69,7 +69,7 @@ public class CarbonWrapper {
 
 
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
-        return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
+        return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_kg");
     }
 
     public int estimateEleEmission(String kwh, String country) {
