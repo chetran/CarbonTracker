@@ -79,12 +79,14 @@ public class LoginView extends JPanel {
         loginButton.setBackground(Color.decode("#678552"));
         loginButton.setBorderPainted(false);
         loginButton.setForeground(Color.WHITE);
+        loginButton.setOpaque(true);
 
         createUserButton = new JButton("Create User");
         createUserButton.setBackground(Color.decode("#678552"));
         createUserButton.setBorderPainted(false);
         createUserButton.setForeground(Color.WHITE);
-
+        createUserButton.setOpaque(true);
+        
         buttonPanel.add(loginButton);
         buttonPanel.add(createUserButton);
 

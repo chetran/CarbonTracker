@@ -100,6 +100,7 @@ public class EEView extends JPanel {
         returnToUserInfoButton.setFont(new Font(this.font, Font.BOLD, 16));
         returnToUserInfoButton.setFocusPainted(false); // Remove border around the button, set true if needed
         returnToUserInfoButton.setBorderPainted(false); // Should fix blank issue on mac
+        returnToUserInfoButton.setOpaque(true);
         topPanel.add(returnToUserInfoButton);
 
         add(topPanel, BorderLayout.NORTH);
@@ -167,6 +168,7 @@ public class EEView extends JPanel {
         calculateButton.setFont(new Font(this.font, Font.BOLD, 16));
         calculateButton.setPreferredSize(new Dimension(250, 40));
         calculateButton.setBorderPainted(false);
+        calculateButton.setOpaque(true);
         bottomPanel.add(calculateButton);
 
         // Create a panel for the result display

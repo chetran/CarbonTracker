@@ -117,6 +117,7 @@ returnToUserInfoButton = new JButton("Home");
 returnToUserInfoButton.setForeground(Color.WHITE);
 returnToUserInfoButton.setBackground(Color.decode(buttonColor));
 returnToUserInfoButton.setBorderPainted(false);
+returnToUserInfoButton.setOpaque(true);
 buttonPanel.add(returnToUserInfoButton);
 buttonPanel.setBackground(Color.decode(panelBGC));
 
