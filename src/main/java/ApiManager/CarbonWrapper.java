@@ -22,7 +22,8 @@ public class CarbonWrapper {
 
     public static void main(String[] args) {
         CarbonWrapper cw = new CarbonWrapper(CarbonFileManager.getApi(), new DBWrapper());
-        System.out.println(cw.estimateCarEmission("Volvo", "V40", "2000", 1));
+        //System.out.println(cw.estimateCarEmission("Volvo", "V40", "2000", 1));
+        System.out.println(cw.estimateFlightEmission("Gothenburg", "Tokyo"));
     }
     public double estimateCarEmission(String make, String model, String year,  int km) {
         String jsonData = String.format("""
@@ -47,6 +48,41 @@ public class CarbonWrapper {
                 """, Double.valueOf(kwh), country);
         JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
         return json.getJSONObject("data").getJSONObject("attributes").getFloat("carbon_kg");
+    }
+
+    public int estimateFlightEmission(String iataCode1, String iataCode2) {
+        if (iataCode1 == null || iataCode2 == null || iataCode1 == "" || iataCode2 == ""  ) {
+            throw new IllegalArgumentException("Invalid airport name");
+        } else if (iataCode1.equals(iataCode2)) {
+            throw new IllegalArgumentException("Departure and destination airports are the same");
+        }
+
+        String stringJson = String.format("""
+                {
+                    "type": "flight",
+                    "passengers": %d,
+                    "legs": [
+                        {"departure_airport": "%s", "destination_airport": "%s"}
+                    ]
+                }
+                """, 1, iataCode1, iataCode2);
+
+
+        JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
+        return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_kg");
+    }
+
+    public int estimateEleEmission(String kwh, String country) {
+        String stringJson = String.format("""
+                {
+                    "type": "electricity",
+                    "electricity_unit": "kwh",
+                    "electricity_value": %s,
+                    "country": "%s"
+                }
+                """, Integer.valueOf(kwh), country);
+        JSONObject json = CTJsonConverter.getJson(cHTTPs.POSTRequest("estimates", stringJson));
+        return json.getJSONObject("data").getJSONObject("attributes").getInt("carbon_g");
     }
 
     private void generateMakes() {

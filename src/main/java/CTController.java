@@ -1,3 +1,4 @@
+import ApiManager.AirportIATASearch;
 import ApiManager.CarbonWrapper;
 import ApiManager.DBWrapper;
 import ApiManager.DistanceWrapper;
@@ -21,7 +22,9 @@ public class CTController extends JFrame {
     private UserModel userModel;
     private UserManager userManager;
     private EEModel eModel;
+    private FEModel fModel;
     private EEView eView;
+    private FEView fView;
     private StatView sView;
     private StatModel sModel;
     private DBWrapper db;
@@ -35,12 +38,14 @@ public class CTController extends JFrame {
         CarbonWrapper cw = new CarbonWrapper(api, this.db);
         this.cModel = new CTModel(cw, db, dmodel);
         this.eModel = new EEModel(cw, db, dmodel);
+        this.fModel = new FEModel(cw, db, dmodel);
         this.userManager = new UserManager(db);
         this.sModel = new StatModel();
 
         // Views setup
         this.view = new CTView(cModel.getAllMakes());
         this.eView = new EEView(eModel.getAllCountries());
+        this.fView = new FEView();
         this.loginView = new LoginView();
         this.userView = new UserView();
         this.sView = new StatView();
@@ -53,12 +58,20 @@ public class CTController extends JFrame {
         eView.setCalcAction(e -> calcElectricalEmission());
         eView.setAverageAction(e -> averageKwhHandler());
 
+        fView.setReturnToUserInfoAction(e -> {
+            switchPanel(userView);
+            eView.reset();
+        });
+        fView.setCalcAction(e -> calcFlightEmission());
+        fView.setIataCodeFinderAction(e -> handleIataCodeFinder());
+
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> switchPanel(rView));
 
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView));
+        userView.setFlightEmissionAction(e -> switchPanel(fView));
         userView.setStatisticsAction(e -> {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);
@@ -105,6 +118,8 @@ public class CTController extends JFrame {
             view.updateModelYear(cModel.getYearsFromModel());
         }
     }
+
+
 
     private void calcCarbonEmission() {
         try {
@@ -157,7 +172,31 @@ public class CTController extends JFrame {
                     "Input Error", JOptionPane.ERROR_MESSAGE);
             throw new IllegalArgumentException("The inputted distance is not valid");
         }
+    }
 
+    private void calcFlightEmission() {
+        String dep = fView.getIataCodeInput1();
+        String dest = fView.getIataCodeInput2();
+
+        if (!dep.isEmpty() && !dest.isEmpty()) {
+            fModel.setDepString(dep);
+            fModel.setDesString(dest);
+            double emission = fModel.getFlightEmissions(userModel.getUsername());
+            fView.updateEmission(emission);
+            updateUser(emission);
+
+            sModel.addEmission(userModel.getUsername(),LocalDate.now().getMonthValue(), emission);
+            loadDataAndDisplayChart(userModel.getUsername());
+        } else {
+            JOptionPane.showMessageDialog(this, "Please enter inputs.",
+                    "Input Error", JOptionPane.ERROR_MESSAGE);
+        }
+      
+    }
+
+    private void handleIataCodeFinder() {
+        String code = fView.getIataCodeFinder();
+        fView.updateIataList(AirportIATASearch.getIATACodes(code));
     }
 
     private void handleLogin() {
