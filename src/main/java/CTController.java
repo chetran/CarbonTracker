@@ -30,6 +30,7 @@ public class CTController extends JFrame {
     private DBWrapper db;
     private DatabaseModel dmodel;
     private RegisterView rView;
+    private TransportView transportView;
 
     public CTController(String api, DBWrapper db) {
         // Initialize models
@@ -50,6 +51,7 @@ public class CTController extends JFrame {
         this.userView = new UserView();
         this.sView = new StatView();
         this.rView = new RegisterView();
+        this.transportView = new TransportView();
 
         // Setup Actions
         eView.setReturnToUserInfoAction(e -> {
@@ -69,14 +71,16 @@ public class CTController extends JFrame {
         loginView.setCreateUserAction(e -> switchPanel(rView));
 
         userView.setLogoutAction(e -> handleLogut());
-        userView.setCarEmissionAction(e -> switchPanel(view));
+        userView.setTransporEmissionAction(e -> switchPanel(transportView));
         userView.setElectricityEmissionAction(e -> switchPanel(eView));
-        //userView.setFlightEmissionAction(e -> switchPanel(fView));
+
         userView.setStatisticsAction(e -> {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);
             
         });
+        transportView.setFlightEmissionAction(e -> switchPanel(fView));
+        transportView.setCarEmissionAction(e -> switchPanel(view));
         //userView.setResetEmissionsAction(e -> resetUser());
         //userView.setChangePicAction(e -> changeAvatar());
 

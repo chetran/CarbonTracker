@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
-    private JButton logoutButton, carEmissionButton, electricityEmissionButton, settingsButton, statButton;
+    private JButton logoutButton, transportEmissionButton, electricityEmissionButton, settingsButton, statButton;
     private Image profilePic;
     private JPanel menuPanel;
     private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
@@ -86,8 +86,8 @@ public class UserView extends JPanel {
         menuPanel = new JPanel(new GridLayout(2,2));
         menuPanel.setOpaque(false);
 
-        carEmissionButton = new JButton();
-        setUpMenuButton(carEmissionButton,"#74ADBB" ,false, "assets/images/car.png", "Car");
+        transportEmissionButton = new JButton();
+        setUpMenuButton(transportEmissionButton,"#74ADBB" ,false, "assets/images/transport.png", "Transportation");
 
 
         electricityEmissionButton = new JButton();
@@ -111,8 +111,8 @@ public class UserView extends JPanel {
     public void setLogoutAction(ActionListener logoutAction) {
         logoutButton.addActionListener(logoutAction);
     }
-    public void setCarEmissionAction(ActionListener carEmissionAction) {
-        carEmissionButton.addActionListener(carEmissionAction);
+    public void setTransporEmissionAction(ActionListener carEmissionAction) {
+        transportEmissionButton.addActionListener(carEmissionAction);
     }
     public void setElectricityEmissionAction(ActionListener electricityEmissionAction) {
         electricityEmissionButton.addActionListener(electricityEmissionAction);
