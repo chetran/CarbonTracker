@@ -26,13 +26,13 @@ public class UserView extends JPanel {
         gbc.fill = GridBagConstraints.CENTER;
 
         ImageIcon icon = new ImageIcon(imagePath);
-        button = new JButton(text, icon);
+        button.setIcon(icon);
+        button.setText(text);
         button.setBackground(Color.decode(btnColorCode));
         button.setOpaque(true);
         button.setBorderPainted(false);
         button.setPreferredSize(BTN_DIM);
         button.setFont(BTN_FONT);
-
         btnPanel.setOpaque(opacity);
         btnPanel.add(button, gbc);
         menuPanel.add(btnPanel);
