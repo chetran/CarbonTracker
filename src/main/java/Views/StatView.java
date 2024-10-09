@@ -7,6 +7,7 @@ import org.jfree.chart.block.BlockBorder;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.data.category.DefaultCategoryDataset;
 import org.jfree.chart.renderer.category.BarRenderer;
+import org.jfree.chart.renderer.category.StandardBarPainter;
 
 import javax.swing.*;
 import java.awt.*;
@@ -89,12 +90,13 @@ public class StatView extends JPanel {
         plot.setBackgroundPaint(Color.WHITE);
         plot.setRangeGridlinePaint(Color.BLUE);
         
-       
+        
         BarRenderer renderer = (BarRenderer) plot.getRenderer();
         renderer.setSeriesPaint(0, Color.decode(chartColor));
         renderer.setDrawBarOutline(true);
         renderer.setSeriesOutlinePaint(0, Color.BLACK);
-    
+        renderer.setBarPainter( new StandardBarPainter() );
+        
         // Customize title and axes
         chart.getTitle().setFont(new Font("Arial", Font.BOLD, 18));
         plot.getDomainAxis().setLabelFont(new Font("Arial", Font.PLAIN, 14));
