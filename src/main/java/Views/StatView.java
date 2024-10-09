@@ -6,6 +6,9 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.chart.block.BlockBorder;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.data.category.DefaultCategoryDataset;
+
+import POJO.RoundedButton;
+
 import org.jfree.chart.renderer.category.BarRenderer;
 import org.jfree.chart.renderer.category.StandardBarPainter;
 
@@ -16,7 +19,7 @@ import java.util.Map;
 
 public class StatView extends JPanel {
     private ChartPanel chartPanel;
-    private JButton returnToUserInfoButton;
+    private RoundedButton returnToUserInfoButton;
 
     public void setReturnToUserInfoAction(ActionListener action) {
         returnToUserInfoButton.addActionListener(action);
@@ -113,17 +116,14 @@ private void setUpReturnButton(String panelBGC, String buttonColor){
 
 JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-returnToUserInfoButton = new JButton("Home");
-returnToUserInfoButton.setForeground(Color.WHITE);
-returnToUserInfoButton.setBackground(Color.decode(buttonColor));
-returnToUserInfoButton.setBorderPainted(false);
-returnToUserInfoButton.setOpaque(true);
+returnToUserInfoButton = new RoundedButton("Home");
+returnToUserInfoButton.setPreferredSize(new Dimension(100, 45));
+returnToUserInfoButton.setFont(new Font("Arial", Font.PLAIN, 18));
 buttonPanel.add(returnToUserInfoButton);
 buttonPanel.setBackground(Color.decode(panelBGC));
 
 add(buttonPanel, BorderLayout.NORTH);
 
-returnToUserInfoButton.setPreferredSize(new Dimension(100, 30));
 }
 
 

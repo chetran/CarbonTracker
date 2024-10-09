@@ -1,14 +1,17 @@
 package Views;
 
 import javax.swing.*;
+
+import POJO.RoundedButton;
+
 import java.awt.*;
 import java.awt.event.ActionListener;
 
 public class LoginView extends JPanel {
     private JTextField usernameField;
     private JPasswordField passwordField;
-    private JButton loginButton;
-    private JButton createUserButton;
+    private RoundedButton loginButton;
+    private RoundedButton createUserButton;
 
     public LoginView() {
         setupLoginUI();
@@ -78,22 +81,14 @@ public class LoginView extends JPanel {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 100, 50));  // 20px space between buttons
         buttonPanel.setBackground(Color.decode("#D7EEC8"));
 
-        loginButton = new JButton("Login");
-        loginButton.setBackground(Color.decode("#678552"));
-        loginButton.setBorderPainted(false);
-        loginButton.setForeground(Color.WHITE);
-        loginButton.setOpaque(true);
-        loginButton.setPreferredSize(new Dimension(200,80));
+        loginButton = new RoundedButton("Login");
+        loginButton.setPreferredSize(new Dimension(200, 80));
         loginButton.setFont(new Font("Arial",Font.PLAIN,25));
-
-        createUserButton = new JButton("Create User");
-        createUserButton.setBackground(Color.decode("#678552"));
-        createUserButton.setBorderPainted(false);
-        createUserButton.setForeground(Color.WHITE);
-        createUserButton.setOpaque(true);
+        
+        createUserButton = new RoundedButton("Create User");
         createUserButton.setPreferredSize(new Dimension(200,80));
         createUserButton.setFont(new Font("Arial",Font.PLAIN,25));
-
+        
         buttonPanel.add(loginButton);
         buttonPanel.add(createUserButton);
 
