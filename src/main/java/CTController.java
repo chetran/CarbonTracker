@@ -100,7 +100,6 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
-        //setUndecorated(true);
 
         // Start off with login screen
         setContentPane(loginView);
