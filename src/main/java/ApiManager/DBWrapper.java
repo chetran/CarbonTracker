@@ -50,7 +50,7 @@ public class DBWrapper {
     }
 
     public static void loadVehicles() {
-        // Initialze
+        // Initialize
         DBWrapper db = new DBWrapper();
         CarbonHTTP http = new CarbonHTTP(CarbonFileManager.getApi());
 
