@@ -6,52 +6,98 @@ import java.awt.event.ActionListener;
 
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
-    private JButton logoutButton, carEmissionButton, electricityEmissionButton, resetEmissionsButton, statButton;
+    private JButton logoutButton, carEmissionButton, electricityEmissionButton, settingsButton, statButton;
+    private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
+    private final Dimension BTN_DIM = new Dimension(350,100);
+
+
     public UserView() {
         setupUserInfoUI();
     }
 
     private void setupUserInfoUI() {
-        setLayout(new GridBagLayout());
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10);
+        setBackground(Color.decode("#D7EEC8"));
+        setLayout(new BorderLayout());
+        JPanel logOutButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        JLabel titleLabel = new JLabel("User Information", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        logoutButton = new JButton("Home");
+        logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
+        logoutButton.setBackground(Color.decode("#678552"));
+        logoutButton.setOpaque(false);
+        logoutButton.setPreferredSize(new Dimension(100, 50));
+
+        logOutButtonPanel.add(logoutButton);
+        add(logOutButtonPanel, BorderLayout.NORTH);
+
+        JPanel centerPanel = new JPanel(new GridBagLayout());
+
+        JPanel userInfoPanel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.VERTICAL;
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 2;
-        add(titleLabel, gbc);
 
         nameLabel = new JLabel("Name: ");
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        add(nameLabel, gbc);
+        userInfoPanel.add(nameLabel, gbc);
 
         carbonEmissionLabel = new JLabel("Monthly Carbon Emission: ");
-        gbc.gridy = 3;
-        add(carbonEmissionLabel, gbc);
+        gbc.gridy = 1;
+        userInfoPanel.add(carbonEmissionLabel, gbc);
 
-        carEmissionButton = new JButton("Car Emission Tracker");
-        gbc.gridy = 4;
-        add(carEmissionButton, gbc);
+        gbc.gridy = 0;
 
-        electricityEmissionButton = new JButton("Electricity Emission Tracker");
-        gbc.gridy = 5;
-        add(electricityEmissionButton, gbc);
+        centerPanel.add(userInfoPanel,gbc);
 
-        statButton = new JButton("Statistics");
-        gbc.gridy = 6;
-        add(statButton, gbc);
+        JPanel menuPanel = new JPanel(new GridBagLayout());
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.NORTHWEST;
+        ImageIcon car = new ImageIcon("assets/images/car.png");
+        carEmissionButton = new JButton("Car",car);
+        carEmissionButton.setBackground(Color.decode("#74ADBB"));
+        carEmissionButton.setOpaque(true);
+        carEmissionButton.setSize(BTN_DIM);
+        carEmissionButton.setFont(BTN_FONT);
+        menuPanel.add(carEmissionButton, gbc);
 
-        resetEmissionsButton = new JButton("Reset Emissions");
-        gbc.gridy = 7;
-        add(resetEmissionsButton, gbc);
+        gbc.gridx = 1;
+        gbc.anchor = GridBagConstraints.NORTHEAST;
 
-        logoutButton = new JButton("Logout");
-        gbc.gridy = 8;
-        gbc.gridwidth = 2;
-        add(logoutButton, gbc);
+        ImageIcon electricity = new ImageIcon("assets/images/flash.png");
+        electricityEmissionButton = new JButton("Electricity", electricity);
+        electricityEmissionButton.setBackground(Color.decode("#D1DB43"));
+        electricityEmissionButton.setOpaque(true);
+        electricityEmissionButton.setSize(BTN_DIM);
+        electricityEmissionButton.setFont(BTN_FONT);
+        menuPanel.add(electricityEmissionButton, gbc);
+
+        gbc.gridy = 1;
+        gbc.gridx = 0;
+        gbc.anchor = GridBagConstraints.SOUTHWEST;
+        ImageIcon stat = new ImageIcon("assets/images/statistics.png");
+        statButton = new JButton("Statistics",stat);
+        statButton.setBackground(Color.decode("#678552"));
+        statButton.setOpaque(true);
+        statButton.setSize(BTN_DIM);
+        statButton.setFont(BTN_FONT);
+
+        menuPanel.add(statButton, gbc);
+        gbc.gridy = 1;
+        gbc.gridx = 1;
+        gbc.anchor = GridBagConstraints.SOUTHEAST;
+        ImageIcon settings = new ImageIcon("assets/images/settings.png");
+        settingsButton = new JButton("Settings",settings);
+        settingsButton.setBackground(Color.decode("#678552"));
+        settingsButton.setOpaque(true);
+        settingsButton.setSize(BTN_DIM);
+        settingsButton.setFont(BTN_FONT);
+        menuPanel.add(settingsButton, gbc);
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.fill = GridBagConstraints.VERTICAL;
+        centerPanel.add(menuPanel, gbc);
+        add(centerPanel, BorderLayout.CENTER);
     }
     public void setUserInfo(String name, double carbonEmission) {
         nameLabel.setText("Welcome: " + name);
@@ -65,9 +111,6 @@ public class UserView extends JPanel {
     }
     public void setElectricityEmissionAction(ActionListener electricityEmissionAction) {
         electricityEmissionButton.addActionListener(electricityEmissionAction);
-    }
-    public void setResetEmissionsAction(ActionListener setResetEmissionsAction){
-        resetEmissionsButton.addActionListener(setResetEmissionsAction);
     }
 
     public void setStatisticsAction(ActionListener statisticAction) {

@@ -62,7 +62,6 @@ public class CTController extends JFrame {
             switchPanel(sView);
             
         });
-        userView.setResetEmissionsAction(e -> resetUser());
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
