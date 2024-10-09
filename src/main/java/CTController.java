@@ -7,6 +7,7 @@ import Models.*;
 import Views.*;
 
 import javax.swing.*;
+import java.io.File;
 import java.time.LocalDate;
 import java.util.Map;
 
@@ -28,6 +29,7 @@ public class CTController extends JFrame {
     private StatModel sModel;
     private DBWrapper db;
     private DatabaseModel dmodel;
+    private RegisterView rView;
 
     public CTController(String api, DBWrapper db) {
         // Initialize models
@@ -47,11 +49,11 @@ public class CTController extends JFrame {
         this.loginView = new LoginView();
         this.userView = new UserView();
         this.sView = new StatView();
+        this.rView = new RegisterView();
 
         // Setup Actions
         eView.setReturnToUserInfoAction(e -> {
             switchPanel(userView);
-            eView.reset();
         });
         eView.setCalcAction(e -> calcElectricalEmission());
         eView.setAverageAction(e -> averageKwhHandler());
@@ -64,18 +66,19 @@ public class CTController extends JFrame {
         fView.setIataCodeFinderAction(e -> handleIataCodeFinder());
 
         loginView.setLoginAction(e -> handleLogin());
-        loginView.setCreateUserAction(e -> handleCreateUser());
+        loginView.setCreateUserAction(e -> switchPanel(rView));
 
         userView.setLogoutAction(e -> handleLogut());
         userView.setCarEmissionAction(e -> switchPanel(view));
         userView.setElectricityEmissionAction(e -> switchPanel(eView));
-        userView.setFlightEmissionAction(e -> switchPanel(fView));
+        //userView.setFlightEmissionAction(e -> switchPanel(fView));
         userView.setStatisticsAction(e -> {
             loadDataAndDisplayChart(userModel.getUsername());
             switchPanel(sView);
             
         });
-        userView.setResetEmissionsAction(e -> resetUser());
+        //userView.setResetEmissionsAction(e -> resetUser());
+        //userView.setChangePicAction(e -> changeAvatar());
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -83,13 +86,17 @@ public class CTController extends JFrame {
         view.setModeAction(e -> view.switchMode());
         view.setReturnToUserInfoAction(e -> {
             switchPanel(userView);
-            view.reset();
         });
         sView.setReturnToUserInfoAction(e -> switchPanel(userView));
 
+        rView.setRegisterAction(e -> handleCreateUser());
+        rView.setGoBackAction(e -> {
+            switchPanel(loginView);
+        });
+
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocation(600, 300);
-        setSize(850, 450);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        //setUndecorated(true);
 
         // Start off with login screen
         setContentPane(loginView);
@@ -199,7 +206,12 @@ public class CTController extends JFrame {
         // Authenticate user
         if (userManager.authenticateUser(username, password)) {
             userModel = userManager.getUser(username);
+            ImageIcon profilePic = userModel.getProfilePic();
+            if (profilePic == null) {
+                profilePic = new ImageIcon("assets/images/defaultPP.png");
+            }
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
+            userView.setProfilePicture(profilePic);
             // Switch to user info panel after login
             sModel.resetEmissions(username); // makes sure that we dont re - load data.
             switchPanel(userView);
@@ -209,13 +221,13 @@ public class CTController extends JFrame {
     }
 
     private void handleCreateUser() {
-        String username = loginView.getUsername();
-        String password = loginView.getPassword();
+        String username = rView.getUsername();
+        String password = rView.getPassword();
+        File profilePic = rView.getPictureFile();
         try {
-            userManager.addUser(username, password);
+            userManager.addUser(username, password, profilePic);
             JOptionPane.showMessageDialog(this, "User created successfully!", "User Created", JOptionPane.INFORMATION_MESSAGE);
-            loginView.reset();
-
+            switchPanel(loginView);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Registration error", JOptionPane.INFORMATION_MESSAGE);
         }
@@ -223,14 +235,20 @@ public class CTController extends JFrame {
 
     private void handleLogut() {
         userModel = null;
-        view.reset();
-        eView.reset();
-        loginView.reset();
+        resetViews();
         switchPanel(loginView);
 
     }
 
+    private void resetViews() {
+        view.reset();
+        eView.reset();
+        loginView.reset();
+        rView.reset();
+    }
+
     private void switchPanel(JPanel p) {
+        resetViews();
         setContentPane(p);
         revalidate();
         repaint();
@@ -241,20 +259,30 @@ public class CTController extends JFrame {
         userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
     }
     private void resetUser() {
-        String username = loginView.getUsername();
-        userManager.resetUser(username);
-        userModel = userManager.getUser(username);
-        userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
-        
- // Reset emissions in the model for the current user
- sModel.resetEmissions(username);
+        if (confirmation()) {
+            String username = loginView.getUsername();
+            userManager.resetUser(username);
+            userModel = userManager.getUser(username);
+            userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
 
- // Optionally clear the chart or reset to empty state
- sView.displayChart(sModel.getEmissions(username)); // Update the chart for the current user
+            // Reset emissions in the model for the current user
+            sModel.resetEmissions(username);
+            // Optionally clear the chart or reset to empty state
+            sView.displayChart(sModel.getEmissions(username)); // Update the chart for the current user
+            emissionsLoaded = false;
+            JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
 
-        emissionsLoaded = false;
-
-        JOptionPane.showMessageDialog(this, "Emissions reset successfully!", "Reset", JOptionPane.INFORMATION_MESSAGE);
+    private boolean confirmation() {
+        int response = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure?",
+                "Confirmation",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+        );
+        return response == JOptionPane.YES_OPTION;
     }
 
     private void averageKwhHandler() {
@@ -283,6 +311,18 @@ public class CTController extends JFrame {
         // Update the chart with the current emissions
         sView.displayChart(sModel.getEmissions(userName)); // Pass the username to get specific emissions
     }
-    
+
+    private void changeAvatar() {
+        try {
+            File p = PictureSelector.selectProfilePicture(userView);
+            if (p == null) {
+                return;
+            }
+            userModel.setImage(userManager.setUserAvatar(userModel.getUsername(), p));
+            userView.setProfilePicture(userModel.getProfilePic());
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
     
 }

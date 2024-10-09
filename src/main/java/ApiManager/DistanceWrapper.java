@@ -17,7 +17,7 @@ public class DistanceWrapper {
         try {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("https://distanceto.p.rapidapi.com/distance/route"))
-                    .header("x-rapidapi-key", "9f98914ef0mshfb00783512e44adp1d9439jsncd1b134507c7")
+                    .header("x-rapidapi-key", "a721699a4dmsh0ad15ac64dab253p1d4c36jsn6e95e25b552f")
                     .header("x-rapidapi-host", "distanceto.p.rapidapi.com")
                     .header("Content-Type", "application/json")
                     .method("POST", HttpRequest.BodyPublishers.ofString(String.format("""
