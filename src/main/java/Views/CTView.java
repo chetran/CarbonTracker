@@ -1,12 +1,12 @@
 package Views;
 
+import POJO.RoundedButton;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Set;
+import java.util.*;
+
 
 public class CTView extends JPanel {
     private JComboBox<String> carMakeDropdown;
@@ -15,9 +15,9 @@ public class CTView extends JPanel {
     private JTextField distanceInput;
     private JLabel inputLabel;
     private JLabel resultLabel;
-    private JButton calculateButton;
-    private JButton returnToUserInfoButton;
-    private JButton mode;
+    private RoundedButton calculateButton;
+    private RoundedButton returnToUserInfoButton;
+    private RoundedButton mode;
     private int intMode;
     private JTextField dep;
     private JLabel depLabel;
@@ -32,6 +32,7 @@ public class CTView extends JPanel {
     public CTView(Set<String> makes) {
         setSize(800, 400);
         setupUI(makes);
+        intMode = 1; // Had a bug where distance was not the first option even when it showed it was.
     }
     public void updateEmission (double value, int distance) {
         resultLabel.setText("Carbon Emission: " + String.format("%.1f", value) + " kg CO2 for " + distance + " km.");
@@ -134,76 +135,125 @@ public class CTView extends JPanel {
             intMode = 1;
         }
     }
-
     private void setupUI(Set<String> makes) {
         setLayout(new GridBagLayout());
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); // Add padding around the panel
+        setBackground(new Color(0xD7EEC8));
         gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10); // Space between components
+        gbc.insets = new Insets(10, 10, 10, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        intMode = 1;
 
-        // Title Label
-        JLabel titleLabel = new JLabel("Car Carbon Emission Tracker", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
-        titleLabel.setForeground(new Color(34, 139, 34)); // Dark green color
+        Font labelFont = new Font("Helvetica", Font.BOLD, 18);
+        Font dropdownFont = new Font("Helvetica", Font.PLAIN, 16);
+        Font buttonFont = new Font("Helvetica", Font.BOLD, 20);
+        Font titleFont = new Font("Helvetica", Font.BOLD, 36);
+
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setOpaque(false);
+
+        returnToUserInfoButton = new RoundedButton("Home");
+        returnToUserInfoButton.setPreferredSize(new Dimension(120, 40));
+        returnToUserInfoButton.setFont(buttonFont);
+
+        JLabel titleLabel = new JLabel("Car Emission Tracker", JLabel.CENTER);
+        titleLabel.setFont(titleFont);
+
+        mode = new RoundedButton("Change mode");
+        mode.setPreferredSize(new Dimension(200, 40));
+        mode.setFont(buttonFont);
+
+        topPanel.add(returnToUserInfoButton, BorderLayout.WEST);
+        topPanel.add(titleLabel, BorderLayout.CENTER);
+        topPanel.add(mode, BorderLayout.EAST);
+
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 4;
-        add(titleLabel, gbc);
+        gbc.gridwidth = 3;
+        gbc.weightx = 1;
+        add(topPanel, gbc);
 
-        // Car make dropdown (sorted alphabetically)
+        // Add space below the top panel
+        gbc.gridy = 1;
+        gbc.weighty = 0.1;
+        add(new JLabel(), gbc);
+
         List<String> sortedMakes = sortItems(makes);
-        this.carmakes = sortedMakes;
         carMakeDropdown = new JComboBox<>(sortedMakes.toArray(new String[0]));
-        carMakeDropdown.setToolTipText("Select the make of the car");
+        carMakeDropdown.setPreferredSize(new Dimension(250, 30));
+        carMakeDropdown.setFont(dropdownFont);
 
-        gbc.gridwidth = 1;
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        add(new JLabel("Select Car Make:"), gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        add(carMakeDropdown, gbc);
+        JLabel carMakeLabel = new JLabel("Car make:");
+        carMakeLabel.setFont(labelFont);
 
-        // Car model dropdown (empty at start)
+        JPanel mainPanel = new JPanel(new GridBagLayout());
+        mainPanel.setOpaque(false); // To make it transparent
+        GridBagConstraints mainPanelGbc = new GridBagConstraints();
+        mainPanelGbc.insets = new Insets(10, 10, 10, 10); // Spacing between labels and dropdowns.
+        mainPanelGbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Add Car Make Label and Dropdown
+        mainPanelGbc.gridx = 0;
+        mainPanelGbc.gridy = 0;
+        mainPanel.add(carMakeLabel, mainPanelGbc);
+
+        mainPanelGbc.gridx = 1;
+        mainPanelGbc.gridy = 0;
+        mainPanel.add(carMakeDropdown, mainPanelGbc);
+
+        // Car Model Dropdown
         carModelDropdown = new JComboBox<>();
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        add(new JLabel("Select Car Model:"), gbc);
+        carModelDropdown.setPreferredSize(new Dimension(250, 30));
+        carModelDropdown.setFont(dropdownFont);
+        JLabel carModelLabel = new JLabel("Car model:");
+        carModelLabel.setFont(labelFont);
 
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        add(carModelDropdown, gbc);
-        carModelDropdown.setToolTipText("Select the model of the car");
+        // Add Car Model Label and Dropdown
+        mainPanelGbc.gridx = 0;
+        mainPanelGbc.gridy = 1;
+        mainPanel.add(carModelLabel, mainPanelGbc);
 
-        // Car model year (empty at start)
+        mainPanelGbc.gridx = 1;
+        mainPanelGbc.gridy = 1;
+        mainPanel.add(carModelDropdown, mainPanelGbc);
+
+        // Car Year Dropdown
         carYearDropdown = new JComboBox<>();
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        add(new JLabel("Select Model Year:"), gbc);
-        gbc.gridx = 1;
-        gbc.gridy = 3;
-        add(carYearDropdown, gbc);
+        carYearDropdown.setPreferredSize(new Dimension(250, 30));
+        carYearDropdown.setFont(dropdownFont);
+        JLabel carYearLabel = new JLabel("Model year:       "); // Don't remove, fixes ui issue.
+        carYearLabel.setFont(labelFont);
 
-        carYearDropdown.setToolTipText("Select the model year");
+        // Add Car Year Label
+        mainPanelGbc.gridx = 0;
+        mainPanelGbc.gridy = 2;
+        mainPanel.add(carYearLabel, mainPanelGbc);
 
-        // Distance input field
+        // Add Car Year dropdown
+        mainPanelGbc.gridx = 1;
+        mainPanelGbc.gridy = 2;
+        mainPanel.add(carYearDropdown, mainPanelGbc);
+
+        // Distance Input
         distanceInput = new JTextField();
-        distanceInput.setToolTipText("Enter the distance traveled in kilometers (e.g., 100)");
+        distanceInput.setPreferredSize(new Dimension(250, 30));
+        distanceInput.setFont(dropdownFont);
+        inputLabel = new JLabel("Distance(km):");
+        inputLabel.setFont(labelFont);
 
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        inputLabel = new JLabel("Distance Traveled (km):");
-        add(inputLabel, gbc);
+        // Add Distance Input Label and Field
+        mainPanelGbc.gridx = 0;
+        mainPanelGbc.gridy = 3;
+        mainPanel.add(inputLabel, mainPanelGbc);
 
-        gbc.gridx = 1;
-        gbc.gridy = 4;
-        add(distanceInput, gbc);
+        // Add Distance Input Field
+        mainPanelGbc.gridx = 1;
+        mainPanelGbc.gridy = 3;
+        mainPanel.add(distanceInput, mainPanelGbc);
 
-        // invisiable label and textfield
+        // Departure and destination
         dep = new JTextField();
         dest = new JTextField();
+        dep.setPreferredSize(new Dimension(250, 30));
+        dest.setPreferredSize(new Dimension(250, 30));
         depLabel = new JLabel("Departure");
         destLabel = new JLabel("Destination");
         dep.setToolTipText("Enter departure");
@@ -214,60 +264,73 @@ public class CTView extends JPanel {
         depLabel.setVisible(false);
         destLabel.setVisible(false);
 
+        depLabel.setFont(labelFont);
+        destLabel.setFont(labelFont);
+
+        // Add Departure Label and Field
+        mainPanelGbc.gridx = 0;
+        mainPanelGbc.gridy = 3;
+        mainPanel.add(depLabel, mainPanelGbc);
+
+        mainPanelGbc.gridx = 1;
+        mainPanelGbc.gridy = 3;
+        mainPanel.add(dep, mainPanelGbc);
+
+        // Add Destination Label and Field
+        mainPanelGbc.gridx = 0;
+        mainPanelGbc.gridy = 4;
+        mainPanel.add(destLabel, mainPanelGbc);
+
+        mainPanelGbc.gridx = 1;
+        mainPanelGbc.gridy = 4;
+        mainPanel.add(dest, mainPanelGbc);
+
+        // Spacing between the main contents and bottom panel
         gbc.gridx = 0;
-        gbc.gridy = 4;
-        add(depLabel, gbc);
-
-        gbc.gridx = 1;
-        gbc.gridy = 4;
-        add(dep, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 5;
-        add(destLabel, gbc);
-
-        gbc.gridx = 1;
-        gbc.gridy = 5;
-        add(dest, gbc);
-
-        // change button
-        mode = new JButton("Change mode");
-        gbc.gridx = 0;
-        gbc.gridy = 6;
-        add(mode, gbc);
-
-        // Submit button
-        calculateButton = new JButton("Calculate Emissions");
-        calculateButton.setFont(new Font("SansSerif", Font.BOLD, 12));
-        calculateButton.setBackground(new Color(70, 130, 180)); // Steel blue color
-        calculateButton.setForeground(Color.BLACK); // White text
-        calculateButton.setToolTipText("Click to calculate the carbon emissions");
-        calculateButton.setFocusPainted(false); // Remove focus border
-
-
-        gbc.gridx = 1;
-        gbc.gridy = 6;
-        gbc.gridwidth = 2;
-        add(calculateButton, gbc);
-
-
-         // Return to User Info Button 
-        returnToUserInfoButton = new JButton("Return to User Info");
-        gbc.gridwidth = 2;
-        gbc.gridx = 0;
-        gbc.gridy = 7;
-        add(returnToUserInfoButton, gbc);
-
-
-        // Label to display result
-        resultLabel = new JLabel("Carbon Emission: ", SwingConstants.CENTER);
-        resultLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        resultLabel.setForeground(Color.DARK_GRAY);
+        gbc.gridy = 2;
+        gbc.gridwidth = 3;
+        add(mainPanel, gbc);
 
         gbc.gridx = 0;
         gbc.gridy = 8;
-        gbc.gridwidth = 2;
-        add(resultLabel, gbc);
+        gbc.gridwidth = 3;
+        gbc.weighty = 1;
+        add(new JLabel(), gbc);
+
+        // Bottom panel setup
+        JPanel bottomSection = new JPanel(new GridBagLayout());
+        bottomSection.setBackground(new Color(0xC4DDB8));
+        gbc.weighty = 0.3;
+        gbc.fill = GridBagConstraints.BOTH;
+
+        GridBagConstraints bottomGbc = new GridBagConstraints();
+        bottomGbc.insets = new Insets(10, 10, 10, 10);
+        bottomGbc.fill = GridBagConstraints.HORIZONTAL;
+        bottomGbc.weightx = 1;
+        bottomGbc.weighty = 0;
+
+        calculateButton = new RoundedButton("Calculate Emission");
+        calculateButton.setFont(titleFont);
+        calculateButton.setPreferredSize(new Dimension(250, 100)); // Increase height to 80
+        bottomGbc.gridx = 0;
+        bottomGbc.gridy = 0;
+        bottomGbc.gridwidth = 1;
+        bottomGbc.anchor = GridBagConstraints.WEST;
+        bottomSection.add(calculateButton, bottomGbc);
+
+        resultLabel = new JLabel("Estimated Carbon Emission: 0 kg CO2", SwingConstants.CENTER);
+        resultLabel.setFont(titleFont);
+        bottomGbc.gridx = 1;
+        bottomGbc.gridy = 0;
+        bottomGbc.gridwidth = 2;
+        bottomGbc.anchor = GridBagConstraints.CENTER;
+        bottomSection.add(resultLabel, bottomGbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 9;
+        gbc.gridwidth = 3;
+        gbc.fill = GridBagConstraints.BOTH;
+        add(bottomSection, gbc);
     }
     private List<String> sortItems(Set<String> unsortedItems) {
         List<String> items = new ArrayList<>(unsortedItems);

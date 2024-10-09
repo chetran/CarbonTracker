@@ -89,7 +89,7 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocation(600, 300);
-        setSize(850, 450);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
 
         // Start off with login screen
         setContentPane(loginView);
