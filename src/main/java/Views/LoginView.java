@@ -31,7 +31,7 @@ public class LoginView extends JPanel {
 
         // Main title at the top (centered)
         JLabel mainTitleLabel = new JLabel("Welcome to Carbon Tracker", SwingConstants.CENTER);
-        mainTitleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
+        mainTitleLabel.setFont(new Font("Arial", Font.PLAIN, 30));
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
@@ -44,15 +44,17 @@ public class LoginView extends JPanel {
         gbc.gridy = 1;
         gbc.gridwidth = 1;
         gbc.anchor = GridBagConstraints.CENTER;
-        add(new JLabel("Username:"), gbc);
+        add(new JLabel("Username"), gbc);
 
         // Username input field (centered)
-        usernameField = new JTextField(15);
-        usernameField.setBackground(Color.decode("#F1FBD1"));;
+        usernameField = new JTextField(25);
+        usernameField.setBackground(Color.decode("#F1FBD1"));
+        usernameField.setPreferredSize(new Dimension(100, 40));
+        usernameField.setFont(new Font("Arial",Font.PLAIN,16));
+
         gbc.gridy = 2;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
-       // gbc.fill = GridBagConstraints.HORIZONTAL;  // Makes input field stretch
         add(usernameField, gbc);
 
         // Password label above the field
@@ -60,19 +62,20 @@ public class LoginView extends JPanel {
         gbc.gridx = 0;
         gbc.gridwidth = 1;
         gbc.fill = GridBagConstraints.NONE;  // No need to stretch the label
-        add(new JLabel("Password:"), gbc);
+        add(new JLabel("Password"), gbc);
 
         // Password input field (centered)
-        passwordField = new JPasswordField(15);
+        passwordField = new JPasswordField(25);
         passwordField.setBackground(Color.decode("#F1FBD1"));;
+        passwordField.setPreferredSize(new Dimension(100, 40));
+        passwordField.setFont(new Font("Arial",Font.PLAIN,16));
         gbc.gridy = 4;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
-      //  gbc.fill = GridBagConstraints.HORIZONTAL;  // Makes input field stretch
         add(passwordField, gbc);
 
         // Panel to hold the buttons side by side with spacing
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));  // 20px space between buttons
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 100, 50));  // 20px space between buttons
         buttonPanel.setBackground(Color.decode("#D7EEC8"));
 
         loginButton = new JButton("Login");
@@ -80,13 +83,17 @@ public class LoginView extends JPanel {
         loginButton.setBorderPainted(false);
         loginButton.setForeground(Color.WHITE);
         loginButton.setOpaque(true);
+        loginButton.setPreferredSize(new Dimension(200,80));
+        loginButton.setFont(new Font("Arial",Font.PLAIN,25));
 
         createUserButton = new JButton("Create User");
         createUserButton.setBackground(Color.decode("#678552"));
         createUserButton.setBorderPainted(false);
         createUserButton.setForeground(Color.WHITE);
         createUserButton.setOpaque(true);
-        
+        createUserButton.setPreferredSize(new Dimension(200,80));
+        createUserButton.setFont(new Font("Arial",Font.PLAIN,25));
+
         buttonPanel.add(loginButton);
         buttonPanel.add(createUserButton);
 
@@ -97,7 +104,6 @@ public class LoginView extends JPanel {
         gbc.fill = GridBagConstraints.NONE;  // Don't stretch buttons
         add(buttonPanel, gbc);
 
-        // Ensure vertical alignment of everything and proper scaling
         gbc.weighty = 1.0;
         gbc.anchor = GridBagConstraints.CENTER;
     }
