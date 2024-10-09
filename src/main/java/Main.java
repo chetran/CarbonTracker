@@ -1,6 +1,7 @@
 import ApiManager.CarbonFileManager;
 import ApiManager.DBWrapper;
 
+import java.io.File;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -23,6 +24,10 @@ public class Main {
                 System.out.println("Need to retrieve all data. Please wait...");
                 DBWrapper.loadVehicles();
                 System.out.println("All cars loaded, re-run main");
+                File theDir = new File("assets/images/profilePictures");
+                if (!theDir.exists()){
+                    theDir.mkdirs();
+                }
             }
         } else {
             System.out.println("You need to run: ../sql/run.sql, make sure username/password is correct in DBWrapper");

@@ -38,7 +38,7 @@ public class CarbonHTTP {
         if (GETRequest("auth").strip().equals("HTTP Token: Access denied.")) {
             throw new IllegalArgumentException("Not a valid API key.");
         }
-        System.out.println("Valid API Key");
+        //System.out.println("Valid API Key");
     }
     public String GETRequest(String type) {
         HttpRequest request = HttpRequest.newBuilder()

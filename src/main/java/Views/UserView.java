@@ -6,80 +6,127 @@ import java.awt.event.ActionListener;
 
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
-    private JButton logoutButton, carEmissionButton, electricityEmissionButton, flightEmissionButton , resetEmissionsButton, statButton;
+    private JButton logoutButton, transportEmissionButton, electricityEmissionButton, settingsButton, statButton;
+    private Image profilePic;
+    private JPanel menuPanel;
+    private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
+    private final Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
+    private final Dimension BTN_DIM = new Dimension(350,100);
+
+
     public UserView() {
         setupUserInfoUI();
     }
 
-    private void setupUserInfoUI() {
-        setLayout(new GridBagLayout());
+    public void setUpMenuButton(JButton button, String btnColorCode, Boolean opacity, String imagePath, String text)
+    {
+        JPanel btnPanel = new JPanel(new GridBagLayout());
+        btnPanel.setBackground(Color.decode("#C4DDB8"));
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.fill = GridBagConstraints.CENTER;
 
-        JLabel titleLabel = new JLabel("User Information", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        ImageIcon icon = new ImageIcon(imagePath);
+        button.setIcon(icon);
+        button.setText(text);
+        button.setBackground(Color.decode(btnColorCode));
+        button.setOpaque(true);
+        button.setBorderPainted(false);
+        button.setPreferredSize(BTN_DIM);
+        button.setFont(BTN_FONT);
+        btnPanel.setOpaque(opacity);
+        btnPanel.add(button, gbc);
+        menuPanel.add(btnPanel);
+    }
+
+    private void setupUserInfoUI() {
+        setBackground(Color.decode("#D7EEC8"));
+        setOpaque(true);
+        setLayout(new BorderLayout());
+        JPanel logOutButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        logOutButtonPanel.setOpaque(false);
+
+        logoutButton = new JButton("Home");
+        logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
+        logoutButton.setBackground(Color.decode("#678552"));
+        logoutButton.setOpaque(true);
+        logoutButton.setBorderPainted(false);
+        logoutButton.setPreferredSize(new Dimension(100, 50));
+
+        logOutButtonPanel.add(logoutButton);
+        add(logOutButtonPanel, BorderLayout.NORTH);
+
+        JPanel centerPanel = new JPanel(new GridLayout(2,1));
+        centerPanel.setOpaque(false);
+
+        JPanel userInfoPanel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.CENTER;
+        gbc.insets = new Insets(10,10,10,10);
+        userInfoPanel.setOpaque(false);
+
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 2;
-        add(titleLabel, gbc);
+        profilePic = new ImageIcon("assets/images/defaultPP.png").getImage();
+        repaint();
 
-        nameLabel = new JLabel("Name: ");
-        gbc.gridx = 0;
         gbc.gridy = 1;
-        add(nameLabel, gbc);
+        nameLabel = new JLabel("Name: ");
+        nameLabel.setFont(LBL_FONT);
+        userInfoPanel.add(nameLabel, gbc);
 
-        carbonEmissionLabel = new JLabel("Monthly Carbon Emission: ");
-        gbc.gridy = 3;
-        add(carbonEmissionLabel, gbc);
+        gbc.gridy = 2;
+        carbonEmissionLabel = new JLabel("Total Carbon Emission: ");
+        carbonEmissionLabel.setFont(LBL_FONT);
+        userInfoPanel.add(carbonEmissionLabel, gbc);
+        centerPanel.add(userInfoPanel);
 
-        carEmissionButton = new JButton("Car Emission Tracker");
-        gbc.gridy = 4;
-        add(carEmissionButton, gbc);
+        gbc.gridy = 0;
+        gbc.gridx = 0;
 
-        electricityEmissionButton = new JButton("Electricity Emission Tracker");
-        gbc.gridy = 5;
-        add(electricityEmissionButton, gbc);
+        menuPanel = new JPanel(new GridLayout(2,2));
+        menuPanel.setOpaque(false);
 
-        flightEmissionButton = new JButton("Flight Emission Tracker");
-        gbc.gridy = 6;
-        add(flightEmissionButton, gbc);
+        transportEmissionButton = new JButton();
+        setUpMenuButton(transportEmissionButton,"#74ADBB" ,false, "assets/images/transport.png", "Transportation");
 
-        statButton = new JButton("Statistics");
-        gbc.gridy = 7;
-        add(statButton, gbc);
 
-        resetEmissionsButton = new JButton("Reset Emissions");
-        gbc.gridy = 8;
-        add(resetEmissionsButton, gbc);
+        electricityEmissionButton = new JButton();
 
-        logoutButton = new JButton("Logout");
-        gbc.gridy = 9;
-        gbc.gridwidth = 2;
-        add(logoutButton, gbc);
+        setUpMenuButton(electricityEmissionButton,"#D1DB43" ,false, "assets/images/flash.png", "Electricity");
+
+        statButton = new JButton();
+        setUpMenuButton(statButton,"#678552" ,true, "assets/images/statistics.png", "Statistics");
+
+        settingsButton = new JButton();
+        setUpMenuButton(settingsButton,"#678552", true,"assets/images/settings.png", "Settings");
+
+        centerPanel.add(menuPanel);
+
+        add(centerPanel, BorderLayout.CENTER);
     }
     public void setUserInfo(String name, double carbonEmission) {
         nameLabel.setText("Welcome: " + name);
-        carbonEmissionLabel.setText("Monthly Carbon Emission: " + String.format("%.1f", carbonEmission) + " kg CO2");
+        carbonEmissionLabel.setText("Total Carbon Emission: " + String.format("%.1f", carbonEmission) + " kg CO2");
     }
     public void setLogoutAction(ActionListener logoutAction) {
         logoutButton.addActionListener(logoutAction);
     }
-    public void setCarEmissionAction(ActionListener carEmissionAction) {
-        carEmissionButton.addActionListener(carEmissionAction);
+    public void setTransporEmissionAction(ActionListener carEmissionAction) {
+        transportEmissionButton.addActionListener(carEmissionAction);
     }
     public void setElectricityEmissionAction(ActionListener electricityEmissionAction) {
         electricityEmissionButton.addActionListener(electricityEmissionAction);
     }
 
-    public void setFlightEmissionAction(ActionListener flightEmissionAction) {
-        flightEmissionButton.addActionListener(flightEmissionAction);
-    }
-
-    public void setResetEmissionsAction(ActionListener setResetEmissionsAction){
-        resetEmissionsButton.addActionListener(setResetEmissionsAction);
-    }
-
     public void setStatisticsAction(ActionListener statisticAction) {
         statButton.addActionListener(statisticAction);
+    }
+
+    public void setProfilePicture(ImageIcon icon) {
+        profilePic = icon.getImage();
+    }
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.drawImage(profilePic,  (getWidth()/2)-(getWidth()/20), getHeight()/ 11,getWidth()/10, getWidth()/10, null);
     }
 }
