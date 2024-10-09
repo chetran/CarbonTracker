@@ -116,7 +116,7 @@ JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 returnToUserInfoButton = new JButton("Home");
 returnToUserInfoButton.setForeground(Color.WHITE);
 returnToUserInfoButton.setBackground(Color.decode(buttonColor));
-
+returnToUserInfoButton.setBorderPainted(false);
 buttonPanel.add(returnToUserInfoButton);
 buttonPanel.setBackground(Color.decode(panelBGC));
 

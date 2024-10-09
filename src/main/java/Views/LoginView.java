@@ -9,6 +9,7 @@ public class LoginView extends JPanel {
     private JPasswordField passwordField;
     private JButton loginButton;
     private JButton createUserButton;
+
     public LoginView() {
         setupLoginUI();
     }
@@ -17,54 +18,100 @@ public class LoginView extends JPanel {
         usernameField.setText("");
         passwordField.setText("");
     }
+
     private void setupLoginUI() {
+        // Set background color
+        this.setBackground(Color.decode("#D7EEC8"));
+
+        // Use GridBagLayout for flexible layout
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;  // To make components stretch horizontally
 
-        JLabel titleLabel = new JLabel("Login", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        // Main title at the top (centered)
+        JLabel mainTitleLabel = new JLabel("Welcome to Carbon Tracker", SwingConstants.CENTER);
+        mainTitleLabel.setFont(new Font("SansSerif", Font.BOLD, 24));
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
-        add(titleLabel, gbc);
+        gbc.anchor = GridBagConstraints.CENTER;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.NONE;  // Don't stretch the title
+        add(mainTitleLabel, gbc);
 
-        gbc.gridwidth = 1;
-        gbc.gridx = 0;
+        // Username label above the field
         gbc.gridy = 1;
+        gbc.gridwidth = 1;
+        gbc.anchor = GridBagConstraints.CENTER;
         add(new JLabel("Username:"), gbc);
 
+        // Username input field (centered)
         usernameField = new JTextField(15);
-        gbc.gridx = 1;
+        usernameField.setBackground(Color.decode("#F1FBD1"));;
+        gbc.gridy = 2;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+       // gbc.fill = GridBagConstraints.HORIZONTAL;  // Makes input field stretch
         add(usernameField, gbc);
 
+        // Password label above the field
+        gbc.gridy = 3;
         gbc.gridx = 0;
-        gbc.gridy = 2;
+        gbc.gridwidth = 1;
+        gbc.fill = GridBagConstraints.NONE;  // No need to stretch the label
         add(new JLabel("Password:"), gbc);
 
+        // Password input field (centered)
         passwordField = new JPasswordField(15);
-        gbc.gridx = 1;
+        passwordField.setBackground(Color.decode("#F1FBD1"));;
+        gbc.gridy = 4;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+      //  gbc.fill = GridBagConstraints.HORIZONTAL;  // Makes input field stretch
         add(passwordField, gbc);
 
+        // Panel to hold the buttons side by side with spacing
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));  // 20px space between buttons
+        buttonPanel.setBackground(Color.decode("#D7EEC8"));
+
         loginButton = new JButton("Login");
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        gbc.gridwidth = 2;
-        add(loginButton, gbc);
+        loginButton.setBackground(Color.decode("#678552"));
+        loginButton.setBorderPainted(false);
+        loginButton.setForeground(Color.WHITE);
 
         createUserButton = new JButton("Create User");
-        gbc.gridy = 4;
-        add(createUserButton, gbc);
+        createUserButton.setBackground(Color.decode("#678552"));
+        createUserButton.setBorderPainted(false);
+        createUserButton.setForeground(Color.WHITE);
+
+        buttonPanel.add(loginButton);
+        buttonPanel.add(createUserButton);
+
+        // Add button panel to layout
+        gbc.gridy = 5;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.fill = GridBagConstraints.NONE;  // Don't stretch buttons
+        add(buttonPanel, gbc);
+
+        // Ensure vertical alignment of everything and proper scaling
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.CENTER;
     }
+
     public String getUsername() {
         return usernameField.getText().strip();
     }
+
     public String getPassword() {
         return new String(passwordField.getPassword());
     }
+
     public void setLoginAction(ActionListener loginAction) {
         loginButton.addActionListener(loginAction);
     }
+
     public void setCreateUserAction(ActionListener createUserAction) {
         createUserButton.addActionListener(createUserAction);
     }
