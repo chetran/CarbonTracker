@@ -8,6 +8,7 @@ public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
     private JButton logoutButton, carEmissionButton, electricityEmissionButton, settingsButton, statButton;
     private Image profilePic;
+    private JPanel menuPanel;
     private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
     private final Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
     private final Dimension BTN_DIM = new Dimension(350,100);
@@ -15,6 +16,26 @@ public class UserView extends JPanel {
 
     public UserView() {
         setupUserInfoUI();
+    }
+
+    public void setUpMenuButton(JButton button, String btnColorCode, Boolean opacity, String imagePath, String text)
+    {
+        JPanel btnPanel = new JPanel(new GridBagLayout());
+        btnPanel.setBackground(Color.decode("#C4DDB8"));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.CENTER;
+
+        ImageIcon icon = new ImageIcon(imagePath);
+        button = new JButton(text, icon);
+        button.setBackground(Color.decode(btnColorCode));
+        button.setOpaque(true);
+        button.setBorderPainted(false);
+        button.setPreferredSize(BTN_DIM);
+        button.setFont(BTN_FONT);
+
+        btnPanel.setOpaque(opacity);
+        btnPanel.add(button, gbc);
+        menuPanel.add(btnPanel);
     }
 
     private void setupUserInfoUI() {
@@ -57,66 +78,27 @@ public class UserView extends JPanel {
         carbonEmissionLabel = new JLabel("Monthly Carbon Emission: ");
         carbonEmissionLabel.setFont(LBL_FONT);
         userInfoPanel.add(carbonEmissionLabel, gbc);
-
         centerPanel.add(userInfoPanel);
 
-        JPanel menuPanel = new JPanel(new GridLayout(2,2));
+        gbc.gridy = 0;
+        gbc.gridx = 0;
+
+        menuPanel = new JPanel(new GridLayout(2,2));
         menuPanel.setOpaque(false);
 
-        JPanel carPanel = new JPanel(new GridBagLayout());
-        gbc.gridy = 0;
-        ImageIcon car = new ImageIcon("assets/images/car.png");
-        carEmissionButton = new JButton("Car",car);
-        carEmissionButton.setBackground(Color.decode("#74ADBB"));
-        carEmissionButton.setOpaque(true);
-        carEmissionButton.setBorderPainted(false);
-        carEmissionButton.setPreferredSize(BTN_DIM);
-        carEmissionButton.setFont(BTN_FONT);
-        carPanel.setOpaque(false);
-        carPanel.add(carEmissionButton, gbc);
-        menuPanel.add(carPanel);
+        carEmissionButton = new JButton();
+        setUpMenuButton(carEmissionButton,"#74ADBB" ,false, "assets/images/car.png", "Car");
 
 
-        JPanel elPanel = new JPanel(new GridBagLayout());
+        electricityEmissionButton = new JButton();
 
-        ImageIcon electricity = new ImageIcon("assets/images/flash.png");
-        electricityEmissionButton = new JButton("Electricity", electricity);
-        electricityEmissionButton.setBackground(Color.decode("#D1DB43"));
-        electricityEmissionButton.setOpaque(true);
-        electricityEmissionButton.setBorderPainted(false);
-        electricityEmissionButton.setPreferredSize(BTN_DIM);
-        electricityEmissionButton.setFont(BTN_FONT);
-        elPanel.setOpaque(false);
-        elPanel.add(electricityEmissionButton, gbc);
-        menuPanel.add(elPanel);
+        setUpMenuButton(electricityEmissionButton,"#D1DB43" ,false, "assets/images/flash.png", "Electricity");
 
+        statButton = new JButton();
+        setUpMenuButton(statButton,"#678552" ,true, "assets/images/statistics.png", "Statistics");
 
-        JPanel statPanel = new JPanel(new GridBagLayout());
-
-        ImageIcon stat = new ImageIcon("assets/images/statistics.png");
-        statButton = new JButton("Statistics",stat);
-        statButton.setBackground(Color.decode("#678552"));
-        statButton.setOpaque(true);
-        statButton.setBorderPainted(false);
-        statButton.setPreferredSize(BTN_DIM);
-        statButton.setFont(BTN_FONT);
-        statPanel.setBackground(Color.decode("#C4DDB8"));
-        statPanel.add(statButton, gbc);
-        menuPanel.add(statPanel);
-
-
-        JPanel settingsPanel = new JPanel(new GridBagLayout());
-
-        ImageIcon settings = new ImageIcon("assets/images/settings.png");
-        settingsButton = new JButton("Settings",settings);
-        settingsButton.setBackground(Color.decode("#678552"));
-        settingsButton.setOpaque(true);
-        settingsButton.setBorderPainted(false);
-        settingsButton.setPreferredSize(BTN_DIM);
-        settingsButton.setFont(BTN_FONT);
-        settingsPanel.setBackground(Color.decode("#C4DDB8"));
-        settingsPanel.add(settingsButton,gbc);
-        menuPanel.add(settingsPanel);
+        settingsButton = new JButton();
+        setUpMenuButton(settingsButton,"#678552", true,"assets/images/settings.png", "Settings");
 
         centerPanel.add(menuPanel);
 
