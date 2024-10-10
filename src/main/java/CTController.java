@@ -84,6 +84,9 @@ public class CTController extends JFrame {
         userView.setSettingsButtonAction(e -> {switchPanel(settingView);
         settingView.setUserInfo(userModel.getUsername());
         });
+        settingView.setChangeProfilePicAction(e -> settingView.selectProfilePicture() );
+        settingView.setHomeButtonAction(e -> switchPanel(userView));
+        settingView.setResetDataAction(e -> settingView.setResetData());
         transportView.setFlightEmissionAction(e -> switchPanel(fView));
         transportView.setCarEmissionAction(e -> switchPanel(view));
         //userView.setResetEmissionsAction(e -> resetUser());
