@@ -5,14 +5,13 @@ import java.awt.*;
 
 public class RoundedButton extends JButton {
     private int radius;
-    private Color defaultColor;  // Default background color
-    private Color pressedColor;  // Background color when the button is pressed
+    public Color defaultColor;  // Default background color
+    public Color pressedColor;  // Background color when the button is pressed
     public RoundedButton(String text) {
         super(text);
         this.radius = 10;
         defaultColor = new Color(0x678552);  // Set the default button color (green)
         pressedColor = defaultColor.darker();  // Set the pressed button color to be a darker shade
-
         setFocusPainted(false);
         setContentAreaFilled(false);
         setBorderPainted(false);

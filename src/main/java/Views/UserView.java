@@ -1,12 +1,14 @@
 package Views;
 
+import POJO.*;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel;
-    private JButton logoutButton, transportEmissionButton, electricityEmissionButton, settingsButton, statButton;
+    private RoundedButton logoutButton, transportEmissionButton, electricityEmissionButton, settingsButton, statButton;
     private Image profilePic;
     private JPanel menuPanel;
     private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
@@ -18,7 +20,7 @@ public class UserView extends JPanel {
         setupUserInfoUI();
     }
 
-    public void setUpMenuButton(JButton button, String btnColorCode, Boolean opacity, String imagePath, String text)
+    public void setUpMenuButton(JButton button, String imagePath)
     {
         JPanel btnPanel = new JPanel(new GridBagLayout());
         btnPanel.setBackground(Color.decode("#C4DDB8"));
@@ -27,13 +29,9 @@ public class UserView extends JPanel {
 
         ImageIcon icon = new ImageIcon(imagePath);
         button.setIcon(icon);
-        button.setText(text);
-        button.setBackground(Color.decode(btnColorCode));
-        button.setOpaque(true);
         button.setBorderPainted(false);
         button.setPreferredSize(BTN_DIM);
         button.setFont(BTN_FONT);
-        btnPanel.setOpaque(opacity);
         btnPanel.add(button, gbc);
         menuPanel.add(btnPanel);
     }
@@ -45,10 +43,8 @@ public class UserView extends JPanel {
         JPanel logOutButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         logOutButtonPanel.setOpaque(false);
 
-        logoutButton = new JButton("Out");
+        logoutButton = new RoundedButton("Quit");
         logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
-        logoutButton.setBackground(Color.decode("#678552"));
-        logoutButton.setOpaque(true);
         logoutButton.setBorderPainted(false);
         logoutButton.setPreferredSize(new Dimension(100, 50));
 
@@ -89,19 +85,19 @@ public class UserView extends JPanel {
         menuPanel = new JPanel(new GridLayout(2,2));
         menuPanel.setOpaque(false);
 
-        transportEmissionButton = new JButton();
-        setUpMenuButton(transportEmissionButton,"#74ADBB" ,false, "assets/images/transport.png", "Transportation");
+        transportEmissionButton = new BlueRoundedButton("Transportation");
+        setUpMenuButton(transportEmissionButton, "assets/images/transport.png");
 
 
-        electricityEmissionButton = new JButton();
+        electricityEmissionButton = new YellowRoundedButton("Electricity");
 
-        setUpMenuButton(electricityEmissionButton,"#D1DB43" ,false, "assets/images/flash.png", "Electricity");
+        setUpMenuButton(electricityEmissionButton, "assets/images/flash.png");
 
-        statButton = new JButton();
-        setUpMenuButton(statButton,"#678552" ,true, "assets/images/statistics.png", "Statistics");
+        statButton = new RoundedButton("Statistics");
+        setUpMenuButton(statButton, "assets/images/statistics.png");
 
-        settingsButton = new JButton();
-        setUpMenuButton(settingsButton,"#678552", true,"assets/images/settings.png", "Settings");
+        settingsButton = new RoundedButton("Settings");
+        setUpMenuButton(settingsButton,"assets/images/settings.png");
 
         centerPanel.add(menuPanel);
 
