@@ -60,9 +60,9 @@ public class UserManager {
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
              preparedStatement.setString(1, username);
              ResultSet res = preparedStatement.executeQuery();
-             int emi = 0;
+             double emi = 0;
              if(res.next()) {
-                 emi += res.getInt("sum");
+                 emi += res.getDouble("sum");
              }
              File pic = new File("assets/images/profilePictures/" + username + ".jpg");
              if (pic.exists()) {
@@ -91,16 +91,14 @@ public class UserManager {
     }
     public void resetUser(String name){
         Connection conn = db.connection();
+        System.out.println(name);
         String query = "DELETE FROM EstimationHistory WHERE username = ?";
         try (PreparedStatement preparedStatement = conn.prepareStatement(query)) {
             preparedStatement.setString(1, name);
-            preparedStatement.executeUpdate();
+            int t = preparedStatement.executeUpdate();
+            System.out.println(t);
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    public void setProfilePicture() {
-
     }
 }

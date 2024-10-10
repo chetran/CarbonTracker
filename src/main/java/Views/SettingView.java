@@ -1,15 +1,11 @@
 package Views;
 
-import Models.PictureSelector;
 import POJO.RoundedButton;
 
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 
 public class SettingView extends JPanel {
     private RoundedButton resetData,changeProfilePic,homeButton;
@@ -55,7 +51,7 @@ public class SettingView extends JPanel {
         left.setOpaque(false);
 
         profilePictureLabel = new JLabel();
-        profilePictureLabel.setIcon(new ImageIcon("assets/images/defaultPP.png"));
+        //profilePictureLabel.setIcon(new ImageIcon("assets/images/defaultPP.png"));
         profilePictureLabel.setPreferredSize(new Dimension(300,300));
 
         gbc.gridx = 0;
@@ -124,26 +120,15 @@ public class SettingView extends JPanel {
        resetData.addActionListener(resetDataAction);
     }
 
+    public void setProfilePictureLabel(ImageIcon imageFile) {
+        // Get the image from the ImageIcon
+        Image img = imageFile.getImage();
 
-    public void selectProfilePicture() {
-        selectedProfilePicture = PictureSelector.selectProfilePicture(this);
-        if (selectedProfilePicture != null) {
-            displayProfilePicture(selectedProfilePicture);
-        }
+        // Resize the image to fit in the label
+        Image scaledImg = img.getScaledInstance(300, 300, Image.SCALE_SMOOTH);
+
+        // Set the scaled image as the new ImageIcon for the label
+        profilePictureLabel.setIcon(new ImageIcon(scaledImg));
     }
 
-    private void displayProfilePicture(File imageFile) {
-        try {
-            BufferedImage img = ImageIO.read(imageFile);
-
-            // Resize the image to fit in the label
-            Image scaledImg = img.getScaledInstance(300, 300, Image.SCALE_SMOOTH);
-
-            // Set the image to the profile picture preview label
-            profilePictureLabel.setIcon(new ImageIcon(scaledImg));
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 }

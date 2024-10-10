@@ -130,6 +130,7 @@ public class UserView extends JPanel {
 
     public void setProfilePicture(ImageIcon icon) {
         profilePic = icon.getImage();
+        repaint();
     }
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

@@ -84,13 +84,11 @@ public class CTController extends JFrame {
         userView.setSettingsButtonAction(e -> {switchPanel(settingView);
         settingView.setUserInfo(userModel.getUsername());
         });
-        settingView.setChangeProfilePicAction(e -> settingView.selectProfilePicture() );
+        settingView.setChangeProfilePicAction(e -> changeAvatar());
         settingView.setHomeButtonAction(e -> switchPanel(userView));
-        settingView.setResetDataAction(e -> settingView.setResetData());
+        settingView.setResetDataAction(e -> resetUser());
         transportView.setFlightEmissionAction(e -> switchPanel(fView));
         transportView.setCarEmissionAction(e -> switchPanel(view));
-        //userView.setResetEmissionsAction(e -> resetUser());
-        //userView.setChangePicAction(e -> changeAvatar());
 
         view.setMakeDropdownAction(e -> updateModelDropdown());
         view.setModelDropdownAction(e -> updateModelYear());
@@ -224,6 +222,7 @@ public class CTController extends JFrame {
             }
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
             userView.setProfilePicture(profilePic);
+            settingView.setProfilePictureLabel(profilePic);
             // Switch to user info panel after login
             sModel.resetEmissions(username); // makes sure that we dont re - load data.
             switchPanel(userView);
@@ -272,7 +271,7 @@ public class CTController extends JFrame {
     }
     private void resetUser() {
         if (confirmation()) {
-            String username = loginView.getUsername();
+            String username = userModel.getUsername();
             userManager.resetUser(username);
             userModel = userManager.getUser(username);
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
@@ -332,6 +331,7 @@ public class CTController extends JFrame {
             }
             userModel.setImage(userManager.setUserAvatar(userModel.getUsername(), p));
             userView.setProfilePicture(userModel.getProfilePic());
+            settingView.setProfilePictureLabel(userModel.getProfilePic());
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);
         }

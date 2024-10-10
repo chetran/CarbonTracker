@@ -11,11 +11,11 @@ public class UserModel {
         this(username, 0);
     }
 
-    public UserModel(String username, int emi) {
+    public UserModel(String username, double emi) {
         this(username, emi, null);
     }
 
-    public UserModel(String username, int emi, ImageIcon pic) {
+    public UserModel(String username, double emi, ImageIcon pic) {
         this.username = username;
         this.totalEmission = emi;
         this.profilePic = pic;
