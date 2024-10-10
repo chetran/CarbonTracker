@@ -114,7 +114,7 @@ public class EEView extends JPanel {
         gbc.insets = new Insets(20, 20, 20, 20);
 
         // Add title above the inputPanel
-        titleLabel = new JLabel("Estimate Electrical Carbon Emission", SwingConstants.LEFT);
+        titleLabel = new JLabel("Estimate Electrical Carbon Emission", SwingConstants.CENTER);
         titleLabel.setFont(new Font(this.font, Font.BOLD, 36));
 
         gbc.gridx = 0;
