@@ -1,6 +1,9 @@
 package Views;
 
 import javax.swing.*;
+
+import POJO.RoundedButton;
+
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -10,8 +13,8 @@ import java.util.*;
 public class EEView extends JPanel {
     private JComboBox<String> countryDropdown;
     private JTextField kwhInput;
-    private JButton calculateButton;
-    private JButton returnToUserInfoButton;
+    private RoundedButton calculateButton;
+    private RoundedButton returnToUserInfoButton;
     private JCheckBox averageCheckBox;
 
     // Result display
@@ -95,14 +98,11 @@ public class EEView extends JPanel {
         // Create top panel for home button
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         topPanel.setBackground(Color.decode(this.topPanelColor));
-        returnToUserInfoButton = new JButton("Home");
-        returnToUserInfoButton.setForeground(Color.WHITE);
-        returnToUserInfoButton.setBackground(Color.decode(this.homeButtonColor));
+        
+        returnToUserInfoButton = new RoundedButton("Home");
         returnToUserInfoButton.setPreferredSize(new Dimension(200, 60));
-        returnToUserInfoButton.setFont(new Font(this.font, Font.BOLD, 24));
-        returnToUserInfoButton.setFocusPainted(false);
-        returnToUserInfoButton.setBorderPainted(false);
-        returnToUserInfoButton.setOpaque(true);
+        returnToUserInfoButton.setFont(new Font(this.font, Font.PLAIN, 24));
+       
         topPanel.add(returnToUserInfoButton);
         add(topPanel, BorderLayout.NORTH);
 
@@ -173,13 +173,10 @@ public class EEView extends JPanel {
 
         bottomPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 30)); // 30px horizontal and vertical gaps
 
-        calculateButton = new JButton("Calculate Emissions");
-        calculateButton.setForeground(Color.WHITE);
-        calculateButton.setBackground(Color.decode(this.calculateButtonColor));
-        calculateButton.setFont(new Font(this.font, Font.BOLD, 24)); 
+        calculateButton = new RoundedButton("Calculate Emissions");
+        calculateButton.setFont(new Font(this.font, Font.PLAIN, 24)); 
         calculateButton.setPreferredSize(new Dimension(300, 60));
-        calculateButton.setBorderPainted(false);
-        calculateButton.setOpaque(true);
+
         bottomPanel.add(calculateButton);
 
         JPanel resultPanel = new JPanel();
