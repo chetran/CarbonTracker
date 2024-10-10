@@ -45,7 +45,7 @@ public class UserView extends JPanel {
         JPanel logOutButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         logOutButtonPanel.setOpaque(false);
 
-        logoutButton = new JButton("Home");
+        logoutButton = new JButton("Out");
         logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
         logoutButton.setBackground(Color.decode("#678552"));
         logoutButton.setOpaque(true);
@@ -123,6 +123,9 @@ public class UserView extends JPanel {
 
     public void setStatisticsAction(ActionListener statisticAction) {
         statButton.addActionListener(statisticAction);
+    }
+    public void setSettingsButtonAction(ActionListener statisticAction) {
+        settingsButton.addActionListener(statisticAction);
     }
 
     public void setProfilePicture(ImageIcon icon) {
