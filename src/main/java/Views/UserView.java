@@ -45,7 +45,7 @@ public class UserView extends JPanel {
         JPanel logOutButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         logOutButtonPanel.setOpaque(false);
 
-        logoutButton = new JButton("Out");
+        logoutButton = new JButton("Quit");
         logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
         logoutButton.setBackground(Color.decode("#678552"));
         logoutButton.setOpaque(true);
@@ -106,6 +106,17 @@ public class UserView extends JPanel {
         centerPanel.add(menuPanel);
 
         add(centerPanel, BorderLayout.CENTER);
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                int height = getHeight();
+                int width = getWidth();
+                menuPanel.setPreferredSize(new Dimension(width, height/2));
+                userInfoPanel.setPreferredSize(new Dimension(width / 2, height));
+                menuPanel.revalidate();
+                userInfoPanel.revalidate();
+                                 }
+                             }
+        );
     }
     public void setUserInfo(String name, double carbonEmission) {
         nameLabel.setText("Welcome: " + name);

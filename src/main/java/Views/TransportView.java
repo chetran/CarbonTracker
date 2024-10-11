@@ -34,6 +34,17 @@ public class TransportView extends JPanel {
         add(plane, BorderLayout.WEST);
         add(car,BorderLayout.EAST);
 
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                int height = getHeight();
+                int width = getWidth();
+                car.setPreferredSize(new Dimension(width/2, height));
+                plane.setPreferredSize(new Dimension(width/2,height));
+                plane.revalidate();
+                car.revalidate();
+            }
+        });
+
     }
     public void setFlightEmissionAction(ActionListener electricityEmissionAction) {
         plane.addActionListener(electricityEmissionAction);
