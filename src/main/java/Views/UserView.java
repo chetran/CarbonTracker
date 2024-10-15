@@ -45,42 +45,35 @@ public class UserView extends JPanel {
         logoutButton = new RoundedButton("Quit");
         logoutButton.setPreferredSize(new Dimension(100, 50));
         logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
-
-        /*
-        logoutButton = new JButton("Quit");
-        logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
-        logoutButton.setBackground(Color.decode("#678552"));
-        logoutButton.setBorderPainted(false);
-        logoutButton.setPreferredSize(new Dimension(100, 50));
-        */
         logOutButtonPanel.add(logoutButton);
         add(logOutButtonPanel, BorderLayout.NORTH);
 
-        JPanel centerPanel = new JPanel(new GridLayout(2,1));
+        JPanel centerPanel = new JPanel(new GridLayout(2, 1));
         centerPanel.setOpaque(false);
 
         JPanel userInfoPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.CENTER;
-        gbc.insets = new Insets(10,10,10,10);
+        gbc.fill = GridBagConstraints.NONE; // Change to NONE for centering
+        gbc.insets = new Insets(10, 10, 10, 10);
         userInfoPanel.setOpaque(false);
 
         gbc.gridx = 0;
         gbc.gridy = 0;
+        gbc.weightx = 1.0; // Allow horizontal expansion
+        gbc.weighty = 1.0; // Allow vertical expansion
+        gbc.anchor = GridBagConstraints.CENTER; // Center the component
         profilePicIcon = new ImageIcon("assets/images/defaultPP.png");
-        profilePictureLabel = new JLabel();
-        profilePictureLabel.setPreferredSize(new Dimension(300,300));
-        userInfoPanel.add(profilePictureLabel,gbc);
+        profilePictureLabel = new JLabel(profilePicIcon); // Ensure the image is set
+        profilePictureLabel.setPreferredSize(new Dimension(300, 300));
+        userInfoPanel.add(profilePictureLabel, gbc);
 
-
-        gbc.insets = new Insets(50,10,10,10);
+        gbc.insets = new Insets(50, 10, 10, 10);
         gbc.gridy = 1;
         nameLabel = new JLabel("Name: ");
         nameLabel.setFont(LBL_FONT);
         userInfoPanel.add(nameLabel, gbc);
 
-        gbc.insets = new Insets(10,10,10,10);
-
+        gbc.insets = new Insets(10, 10, 10, 10);
         gbc.gridy = 2;
         carbonEmissionLabel = new JLabel("Total Carbon Emission: ");
         carbonEmissionLabel.setFont(LBL_FONT);
@@ -90,11 +83,11 @@ public class UserView extends JPanel {
         gbc.gridy = 0;
         gbc.gridx = 0;
 
-        menuPanel = new JPanel(new GridLayout(2,2));
+        menuPanel = new JPanel(new GridLayout(2, 2));
         menuPanel.setOpaque(false);
 
         transportEmissionButton = new RoundedButton("Transportation", 0x74ADBB);
-        setUpMenuButton(transportEmissionButton ,"assets/images/transport.png");
+        setUpMenuButton(transportEmissionButton, "assets/images/transport.png");
 
         electricityEmissionButton = new RoundedButton("Electricity", 0xD1DB43);
         setUpMenuButton(electricityEmissionButton, "assets/images/flash.png");
@@ -103,10 +96,9 @@ public class UserView extends JPanel {
         setUpMenuButton(statButton, "assets/images/statistics.png");
 
         settingsButton = new RoundedButton("Settings");
-        setUpMenuButton(settingsButton,"assets/images/settings.png");
+        setUpMenuButton(settingsButton, "assets/images/settings.png");
 
         centerPanel.add(menuPanel);
-
         add(centerPanel, BorderLayout.CENTER);
 
         addComponentListener(new java.awt.event.ComponentAdapter() {
@@ -114,20 +106,18 @@ public class UserView extends JPanel {
                 int height = getHeight();
                 int width = getWidth();
                 int side;
-                profilePictureLabel.setPreferredSize(new Dimension(width/4,height/4));
-                if(height>= width)
-                {
-                    side = width/4;
-                }
-                else {
-                    side = height/4;
+                profilePictureLabel.setPreferredSize(new Dimension(width / 4, height / 4));
+                if (height >= width) {
+                    side = width / 4;
+                } else {
+                    side = height / 4;
                 }
                 setSizeProfilePictureLabel(side);
                 profilePictureLabel.revalidate();
             }
         });
-
     }
+
     public void setUserInfo(String name, double carbonEmission) {
         nameLabel.setText("Welcome: " + name);
         carbonEmissionLabel.setText("Total Carbon Emission: " + String.format("%.1f", carbonEmission) + " kg CO2");
