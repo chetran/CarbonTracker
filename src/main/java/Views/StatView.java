@@ -100,6 +100,9 @@ public class StatView extends JPanel {
         renderer.setSeriesOutlinePaint(0, Color.BLACK);
         renderer.setBarPainter( new StandardBarPainter() );
         
+         // prevents bars from being too wide
+         renderer.setMaximumBarWidth(0.1);
+
         // Customize title and axes
         chart.getTitle().setFont(new Font("Arial", Font.BOLD, 18));
         plot.getDomainAxis().setLabelFont(new Font("Arial", Font.PLAIN, 14));
