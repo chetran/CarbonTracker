@@ -221,7 +221,7 @@ public class CTController extends JFrame {
                 profilePic = new ImageIcon("assets/images/defaultPP.png");
             }
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
-            userView.setProfilePicture(profilePic);
+            userView.setProfilePictureLabel(profilePic);
             settingView.setProfilePictureLabel(profilePic);
             // Switch to user info panel after login
             sModel.resetEmissions(username); // makes sure that we dont re - load data.
@@ -330,7 +330,7 @@ public class CTController extends JFrame {
                 return;
             }
             userModel.setImage(userManager.setUserAvatar(userModel.getUsername(), p));
-            userView.setProfilePicture(userModel.getProfilePic());
+            userView.setProfilePictureLabel(userModel.getProfilePic());
             settingView.setProfilePictureLabel(userModel.getProfilePic());
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);
