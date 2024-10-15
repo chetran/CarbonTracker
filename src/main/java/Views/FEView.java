@@ -1,16 +1,17 @@
 package Views;
 
-import javax.swing.*;
 import ApiManager.AirportIATASearch.AirportMatch;
+import POJO.RoundedButton;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.List;
 
 public class FEView extends JPanel {
     private JLabel resultLabel;
-    private JButton calculateButton;
-    private JButton returnToUserInfoButton;
+    private RoundedButton calculateButton;
+    private RoundedButton returnToUserInfoButton;
     private JTextField iataCodeFinder;
     private JTextField iataCodeInput1;
     private JTextField iataCodeInput2;
@@ -132,7 +133,7 @@ public class FEView extends JPanel {
         add(iataCodeInput2, gbc);
 
         // Submit button
-        calculateButton = new JButton("Calculate Emissions");
+        calculateButton = new RoundedButton("Calculate Emissions");
         calculateButton.setFont(new Font("SansSerif", Font.BOLD, 12));
         calculateButton.setBackground(new Color(70, 130, 180)); // Steel blue color
         calculateButton.setForeground(Color.BLACK); // White text
@@ -145,7 +146,7 @@ public class FEView extends JPanel {
         add(calculateButton, gbc);
 
         // Return to User Info Button 
-        returnToUserInfoButton = new JButton("Return to User Info");
+        returnToUserInfoButton = new RoundedButton("Return to User Info");
         gbc.gridx = 1;
         gbc.gridy = 6;
         add(returnToUserInfoButton, gbc);

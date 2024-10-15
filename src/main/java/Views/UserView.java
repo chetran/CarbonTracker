@@ -1,5 +1,7 @@
 package Views;
 
+import POJO.RoundedButton;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -18,22 +20,17 @@ public class UserView extends JPanel {
         setupUserInfoUI();
     }
 
-    public void setUpMenuButton(JButton button, String btnColorCode, Boolean opacity, String imagePath, String text)
+    public void setUpMenuButton(JButton button, String imagePath)
     {
         JPanel btnPanel = new JPanel(new GridBagLayout());
-        btnPanel.setBackground(Color.decode("#C4DDB8"));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.CENTER;
-
+        btnPanel.setBackground(Color.decode("#C4DDB8"));
         ImageIcon icon = new ImageIcon(imagePath);
         button.setIcon(icon);
-        button.setText(text);
-        button.setBackground(Color.decode(btnColorCode));
-        button.setOpaque(true);
         button.setBorderPainted(false);
         button.setPreferredSize(BTN_DIM);
         button.setFont(BTN_FONT);
-        btnPanel.setOpaque(opacity);
         btnPanel.add(button, gbc);
         menuPanel.add(btnPanel);
     }
@@ -45,10 +42,9 @@ public class UserView extends JPanel {
         JPanel logOutButtonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         logOutButtonPanel.setOpaque(false);
 
-        logoutButton = new JButton("Out");
+        logoutButton = new RoundedButton("Quit");
         logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
         logoutButton.setBackground(Color.decode("#678552"));
-        logoutButton.setOpaque(true);
         logoutButton.setBorderPainted(false);
         logoutButton.setPreferredSize(new Dimension(100, 50));
 
@@ -89,19 +85,17 @@ public class UserView extends JPanel {
         menuPanel = new JPanel(new GridLayout(2,2));
         menuPanel.setOpaque(false);
 
-        transportEmissionButton = new JButton();
-        setUpMenuButton(transportEmissionButton,"#74ADBB" ,false, "assets/images/transport.png", "Transportation");
+        transportEmissionButton = new RoundedButton("Transportation", 0x74ADBB);
+        setUpMenuButton(transportEmissionButton ,"assets/images/transport.png");
 
+        electricityEmissionButton = new RoundedButton("Electricity", 0xD1DB43);
+        setUpMenuButton(electricityEmissionButton, "assets/images/flash.png");
 
-        electricityEmissionButton = new JButton();
+        statButton = new RoundedButton("Statistics");
+        setUpMenuButton(statButton, "assets/images/statistics.png");
 
-        setUpMenuButton(electricityEmissionButton,"#D1DB43" ,false, "assets/images/flash.png", "Electricity");
-
-        statButton = new JButton();
-        setUpMenuButton(statButton,"#678552" ,true, "assets/images/statistics.png", "Statistics");
-
-        settingsButton = new JButton();
-        setUpMenuButton(settingsButton,"#678552", true,"assets/images/settings.png", "Settings");
+        settingsButton = new RoundedButton("Settings");
+        setUpMenuButton(settingsButton,"assets/images/settings.png");
 
         centerPanel.add(menuPanel);
 

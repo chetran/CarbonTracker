@@ -37,7 +37,6 @@ public class SettingView extends JPanel {
         homeButton = new RoundedButton("Home");
         homeButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
         homeButton.setBackground(Color.decode("#678552"));
-        homeButton.setOpaque(true);
         homeButton.setBorderPainted(false);
         homeButton.setPreferredSize(new Dimension(100, 50));
 
@@ -74,8 +73,6 @@ public class SettingView extends JPanel {
 
         changeProfilePic = new RoundedButton("Change Profile Pic");
         changeProfilePic.setBorderPainted(false);
-        changeProfilePic.setOpaque(true);
-        changeProfilePic.setBackground(Color.decode("#678552"));
         changeProfilePic.setPreferredSize(BTN_DIM);
         changeProfilePic.setFont(BTN_FONT);
 
@@ -84,10 +81,8 @@ public class SettingView extends JPanel {
 
         right.add(changeProfilePic,gbc);
 
-        resetData = new RoundedButton("Reset Data");
+        resetData = new RoundedButton("Reset Data", 0x68557F);
         resetData.setBorderPainted(false);
-        resetData.setOpaque(true);
-        resetData.setBackground(Color.decode("#68557F"));
         resetData.setPreferredSize(BTN_DIM);
         resetData.setFont(BTN_FONT);
 

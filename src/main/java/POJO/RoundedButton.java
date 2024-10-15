@@ -5,31 +5,47 @@ import java.awt.*;
 
 public class RoundedButton extends JButton {
     private int radius;
-    private Color defaultColor;  // Default background color
-    private Color pressedColor;  // Background color when the button is pressed
+    private Color defaultColor;
+    private Color pressedColor;
+
+    // Green button rounded button
     public RoundedButton(String text) {
+        this(text, new Color(0x678552));
+    }
+
+    // Constructor with custom hex color
+    public RoundedButton(String text, int colorHex) {
+        this(text, new Color(colorHex));
+    }
+
+    // Constructor with custom Color object
+    public RoundedButton(String text, Color defaultColor) {
         super(text);
-        this.radius = 10;
-        defaultColor = new Color(0x678552);  // Set the default button color (green)
-        pressedColor = defaultColor.darker();  // Set the pressed button color to be a darker shade
+        this.radius = 20;
+        setButtonColors(defaultColor);
 
         setFocusPainted(false);
         setContentAreaFilled(false);
         setBorderPainted(false);
-        setBackground(defaultColor);
         setForeground(Color.WHITE);
 
         addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(java.awt.event.MouseEvent evt) {
-                setBackground(pressedColor);  // Change to pressed color
+                setBackground(pressedColor);
             }
 
             @Override
             public void mouseReleased(java.awt.event.MouseEvent evt) {
-                setBackground(defaultColor);  // Revert to default color
+                setBackground(defaultColor);
             }
         });
+    }
+
+    private void setButtonColors(Color defaultColor) {
+        this.defaultColor = defaultColor;
+        this.pressedColor = defaultColor.darker();
+        setBackground(defaultColor);
     }
 
     @Override
@@ -40,6 +56,4 @@ public class RoundedButton extends JButton {
         g2.dispose();
         super.paintComponent(g);
     }
-
-
 }
