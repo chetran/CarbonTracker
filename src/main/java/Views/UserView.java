@@ -7,7 +7,7 @@ import java.awt.event.ActionListener;
 public class UserView extends JPanel {
     private JLabel nameLabel, carbonEmissionLabel, profilePictureLabel;
     private JButton logoutButton, transportEmissionButton, electricityEmissionButton, settingsButton, statButton;
-    private ImageIcon profilePic;
+    private ImageIcon profilePicIcon;
     private JPanel menuPanel;
     private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
     private final Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
@@ -66,7 +66,7 @@ public class UserView extends JPanel {
 
         gbc.gridx = 0;
         gbc.gridy = 0;
-        profilePic = new ImageIcon("assets/images/defaultPP.png");
+        profilePicIcon = new ImageIcon("assets/images/defaultPP.png");
         profilePictureLabel = new JLabel();
         profilePictureLabel.setPreferredSize(new Dimension(300,300));
         userInfoPanel.add(profilePictureLabel,gbc);
@@ -109,6 +109,25 @@ public class UserView extends JPanel {
         centerPanel.add(menuPanel);
 
         add(centerPanel, BorderLayout.CENTER);
+
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                int height = getHeight();
+                int width = getWidth();
+                int side;
+                profilePictureLabel.setPreferredSize(new Dimension(width/4,height/4));
+                if(height>= width)
+                {
+                    side = width/4;
+                }
+                else {
+                    side = height/4;
+                }
+                setSizeProfilePictureLabel(side);
+                profilePictureLabel.revalidate();
+            }
+        });
+
     }
     public void setUserInfo(String name, double carbonEmission) {
         nameLabel.setText("Welcome: " + name);
@@ -137,9 +156,15 @@ public class UserView extends JPanel {
 
         // Resize the image to fit in the label
         Image scaledImg = img.getScaledInstance(300, 300, Image.SCALE_SMOOTH);
+        profilePicIcon = new ImageIcon(scaledImg);
 
         // Set the scaled image as the new ImageIcon for the label
-        profilePictureLabel.setIcon(new ImageIcon(scaledImg));
+        profilePictureLabel.setIcon(profilePicIcon);
+    }
+    public void setSizeProfilePictureLabel(int side)
+    {
+        Image scaledProfileImage = profilePicIcon.getImage().getScaledInstance(side,side, Image.SCALE_SMOOTH);
+        profilePictureLabel.setIcon(new ImageIcon(scaledProfileImage));
     }
 
 }
