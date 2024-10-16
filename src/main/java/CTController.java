@@ -224,6 +224,7 @@ public class CTController extends JFrame {
             }
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
             userView.setProfilePictureLabel(profilePic);
+            userView.setSizeProfilePictureLabel(profileFixer());
             settingView.setProfilePictureLabel(profilePic);
             // Switch to user info panel after login
             sModel.resetEmissions(username); // makes sure that we dont re - load data.
@@ -231,6 +232,18 @@ public class CTController extends JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private int profileFixer() {
+        int height = getHeight();
+        int width = getWidth();
+        int side;
+        if (height >= width) {
+            side = width / 5;
+        } else {
+            side = height / 5;
+        }
+        return side;
     }
 
     private void handleCreateUser() {
