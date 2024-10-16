@@ -11,9 +11,9 @@ public class SettingView extends JPanel {
     private JLabel profilePictureLabel;
     private JLabel nameLabel;
     private ImageIcon profilePicIcon;
-    private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
-    private final Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
-    private final Dimension BTN_DIM = new Dimension(350,100);
+    private Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
+    private Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
+    private Dimension BTN_DIM = new Dimension(350,100);
     public SettingView()
     {
         setUpUI();
@@ -70,7 +70,7 @@ public class SettingView extends JPanel {
         right.setOpaque(false);
 
 
-        changeProfilePic = new RoundedButton("Change Profile Pic");
+        changeProfilePic = new RoundedButton("Change Avatar");
         changeProfilePic.setBorderPainted(false);
         changeProfilePic.setPreferredSize(BTN_DIM);
         changeProfilePic.setFont(BTN_FONT);
@@ -107,6 +107,9 @@ public class SettingView extends JPanel {
                 }
                 setSizeProfilePictureLabel(side);
                 profilePictureLabel.revalidate();
+                BTN_DIM = new Dimension(side * 2, side / 3);
+                changeProfilePic.setPreferredSize(BTN_DIM);
+                resetData.setPreferredSize(BTN_DIM);
             }
         });
     }
