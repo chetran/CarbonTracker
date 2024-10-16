@@ -20,12 +20,13 @@ public class UserView extends JPanel {
         setupUserInfoUI();
     }
 
-    public void setUpMenuButton(JButton button, String imagePath)
+    public void setUpMenuButton(JButton button, String imagePath, boolean opacityPanel)
     {
         JPanel btnPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.CENTER;
         btnPanel.setBackground(Color.decode("#C4DDB8"));
+        btnPanel.setOpaque(opacityPanel);
         ImageIcon icon = new ImageIcon(imagePath);
         button.setIcon(icon);
         button.setBorderPainted(false);
@@ -87,16 +88,16 @@ public class UserView extends JPanel {
         menuPanel.setOpaque(false);
 
         transportEmissionButton = new RoundedButton("Transportation", 0x74ADBB);
-        setUpMenuButton(transportEmissionButton, "assets/images/transport.png");
+        setUpMenuButton(transportEmissionButton, "assets/images/transport.png",false);
 
         electricityEmissionButton = new RoundedButton("Electricity", 0xD1DB43);
-        setUpMenuButton(electricityEmissionButton, "assets/images/flash.png");
+        setUpMenuButton(electricityEmissionButton, "assets/images/flash.png",false);
 
         statButton = new RoundedButton("Statistics");
-        setUpMenuButton(statButton, "assets/images/statistics.png");
+        setUpMenuButton(statButton, "assets/images/statistics.png",true);
 
         settingsButton = new RoundedButton("Settings");
-        setUpMenuButton(settingsButton, "assets/images/settings.png");
+        setUpMenuButton(settingsButton, "assets/images/settings.png",true);
 
         centerPanel.add(menuPanel);
         add(centerPanel, BorderLayout.CENTER);
