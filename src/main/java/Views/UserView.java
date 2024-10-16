@@ -115,6 +115,7 @@ public class UserView extends JPanel {
                 }
                 setSizeProfilePictureLabel(side);
                 profilePictureLabel.revalidate();
+                carbonEmissionLabel.setFont(new Font("LBL_FONT", Font.PLAIN, 20));
             }
         });
     }

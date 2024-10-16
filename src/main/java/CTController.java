@@ -7,6 +7,7 @@ import Models.*;
 import Views.*;
 
 import javax.swing.*;
+import java.awt.*;
 import java.io.File;
 import java.time.LocalDate;
 import java.util.Map;
@@ -107,6 +108,7 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
+        setMinimumSize(new Dimension(800, 700));
 
         // Start off with login screen
         setContentPane(loginView);
