@@ -281,8 +281,6 @@ public class CTController extends JFrame {
         userModel = null;
         resetViews();
         switchPanel(loginView);
-        loginView.getUsernameField().requestFocusInWindow();
-
     }
 
     private void resetViews() {
@@ -295,6 +293,11 @@ public class CTController extends JFrame {
     private void switchPanel(JPanel p) {
         resetViews();
         setContentPane(p);
+        if (p.getClass().getSimpleName().equals("LoginView")) {
+            loginView.getUsernameField().requestFocusInWindow();
+        } else if (p.getClass().getSimpleName().equals("RegisterView")) {
+            rView.getUsernameField().requestFocusInWindow();
+        }
         revalidate();
         repaint();
     }
