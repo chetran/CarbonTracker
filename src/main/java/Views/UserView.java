@@ -109,14 +109,14 @@ public class UserView extends JPanel {
                 int side;
                 profilePictureLabel.setPreferredSize(new Dimension(width, height));
                 if (height >= width) {
-                    side = width / 5;
+                    side = width / 4;
                 } else {
-                    side = height / 5;
+                    side = height / 4;
                 }
                 setSizeProfilePictureLabel(side);
                 profilePictureLabel.revalidate();
-                carbonEmissionLabel.setFont(new Font("LBL_FONT", Font.PLAIN, height/30));
-                nameLabel.setFont(new Font("Helvetica", Font.PLAIN, height/35));
+                carbonEmissionLabel.setFont(new Font("LBL_FONT", Font.PLAIN, side/7));
+                nameLabel.setFont(new Font("Helvetica", Font.PLAIN, side/7));
             }
         });
     }

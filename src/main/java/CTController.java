@@ -108,7 +108,7 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
-        setMinimumSize(new Dimension(800, 700));
+        setMinimumSize(new Dimension(900, 800));
 
         // Start off with login screen
         setContentPane(loginView);
@@ -224,8 +224,9 @@ public class CTController extends JFrame {
             }
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
             userView.setProfilePictureLabel(profilePic);
-            userView.setSizeProfilePictureLabel(profileFixer());
+            userView.setSizeProfilePictureLabel(getProfileSize());
             settingView.setProfilePictureLabel(profilePic);
+            settingView.setSizeProfilePictureLabel(getProfileSize());
             // Switch to user info panel after login
             sModel.resetEmissions(username); // makes sure that we dont re - load data.
             switchPanel(userView);
@@ -234,7 +235,7 @@ public class CTController extends JFrame {
         }
     }
 
-    private int profileFixer() {
+    private int getProfileSize() {
         int height = getHeight();
         int width = getWidth();
         int side;

@@ -10,6 +10,7 @@ public class SettingView extends JPanel {
     private RoundedButton resetData,changeProfilePic,homeButton;
     private JLabel profilePictureLabel;
     private JLabel nameLabel;
+    private ImageIcon profilePicIcon;
     private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
     private final Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
     private final Dimension BTN_DIM = new Dimension(350,100);
@@ -93,6 +94,21 @@ public class SettingView extends JPanel {
         gbc.gridx = 1;
         centerPanel.add(right,gbc);
         add(centerPanel, BorderLayout.CENTER);
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                int height = getHeight();
+                int width = getWidth();
+                int side;
+                profilePictureLabel.setPreferredSize(new Dimension(width, height));
+                if (height >= width) {
+                    side = width / 4;
+                } else {
+                    side = height / 4;
+                }
+                setSizeProfilePictureLabel(side);
+                profilePictureLabel.revalidate();
+            }
+        });
     }
 
     public void setUserInfo(String name) {
@@ -115,9 +131,15 @@ public class SettingView extends JPanel {
 
         // Resize the image to fit in the label
         Image scaledImg = img.getScaledInstance(300, 300, Image.SCALE_SMOOTH);
-
+        profilePicIcon = new ImageIcon(scaledImg);
         // Set the scaled image as the new ImageIcon for the label
-        profilePictureLabel.setIcon(new ImageIcon(scaledImg));
+        profilePictureLabel.setIcon(profilePicIcon);
+    }
+
+    public void setSizeProfilePictureLabel(int side)
+    {
+        Image scaledProfileImage = profilePicIcon.getImage().getScaledInstance(side,side, Image.SCALE_SMOOTH);
+        profilePictureLabel.setIcon(new ImageIcon(scaledProfileImage));
     }
 
 }
