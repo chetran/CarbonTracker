@@ -368,7 +368,9 @@ public class CTController extends JFrame {
             }
             userModel.setImage(userManager.setUserAvatar(userModel.getUsername(), p));
             userView.setProfilePictureLabel(userModel.getProfilePic());
+            userView.setSizeProfilePictureLabel(getProfileSize());
             settingView.setProfilePictureLabel(userModel.getProfilePic());
+            settingView.setSizeProfilePictureLabel(getProfileSize());
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);
         }
