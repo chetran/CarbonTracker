@@ -1,30 +1,45 @@
 package Views;
 
-import javax.swing.*;
 import ApiManager.AirportIATASearch.AirportMatch;
+import POJO.RoundedButton;
 
+import javax.swing.*;
 import java.awt.*;
+import POJO.RoundedButton;
 import java.awt.event.ActionListener;
 import java.util.List;
 
 public class FEView extends JPanel {
     private JLabel resultLabel;
-    private JButton calculateButton;
-    private JButton returnToUserInfoButton;
+    private JLabel resultValueLabel;
+    private RoundedButton calculateButton;
+    private RoundedButton returnToUserInfoButton;
     private JTextField iataCodeFinder;
     private JTextField iataCodeInput1;
     private JTextField iataCodeInput2;
     private JList<String> iataCodeList;
     private DefaultListModel<String> listModel;
 
+    private String topPanelColor;
+    private String bottomPanelColor;
+    private String font;
+
     public FEView() {
         setPreferredSize(new Dimension(800, 400));
         setupUI();
     }
 
-    public void updateEmission(double value) {
-        resultLabel.setText("Carbon Emission: " + String.format("%.1f", value) + " kg CO2.");
+    private void setColorsAndFonts(String topColor, String bottomColor, String font){
+        this.topPanelColor = topColor;
+        this.bottomPanelColor = bottomColor;
+        this.font = font;
     }
+
+    public void updateEmission(double value) {
+        resultLabel.setText("Estimated Carbon Emission");
+        resultValueLabel.setText(String.format("%.1f kg CO2", value));
+    }
+
     public void updateIataList(List<AirportMatch> list) {
         listModel.clear();
         for (AirportMatch match : list) {
@@ -56,109 +71,138 @@ public class FEView extends JPanel {
         return iataCodeInput2.getText();
     }
 
-    
     public void reset() {
-        resultLabel.setText("Carbon Emission: ");
+        resultLabel.setText("Estimated Carbon Emission");
+        resultValueLabel.setText("");
+        iataCodeInput1.setText("");
+        iataCodeInput2.setText("");
     }
 
     private void setupUI() {
-        setLayout(new GridBagLayout());
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); 
+        setLayout(new BorderLayout());
+
+        setColorsAndFonts("#D7EEC8","#C4DDB8", "Helvetica");
+
+        // Top Panel (Return button and title)
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        topPanel.setBackground(Color.decode(topPanelColor));
+        returnToUserInfoButton = new RoundedButton("Home");
+        returnToUserInfoButton.setFont(new Font(font, Font.PLAIN, 20));
+        returnToUserInfoButton.setPreferredSize(new Dimension(100, 50));
+        topPanel.add(returnToUserInfoButton);
+        add(topPanel, BorderLayout.NORTH);
+
+        // Center Panel (Inputs)
+        JPanel inputPanel = new JPanel(new GridBagLayout());
+        inputPanel.setBackground(Color.decode(topPanelColor));
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10); 
+        gbc.insets = new Insets(10, 10, 10, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         // Title Label
         JLabel titleLabel = new JLabel("Flight Carbon Emission Tracker", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
-        titleLabel.setForeground(new Color(34, 139, 250)); 
+        titleLabel.setFont(new Font(font, Font.BOLD, 36));
         gbc.gridx = 0;
         gbc.gridy = 0;
-        gbc.gridwidth = 3;
-        add(titleLabel, gbc);
+        gbc.gridwidth = 2;
+        gbc.insets = new Insets(10, 10, 20, 10);
+        inputPanel.add(titleLabel, gbc);
 
         // IATA Code Finder
         gbc.gridwidth = 1;
-        iataCodeFinder = new JTextField();
-        iataCodeFinder.setToolTipText("Enter any airports or cities to find the IATA code");
-
+        JLabel iataFinderLabel = new JLabel("IATA Code Finder:");
+        iataFinderLabel.setFont(new Font(font, Font.BOLD, 24));
         gbc.gridx = 0;
         gbc.gridy = 1;
-        add(new JLabel("IATA Code Finder:"), gbc);
+        inputPanel.add(iataFinderLabel, gbc);
 
+        iataCodeFinder = new JTextField();
+        iataCodeFinder.setFont(new Font(font, Font.PLAIN, 20));
+        iataCodeFinder.setToolTipText("Enter any airports or cities to find the IATA code");
         gbc.gridx = 1;
-        gbc.gridy = 1;
-        gbc.gridwidth = 2;
-        add(iataCodeFinder, gbc);
+        inputPanel.add(iataCodeFinder, gbc);
 
         // List to display possible IATA codes
         listModel = new DefaultListModel<>();
         iataCodeList = new JList<>(listModel);
         JScrollPane listScrollPane = new JScrollPane(iataCodeList);
-        listScrollPane.setPreferredSize(new Dimension(600, 100)); // Adjusted height to fit the panel
-
+        listScrollPane.setPreferredSize(new Dimension(600, 100));
         gbc.gridx = 0;
         gbc.gridy = 2;
-        gbc.gridwidth = 3;
+        gbc.gridwidth = 2;
         gbc.gridheight = 2;
-        add(listScrollPane, gbc);
+        inputPanel.add(listScrollPane, gbc);
 
-        // IATA Code Input 1
+        // IATA Code Input 1 (Departure)
         gbc.gridwidth = 1;
         gbc.gridheight = 1;
+        JLabel depIataLabel = new JLabel("Departure IATA Code:");
+        depIataLabel.setFont(new Font(font, Font.BOLD, 24));
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        inputPanel.add(depIataLabel, gbc);
+
         iataCodeInput1 = new JTextField();
+        iataCodeInput1.setFont(new Font(font, Font.PLAIN, 20));
         iataCodeInput1.setToolTipText("Enter the departure IATA code");
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        add(new JLabel("Departure IATA Code:"), gbc);
-
         gbc.gridx = 1;
-        gbc.gridy = 4;
-        gbc.gridwidth = 2;
-        add(iataCodeInput1, gbc);
+        inputPanel.add(iataCodeInput1, gbc);
 
-        // IATA Code Input 2
-        gbc.gridwidth = 1;
+        // IATA Code Input 2 (Arrival)
+        JLabel arrIataLabel = new JLabel("Arrival IATA Code:");
+        arrIataLabel.setFont(new Font(font, Font.BOLD, 24));
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        inputPanel.add(arrIataLabel, gbc);
+
         iataCodeInput2 = new JTextField();
+        iataCodeInput2.setFont(new Font(font, Font.PLAIN, 20));
         iataCodeInput2.setToolTipText("Enter the arrival IATA code");
-
-        gbc.gridx = 0;
-        gbc.gridy = 5;
-        add(new JLabel("Arrival IATA Code:"), gbc);
-
         gbc.gridx = 1;
-        gbc.gridy = 5;
-        gbc.gridwidth = 2;
-        add(iataCodeInput2, gbc);
+        inputPanel.add(iataCodeInput2, gbc);
 
-        // Submit button
-        calculateButton = new JButton("Calculate Emissions");
-        calculateButton.setFont(new Font("SansSerif", Font.BOLD, 12));
-        calculateButton.setBackground(new Color(70, 130, 180)); // Steel blue color
-        calculateButton.setForeground(Color.BLACK); // White text
-        calculateButton.setToolTipText("Click to calculate the flight carbon emissions");
-        calculateButton.setFocusPainted(false); // Remove focus border
+        add(inputPanel, BorderLayout.CENTER);
 
-        gbc.gridwidth = 1;
-        gbc.gridx = 0;
-        gbc.gridy = 6;
-        add(calculateButton, gbc);
+        // Bottom Panel (calc button and result display)
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 30, 30));
+        bottomPanel.setBackground(Color.decode(bottomPanelColor));
 
-        // Return to User Info Button 
-        returnToUserInfoButton = new JButton("Return to User Info");
-        gbc.gridx = 1;
-        gbc.gridy = 6;
-        add(returnToUserInfoButton, gbc);
+        // Calculate Button
+        calculateButton = new RoundedButton("Calculate Emissions");
+        calculateButton.setFont(new Font(font, Font.PLAIN, 24));
+        calculateButton.setPreferredSize(new Dimension(300, 60));
+        bottomPanel.add(calculateButton);
 
-        // Label to display result
-        resultLabel = new JLabel("Carbon Emission: ", SwingConstants.CENTER);
-        resultLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
-        resultLabel.setForeground(Color.DARK_GRAY);
+        // Result Panel
+        JPanel resultPanel = new JPanel();
+        resultPanel.setLayout(new BoxLayout(resultPanel, BoxLayout.Y_AXIS));
+        resultPanel.setBackground(Color.decode(bottomPanelColor));
 
-        gbc.gridx = 0;
-        gbc.gridy = 7;
-        gbc.gridwidth = 3;
-        add(resultLabel, gbc);
+        resultLabel = new JLabel("Estimated Carbon Emission", SwingConstants.LEFT);
+        resultLabel.setFont(new Font(font, Font.BOLD, 24));
+        resultLabel.setOpaque(true);
+        resultLabel.setBackground(Color.decode(bottomPanelColor));
+        resultLabel.setPreferredSize(new Dimension(400, 30));
+        resultPanel.add(resultLabel);
+
+        resultValueLabel = new JLabel("", SwingConstants.LEFT);
+        resultValueLabel.setFont(new Font(font, Font.BOLD, 24));
+        resultValueLabel.setOpaque(true);
+        resultValueLabel.setBackground(Color.decode(bottomPanelColor));
+        resultValueLabel.setPreferredSize(new Dimension(400, 30));
+        resultPanel.add(resultValueLabel);
+
+        bottomPanel.add(resultPanel);
+        add(bottomPanel, BorderLayout.SOUTH);
+
+        // Dynamic resizing for bottom panel (1/4 of window height)
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                int height = getHeight();
+                bottomPanel.setPreferredSize(new Dimension(0, height / 4));
+                bottomPanel.revalidate();
+            }
+        });
     }
 
     public static void main(String[] args) {

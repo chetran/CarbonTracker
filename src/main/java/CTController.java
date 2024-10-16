@@ -1,12 +1,11 @@
-import ApiManager.AirportIATASearch;
-import ApiManager.CarbonWrapper;
-import ApiManager.DBWrapper;
-import ApiManager.DistanceWrapper;
-import ApiManager.KwhAverage;
+import ApiManager.*;
 import Models.*;
 import Views.*;
 
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.io.File;
 import java.time.LocalDate;
 import java.util.Map;
@@ -71,6 +70,24 @@ public class CTController extends JFrame {
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> switchPanel(rView));
+        loginView.getPasswordField().addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+
+            }
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    handleLogin();
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+
+            }
+        });
 
         userView.setLogoutAction(e -> handleLogut());
         userView.setTransporEmissionAction(e -> switchPanel(transportView));
@@ -107,9 +124,11 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
+        setMinimumSize(new Dimension(1050, 900));
 
         // Start off with login screen
         setContentPane(loginView);
+        loginView.getUsernameField().requestFocusInWindow();
         setVisible(true);
     }
 
@@ -221,14 +240,28 @@ public class CTController extends JFrame {
                 profilePic = new ImageIcon("assets/images/defaultPP.png");
             }
             userView.setUserInfo(userModel.getUsername(), userModel.getTotalCarbonEmission());
-            userView.setProfilePicture(profilePic);
+            userView.setProfilePictureLabel(profilePic);
+            userView.setSizeProfilePictureLabel(getProfileSize());
             settingView.setProfilePictureLabel(profilePic);
+            settingView.setSizeProfilePictureLabel(getProfileSize());
             // Switch to user info panel after login
             sModel.resetEmissions(username); // makes sure that we dont re - load data.
             switchPanel(userView);
         } else {
             JOptionPane.showMessageDialog(this, "Invalid username or password", "Login Failed", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private int getProfileSize() {
+        int height = getHeight();
+        int width = getWidth();
+        int side;
+        if (height >= width) {
+            side = width / 5;
+        } else {
+            side = height / 5;
+        }
+        return side;
     }
 
     private void handleCreateUser() {
@@ -248,7 +281,6 @@ public class CTController extends JFrame {
         userModel = null;
         resetViews();
         switchPanel(loginView);
-
     }
 
     private void resetViews() {
@@ -261,6 +293,11 @@ public class CTController extends JFrame {
     private void switchPanel(JPanel p) {
         resetViews();
         setContentPane(p);
+        if (p.getClass().getSimpleName().equals("LoginView")) {
+            loginView.getUsernameField().requestFocusInWindow();
+        } else if (p.getClass().getSimpleName().equals("RegisterView")) {
+            rView.getUsernameField().requestFocusInWindow();
+        }
         revalidate();
         repaint();
     }
@@ -330,7 +367,7 @@ public class CTController extends JFrame {
                 return;
             }
             userModel.setImage(userManager.setUserAvatar(userModel.getUsername(), p));
-            userView.setProfilePicture(userModel.getProfilePic());
+            userView.setProfilePictureLabel(userModel.getProfilePic());
             settingView.setProfilePictureLabel(userModel.getProfilePic());
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.INFORMATION_MESSAGE);

@@ -5,16 +5,15 @@ import POJO.RoundedButton;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.File;
 
 public class SettingView extends JPanel {
     private RoundedButton resetData,changeProfilePic,homeButton;
     private JLabel profilePictureLabel;
-    private File selectedProfilePicture;
     private JLabel nameLabel;
-    private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
-    private final Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
-    private final Dimension BTN_DIM = new Dimension(350,100);
+    private ImageIcon profilePicIcon;
+    private Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
+    private Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
+    private Dimension BTN_DIM = new Dimension(350,100);
     public SettingView()
     {
         setUpUI();
@@ -37,7 +36,6 @@ public class SettingView extends JPanel {
         homeButton = new RoundedButton("Home");
         homeButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
         homeButton.setBackground(Color.decode("#678552"));
-        homeButton.setOpaque(true);
         homeButton.setBorderPainted(false);
         homeButton.setPreferredSize(new Dimension(100, 50));
 
@@ -72,10 +70,8 @@ public class SettingView extends JPanel {
         right.setOpaque(false);
 
 
-        changeProfilePic = new RoundedButton("Change Profile Pic");
+        changeProfilePic = new RoundedButton("Change Avatar");
         changeProfilePic.setBorderPainted(false);
-        changeProfilePic.setOpaque(true);
-        changeProfilePic.setBackground(Color.decode("#678552"));
         changeProfilePic.setPreferredSize(BTN_DIM);
         changeProfilePic.setFont(BTN_FONT);
 
@@ -84,10 +80,8 @@ public class SettingView extends JPanel {
 
         right.add(changeProfilePic,gbc);
 
-        resetData = new RoundedButton("Reset Data");
+        resetData = new RoundedButton("Reset Data", 0x68557F);
         resetData.setBorderPainted(false);
-        resetData.setOpaque(true);
-        resetData.setBackground(Color.decode("#68557F"));
         resetData.setPreferredSize(BTN_DIM);
         resetData.setFont(BTN_FONT);
 
@@ -100,10 +94,24 @@ public class SettingView extends JPanel {
         gbc.gridx = 1;
         centerPanel.add(right,gbc);
         add(centerPanel, BorderLayout.CENTER);
-    }
-    public void setResetData()
-    {
-
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            public void componentResized(java.awt.event.ComponentEvent evt) {
+                int height = getHeight();
+                int width = getWidth();
+                int side;
+                profilePictureLabel.setPreferredSize(new Dimension(width, height));
+                if (height >= width) {
+                    side = width / 4;
+                } else {
+                    side = height / 4;
+                }
+                setSizeProfilePictureLabel(side);
+                profilePictureLabel.revalidate();
+                BTN_DIM = new Dimension(side * 2, side / 3);
+                changeProfilePic.setPreferredSize(BTN_DIM);
+                resetData.setPreferredSize(BTN_DIM);
+            }
+        });
     }
 
     public void setUserInfo(String name) {
@@ -126,9 +134,15 @@ public class SettingView extends JPanel {
 
         // Resize the image to fit in the label
         Image scaledImg = img.getScaledInstance(300, 300, Image.SCALE_SMOOTH);
-
+        profilePicIcon = new ImageIcon(scaledImg);
         // Set the scaled image as the new ImageIcon for the label
-        profilePictureLabel.setIcon(new ImageIcon(scaledImg));
+        profilePictureLabel.setIcon(profilePicIcon);
+    }
+
+    public void setSizeProfilePictureLabel(int side)
+    {
+        Image scaledProfileImage = profilePicIcon.getImage().getScaledInstance(side,side, Image.SCALE_SMOOTH);
+        profilePictureLabel.setIcon(new ImageIcon(scaledProfileImage));
     }
 
 }

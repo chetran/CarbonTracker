@@ -164,4 +164,11 @@ public class RegisterView extends JPanel {
             e.printStackTrace();
         }
     }
+    public JPasswordField getPasswordField() {
+        return passwordField;
+    }
+
+    public JTextField getUsernameField() {
+        return usernameField;
+    }
 }
