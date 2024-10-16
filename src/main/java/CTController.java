@@ -1,13 +1,11 @@
-import ApiManager.AirportIATASearch;
-import ApiManager.CarbonWrapper;
-import ApiManager.DBWrapper;
-import ApiManager.DistanceWrapper;
-import ApiManager.KwhAverage;
+import ApiManager.*;
 import Models.*;
 import Views.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.io.File;
 import java.time.LocalDate;
 import java.util.Map;
@@ -72,6 +70,24 @@ public class CTController extends JFrame {
 
         loginView.setLoginAction(e -> handleLogin());
         loginView.setCreateUserAction(e -> switchPanel(rView));
+        loginView.getPasswordField().addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+
+            }
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    handleLogin();
+                }
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+
+            }
+        });
 
         userView.setLogoutAction(e -> handleLogut());
         userView.setTransporEmissionAction(e -> switchPanel(transportView));

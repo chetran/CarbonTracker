@@ -1,9 +1,8 @@
 package Views;
 
-import javax.swing.*;
-
 import POJO.RoundedButton;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -117,5 +116,8 @@ public class LoginView extends JPanel {
 
     public void setCreateUserAction(ActionListener createUserAction) {
         createUserButton.addActionListener(createUserAction);
+    }
+    public JPasswordField getPasswordField() {
+        return passwordField;
     }
 }
