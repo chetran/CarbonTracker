@@ -288,6 +288,7 @@ public class CTController extends JFrame {
         eView.reset();
         loginView.reset();
         rView.reset();
+        fView.reset();
     }
 
     private void switchPanel(JPanel p) {

@@ -5,7 +5,6 @@ import POJO.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
-import POJO.RoundedButton;
 import java.awt.event.ActionListener;
 import java.util.List;
 
@@ -74,8 +73,11 @@ public class FEView extends JPanel {
     public void reset() {
         resultLabel.setText("Estimated Carbon Emission");
         resultValueLabel.setText("");
+        iataCodeFinder.setText("");
         iataCodeInput1.setText("");
         iataCodeInput2.setText("");
+        iataCodeList.removeAll();
+        listModel.clear();
     }
 
     private void setupUI() {
