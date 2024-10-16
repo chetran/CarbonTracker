@@ -124,10 +124,11 @@ public class CTController extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
-        setMinimumSize(new Dimension(900, 800));
+        setMinimumSize(new Dimension(1000, 900));
 
         // Start off with login screen
         setContentPane(loginView);
+        loginView.getUsernameField().requestFocusInWindow();
         setVisible(true);
     }
 
@@ -280,6 +281,7 @@ public class CTController extends JFrame {
         userModel = null;
         resetViews();
         switchPanel(loginView);
+        loginView.getUsernameField().requestFocusInWindow();
 
     }
 

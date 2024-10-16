@@ -120,4 +120,8 @@ public class LoginView extends JPanel {
     public JPasswordField getPasswordField() {
         return passwordField;
     }
+
+    public JTextField getUsernameField() {
+        return usernameField;
+    }
 }
