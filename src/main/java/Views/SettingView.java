@@ -5,12 +5,10 @@ import POJO.RoundedButton;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.io.File;
 
 public class SettingView extends JPanel {
     private RoundedButton resetData,changeProfilePic,homeButton;
     private JLabel profilePictureLabel;
-    private File selectedProfilePicture;
     private JLabel nameLabel;
     private final Font BTN_FONT = new Font("Helvetica", Font.PLAIN, 30);
     private final Font LBL_FONT = new Font("Helvetica", Font.PLAIN, 30);
@@ -95,10 +93,6 @@ public class SettingView extends JPanel {
         gbc.gridx = 1;
         centerPanel.add(right,gbc);
         add(centerPanel, BorderLayout.CENTER);
-    }
-    public void setResetData()
-    {
-
     }
 
     public void setUserInfo(String name) {
