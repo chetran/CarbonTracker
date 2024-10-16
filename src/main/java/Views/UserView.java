@@ -107,7 +107,7 @@ public class UserView extends JPanel {
                 int height = getHeight();
                 int width = getWidth();
                 int side;
-                profilePictureLabel.setPreferredSize(new Dimension(width / 4, height / 4));
+                //profilePictureLabel.setPreferredSize(new Dimension(width, height);
                 if (height >= width) {
                     side = width / 4;
                 } else {
