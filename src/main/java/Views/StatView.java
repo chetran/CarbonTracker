@@ -104,9 +104,9 @@ public class StatView extends JPanel {
          renderer.setMaximumBarWidth(0.1);
 
         // Customize title and axes
-        chart.getTitle().setFont(new Font("Arial", Font.BOLD, 18));
-        plot.getDomainAxis().setLabelFont(new Font("Arial", Font.PLAIN, 14));
-        plot.getRangeAxis().setLabelFont(new Font("Arial", Font.PLAIN, 14));
+        chart.getTitle().setFont(new Font("Helvetica", Font.BOLD, 18));
+        plot.getDomainAxis().setLabelFont(new Font("Helvetica", Font.PLAIN, 14));
+        plot.getRangeAxis().setLabelFont(new Font("Helvetica", Font.PLAIN, 14));
     
     
          // Change the legend background color
@@ -120,8 +120,8 @@ private void setUpReturnButton(String panelBGC, String buttonColor){
 JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
 returnToUserInfoButton = new RoundedButton("Home");
-returnToUserInfoButton.setPreferredSize(new Dimension(100, 45));
-returnToUserInfoButton.setFont(new Font("Arial", Font.PLAIN, 18));
+returnToUserInfoButton.setPreferredSize(new Dimension(100, 50));
+returnToUserInfoButton.setFont(new Font("Helvetica", Font.PLAIN, 24));
 buttonPanel.add(returnToUserInfoButton);
 buttonPanel.setBackground(Color.decode(panelBGC));
 

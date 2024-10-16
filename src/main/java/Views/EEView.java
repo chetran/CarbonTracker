@@ -93,14 +93,14 @@ public class EEView extends JPanel {
 
         setPanelColors("#D7EEC8", "#C4DDB8");
         setButtonColors("#678552", "#678552");
-        setFonts("Arial");
+        setFonts("Helvetica");
 
         // Create top panel for home button
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         topPanel.setBackground(Color.decode(this.topPanelColor));
         
         returnToUserInfoButton = new RoundedButton("Home");
-        returnToUserInfoButton.setPreferredSize(new Dimension(200, 60));
+        returnToUserInfoButton.setPreferredSize(new Dimension(100, 50));
         returnToUserInfoButton.setFont(new Font(this.font, Font.PLAIN, 24));
        
         topPanel.add(returnToUserInfoButton);

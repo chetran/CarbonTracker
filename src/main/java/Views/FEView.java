@@ -81,14 +81,14 @@ public class FEView extends JPanel {
     private void setupUI() {
         setLayout(new BorderLayout());
 
-        setColorsAndFonts("#D7EEC8","#C4DDB8", "Arial");
+        setColorsAndFonts("#D7EEC8","#C4DDB8", "Helvetica");
 
         // Top Panel (Return button and title)
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         topPanel.setBackground(Color.decode(topPanelColor));
         returnToUserInfoButton = new RoundedButton("Home");
         returnToUserInfoButton.setFont(new Font(font, Font.PLAIN, 24));
-        returnToUserInfoButton.setPreferredSize(new Dimension(200, 60));
+        returnToUserInfoButton.setPreferredSize(new Dimension(100, 50));
         topPanel.add(returnToUserInfoButton);
         add(topPanel, BorderLayout.NORTH);
 

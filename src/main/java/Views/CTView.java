@@ -137,7 +137,7 @@ public class CTView extends JPanel {
     private void setupUI(Set<String> makes) {
         
         // Change colors and font used in the UI
-        setColorsAndFonts("#D7EEC8", "#C4DDB8", "Arial");
+        setColorsAndFonts("#D7EEC8", "#C4DDB8", "Helvetica");
         
         this.intMode = 1;
         
@@ -148,7 +148,7 @@ public class CTView extends JPanel {
         topPanel.setBackground(Color.decode(topPanelColor));
         returnToUserInfoButton = new RoundedButton("Home");
         returnToUserInfoButton.setFont(new Font(font, Font.PLAIN, 24));
-        returnToUserInfoButton.setPreferredSize(new Dimension(200, 60));
+        returnToUserInfoButton.setPreferredSize(new Dimension(100, 50));
         topPanel.add(returnToUserInfoButton);
         add(topPanel, BorderLayout.NORTH);
 
