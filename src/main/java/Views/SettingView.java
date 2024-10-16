@@ -34,7 +34,7 @@ public class SettingView extends JPanel {
         topPanel.setOpaque(false);
 
         homeButton = new RoundedButton("Home");
-        homeButton.setFont(new Font("Helvetica", Font.PLAIN, 24));
+        homeButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
         homeButton.setBackground(Color.decode("#678552"));
         homeButton.setBorderPainted(false);
         homeButton.setPreferredSize(new Dimension(100, 50));

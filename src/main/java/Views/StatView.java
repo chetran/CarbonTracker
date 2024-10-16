@@ -121,7 +121,7 @@ JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
 returnToUserInfoButton = new RoundedButton("Home");
 returnToUserInfoButton.setPreferredSize(new Dimension(100, 50));
-returnToUserInfoButton.setFont(new Font("Helvetica", Font.PLAIN, 24));
+returnToUserInfoButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
 buttonPanel.add(returnToUserInfoButton);
 buttonPanel.setBackground(Color.decode(panelBGC));
 

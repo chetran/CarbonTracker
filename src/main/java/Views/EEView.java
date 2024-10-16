@@ -101,7 +101,7 @@ public class EEView extends JPanel {
         
         returnToUserInfoButton = new RoundedButton("Home");
         returnToUserInfoButton.setPreferredSize(new Dimension(100, 50));
-        returnToUserInfoButton.setFont(new Font(this.font, Font.PLAIN, 24));
+        returnToUserInfoButton.setFont(new Font(this.font, Font.PLAIN, 20));
        
         topPanel.add(returnToUserInfoButton);
         add(topPanel, BorderLayout.NORTH);

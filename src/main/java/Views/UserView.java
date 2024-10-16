@@ -45,7 +45,7 @@ public class UserView extends JPanel {
 
         logoutButton = new RoundedButton("Quit");
         logoutButton.setPreferredSize(new Dimension(100, 50));
-        logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 24));
+        logoutButton.setFont(new Font("Helvetica", Font.PLAIN, 20));
         logOutButtonPanel.add(logoutButton);
         add(logOutButtonPanel, BorderLayout.NORTH);
 
