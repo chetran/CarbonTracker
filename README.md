@@ -133,12 +133,3 @@ Once the database is set up:
 
 2. After the data is retrieved, you will be prompted to re-run the program. Upon restarting, the program should work as expected. Subsequent runs will load much faster since all data has already been retrieved.
 
-
-
-## Roadmap
-
-(If you have ideas for releases in the future, it is a good idea to list them in the README.)
-
-## Authors and acknowledgment
-
-(Show your appreciation to those who have contributed to the project.)
