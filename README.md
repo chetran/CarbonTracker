@@ -1,4 +1,4 @@
-# Carbon Tracker Application - Agile Software Project Management - DAT257
+# Carbon Tracker Application 
 
 ## Table of Contents
 
